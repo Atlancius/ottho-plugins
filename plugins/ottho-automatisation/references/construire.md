@@ -1,0 +1,49 @@
+# Construire et essayer
+
+Une partie par outil. Résume et demande l'accord avant toute création dans un compte.
+
+## Airtable
+
+**Brancher.** Aucun outil Airtable dans la session : `claude mcp add --transport http --scope user airtable https://mcp.airtable.com/mcp`, puis `/mcp`, `airtable`, se connecter. Dans Codex : `codex mcp add airtable --url https://mcp.airtable.com/mcp`. L'élève préfère ne pas brancher : écris l'appel prévu dans la fiche.
+
+**En entraînement**, dans l'ordre :
+
+1. **Le compte.** Liste les espaces de travail, nomme celui que tu vas utiliser, fais confirmer.
+2. **La base.** Cherche « Natura Fizz (exercice) ». Elle existe : réutilise-la. Sinon crée-la avec une table « Prospects » : les colonnes de `donnees/prospects-FICTIF.csv`, plus une date « derniere_alerte ». Dix fiches au plus par appel. **Le doublon se règle avant** : l'élève choisit la fiche à garder, les deux notes sont réunies dessus.
+3. **La vue** « Devis de plus de 7 jours » : statut égal à « devis envoyé » et `jours_depuis_contact` supérieur à 7. L'outil ne sait pas la filtrer : l'élève pose les deux filtres à la main. Compte les fiches et compare avec la prévision de la fiche.
+4. **L'automatisation** « Relance des devis (exercice) ». Lis d'abord les instructions de création données par le serveur Airtable. Déclencheur : une fiche entre dans la vue. Première action : un email à `personne.email_exercice`, et à personne d'autre, avec le nom du lieu et le nombre de jours. Deuxième action : la date dans « derniere_alerte ». **Relis `to`, `cc` et `bcc` avant d'envoyer l'appel.** L'adresse n'est pas celle du compte Airtable : préviens que l'offre gratuite peut la refuser.
+5. **L'élève allume** : dans Airtable, onglet Automations, l'interrupteur à côté du nom passe sur ON.
+6. **L'essai.** Les fiches déjà dans la vue ne déclenchent rien. Prends une fiche « devis envoyé » restée dehors, passe `jours_depuis_contact` à 8. Attendu : un email, un seul, chez l'élève. Remets ensuite la valeur de départ.
+7. **La preuve** : l'historique des exécutions, lu avec l'outil Airtable, et l'email reçu, confirmé par l'élève.
+8. **L'arrêt** : l'élève remet l'interrupteur sur OFF. Relis l'automatisation avec l'outil : l'état doit dire qu'elle n'est plus déployée.
+
+Le bouton « Run test » d'Airtable envoie un vrai email. « Generate a preview » n'envoie rien.
+
+**En vrai projet** : même ordre, avec la base de l'élève. Commence par une vue qui ne contient qu'une fiche d'essai à son nom. Le premier destinataire est toujours l'élève. Un message vers un client reste un brouillon ou une alerte « à relancer ».
+
+## Tâche planifiée locale
+
+Écris le prompt dans `automatisations/taches/<nom>.md`, en cinq blocs : le but, les fichiers à lire, ce qu'il faut écrire et où, ce qui est interdit, quoi faire si une donnée manque. Personne ne sera là pour répondre : aucune question dans le prompt. Le mot BROUILLON y figure si un texte est destiné à quelqu'un.
+
+**En entraînement** : joue le prompt une fois, maintenant, à la main. Vérifie le fichier produit. Aucune tâche n'est créée : montre les valeurs à saisir dans un bloc « Appel prévu, non envoyé ».
+
+**En vrai projet**, après l'accord, dans une session locale de Claude Desktop : crée la tâche avec l'outil de tâches planifiées, sur le dossier du projet, avec le prompt « Lis automatisations/taches/<nom>.md et suis-le à la lettre. ». Sans cet outil, à la main :
+
+1. Onglet Code, « Scheduled » dans la barre latérale, « New task ». Selon la version, l'entrée s'appelle « Routines ».
+2. Nom, et la même phrase en instructions.
+3. Advanced settings, General : « Only on this computer », puis le dossier. Dans l'autre formulaire, choisis « Local ».
+4. Trigger : Weekly, le jour et l'heure.
+5. Mode de permission : « Accept edits ».
+6. Create, puis **Run now**. L'élève répond aux demandes d'autorisation de ce premier passage.
+
+Preuve : le fichier produit et la ligne dans « History ». Arrêt : page de la tâche, Status, Paused.
+
+## Brevo
+
+**En entraînement** : rien n'est créé, aucun contact n'est importé. Écris dans la fiche l'« Appel prévu, non envoyé » : le déclencheur, le délai, l'email (objet et texte), la condition de sortie. Pas d'essai réel : `OTTHO noter essai saute`.
+
+**En vrai projet** : le compte est nommé et confirmé. L'expéditeur vient de la liste rendue par Brevo. Crée le scénario **en brouillon**. L'essai se fait avec une liste d'une seule personne, l'élève. C'est lui qui active, dans Brevo. Preuve : l'email reçu et le compteur du scénario. Arrêt : mettre en pause, puis vérifier s'il reste des contacts à l'intérieur.
+
+## À la main
+
+Rien à construire. Propose une aide plus légère : une réponse type, une liste à cocher, ou un skill que l'élève lance quand il en a besoin.

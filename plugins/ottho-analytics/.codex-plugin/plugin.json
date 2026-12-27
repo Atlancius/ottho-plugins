@@ -1,0 +1,22 @@
+{
+  "name": "ottho-analytics",
+  "version": "1.0.0",
+  "description": "Mon bilan du mois : un assistant à questions lit tes chiffres, les compare au mois d'avant, signale ce qui ne colle pas et te demande d'où ça vient. Trois chiffres prouvés, une décision, une conclusion refusée. Démarrer avec le skill start.",
+  "author": { "name": "Ottho Academy", "url": "https://academy.ottho.co" },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": ["analytics", "google analytics", "search console", "buffer", "treg", "bilan", "entrainement", "codex", "claude-code", "french"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ottho Analytics",
+    "shortDescription": "Ton bilan du mois, preuve à l'appui",
+    "longDescription": "Un skill pour le module « Claude + Analytics » de la formation Mastery. Un script additionne tes chiffres, les compare au mois d'avant et signale les écarts entre les sources. L'assistant te demande d'où vient chaque chiffre et ce que tu en gardes, puis écrit le bilan : trois chiffres prouvés, une décision, une conclusion refusée. En mode entraînement, les fichiers sont fournis et aucun compte n'est lu.",
+    "developerName": "Ottho Academy",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://academy.ottho.co",
+    "defaultPrompt": ["Fais mon bilan du mois", "Ce chiffre me paraît bizarre", "Où trouver mes chiffres ?"]
+  },
+  "hooks": "./socle/hooks-codex.json"
+}

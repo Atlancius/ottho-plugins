@@ -1,0 +1,12 @@
+{
+  "plugin": "ottho-analytics",
+  "module": 10,
+  "etat": ".ottho/analytics.json",
+  "etapes": [
+    { "cle": "voie", "titre": "Où sont tes chiffres", "duree": "5 min" },
+    { "cle": "chiffres", "titre": "Les chiffres du mois", "duree": "5 min" },
+    { "cle": "doutes", "titre": "D'où vient ce chiffre", "duree": "15 min" },
+    { "cle": "decision", "titre": "Décider, et refuser de conclure", "duree": "5 min" },
+    { "cle": "bilan", "titre": "Le bilan écrit", "duree": "5 min" }
+  ]
+}

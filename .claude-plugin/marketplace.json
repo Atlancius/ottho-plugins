@@ -26,9 +26,21 @@
       "category": "productivity"
     },
     {
+      "name": "ottho-automatisation",
+      "source": "./plugins/ottho-automatisation",
+      "description": "De la tâche que tu refais à la fiche d'automatisation, guidé par des questions : point d'équilibre calculé, conseil d'outil (à la main, tâche planifiée, Airtable, Brevo), essai et arrêt prouvés. Mode entraînement : un seul destinataire, tout finit éteint.",
+      "category": "productivity"
+    },
+    {
       "name": "ottho-marketing",
       "source": "./plugins/ottho-marketing",
       "description": "Ta machine marketing, guidée par des questions : positionnement, panel, voix, calendrier, posts avec Buffer ou Treg, emails, routine et bilan. Mode entraînement : rien ne part.",
+      "category": "productivity"
+    },
+    {
+      "name": "ottho-analytics",
+      "source": "./plugins/ottho-analytics",
+      "description": "Ton bilan du mois, guidé par des questions : totaux calculés par script, écarts entre les sources, trois chiffres prouvés, une décision et une conclusion refusée. Mode entraînement : chiffres fictifs, aucun compte lu.",
       "category": "productivity"
     }
   ]

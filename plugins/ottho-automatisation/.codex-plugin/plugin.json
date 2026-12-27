@@ -1,0 +1,22 @@
+{
+  "name": "ottho-automatisation",
+  "version": "1.0.0",
+  "description": "Qu'est-ce que j'automatise ? Un assistant à questions part d'une tâche que tu refais vraiment, calcule en combien de semaines l'automatiser se rembourse, conseille l'outil, puis écrit la fiche et guide l'essai jusqu'à l'arrêt. Démarrer avec le skill start.",
+  "author": { "name": "Ottho Academy", "url": "https://academy.ottho.co" },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": ["automatisation", "airtable", "brevo", "entrainement", "codex", "claude-code", "french"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ottho Automatisation",
+    "shortDescription": "De la tâche que tu refais à la fiche d'automatisation",
+    "longDescription": "Un skill pour le module « Claude + Automatisation » de la formation Mastery. Il pose des questions sur une tâche vécue, calcule le point d'équilibre avec un script, conseille de la garder à la main ou de la confier à une tâche planifiée, à Airtable ou à Brevo, écrit la fiche, puis guide l'essai et l'arrêt. En mode entraînement, un seul destinataire et tout finit éteint.",
+    "developerName": "Ottho Academy",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://academy.ottho.co",
+    "defaultPrompt": ["Qu'est-ce que je peux automatiser ?", "Cette tâche me prend du temps chaque semaine", "Reprends ma fiche d'automatisation"]
+  },
+  "hooks": "./socle/hooks-codex.json"
+}
