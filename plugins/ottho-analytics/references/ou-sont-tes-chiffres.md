@@ -35,7 +35,7 @@ Deux serveurs, en **lecture seule**. Celui de Google Analytics est publié par G
 1. Installe `uv`. Windows : `winget install --id=astral-sh.uv -e`. Mac : `brew install uv`. Ferme et rouvre le terminal.
 2. Installe l'outil `gcloud` depuis `https://docs.cloud.google.com/sdk/docs/install-sdk`.
 3. Dans la console Google Cloud, crée un projet et note son **identifiant**. Active trois API : Google Analytics Admin, Google Analytics Data, Google Search Console.
-4. Crée un client OAuth de type « Desktop app » et télécharge son fichier JSON. Range-le **hors du dossier du projet**. Il ne se colle jamais dans la conversation.
+4. Configure l'écran de connexion Google : public « External », puis ton adresse dans les utilisateurs tests. Sans elle, la connexion est refusée. Crée ensuite un client OAuth de type « Desktop app » et télécharge son fichier JSON. Range-le **hors du dossier du projet**. Il ne se colle jamais dans la conversation.
 5. Connecte-toi, sur une seule ligne : `gcloud auth application-default login --scopes="https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/cloud-platform" --client-id-file="CHEMIN_DU_CLIENT.json"`. La commande affiche où elle a rangé les identifiants.
 6. Google Analytics : `claude mcp add analytics-mcp uvx analytics-mcp --scope user --env "GOOGLE_APPLICATION_CREDENTIALS=CHEMIN_AFFICHE.json" --env "GOOGLE_CLOUD_PROJECT=IDENTIFIANT_DU_PROJET"`
 7. Search Console : `claude mcp add search-console uvx mcp-search-console --scope user --env "GSC_OAUTH_CLIENT_SECRETS_FILE=CHEMIN_DU_CLIENT.json"`

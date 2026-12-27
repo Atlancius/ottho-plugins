@@ -32,6 +32,7 @@ Avant de créer quoi que ce soit dans un compte, nomme ce compte et fais-le conf
 - Importer les contacts de l'exercice dans Brevo.
 - Créer une tâche planifiée : le prompt se joue une fois, à la main.
 - Laisser quelque chose d'allumé.
+- Modifier un fichier de `donnees/`, même pour corriger un doublon : d'autres exercices s'en servent. La correction va dans la fiche et dans la base « (exercice) ».
 - Créer un objet sans « (exercice) » dans son nom.
 
 ## Fichiers du projet
@@ -40,6 +41,7 @@ Avant de créer quoi que ce soit dans un compte, nomme ce compte et fais-le conf
 |---|---|
 | `automatisations/fiche-NN.md` | une tâche, une fiche |
 | `automatisations/taches/<nom>.md` | le prompt d'une tâche planifiée |
+| `donnees/*-FICTIF.csv` | les données de l'exercice, jamais modifiées |
 | `.ottho/automatisation.json` | avancement et réponses, par `OTTHO noter` |
 
 Étapes de `OTTHO noter` : `tache`, `calcul`, `fiche`, `essai`, `arret`.

@@ -89,7 +89,7 @@ Nouvelle fiche : remets les cinq étapes à `a_faire`, puis commence.
 
 Étape : `fiche`.
 
-1. **Les données d'abord.** En entraînement, fais chercher : « Dans `donnees/prospects-FICTIF.csv`, deux lignes sont la même personne. Tu la trouves ? », puis « À ton avis, combien de fiches ont un devis de plus de 7 jours ? » Ensuite `CALCUL contacts donnees/prospects-FICTIF.csv` et corrige. En vrai projet, contrôle le fichier ou la base de la même façon : doublons, cases vides. L'élève décide quoi fusionner, jamais toi. Une autre tâche que les devis : saute cette partie si elle ne lit pas ce fichier.
+1. **Les données d'abord.** En entraînement, fais chercher : « Dans `donnees/prospects-FICTIF.csv`, deux lignes sont la même personne. Tu la trouves ? », puis « À ton avis, combien de fiches ont un devis de plus de 7 jours ? » Ensuite `CALCUL contacts donnees/prospects-FICTIF.csv` et corrige. En vrai projet, contrôle le fichier ou la base de la même façon : doublons, cases vides. L'élève décide quoi garder, jamais toi. **Sa décision s'écrit dans la fiche, partie « Données lues ». Le fichier de `donnees/` reste intact** : la fusion se fera dans la base, au moment de construire. Une autre tâche que les devis : saute cette partie si elle ne lit pas ce fichier.
 2. **L'adresse de l'essai**, seulement si un email doit partir. En entraînement, si `personne.email_exercice` est vide : « À quelle adresse, la tienne, envoyer l'essai ? Ce sera la seule. » Note-la dans le profil. Refus ou « je ne sais pas » : écris `[à fournir]` et continue.
 3. « Qu'est-ce qui ne doit jamais partir sans ton accord ? » « Je ne sais pas » : tout message vers quelqu'un d'autre que toi, toute suppression.
 4. « Qui surveille cette automatisation ? » « Je ne sais pas » : l'élève lui-même.
@@ -128,6 +128,6 @@ Fais utiliser le bouton d'arrêt par l'élève au moins une fois. Relis ensuite 
 
 ## 7. Clôture
 
-Rouvre la fiche et relis-la. Affiche la fiche de sortie, avec ce qui est allumé et ce qui est éteint. Puis demande trois lignes pour `reemploi.md`, section « Module 8 : Claude + Automatisation » : une méthode, un réglage, un piège. L'élève les dit, tu les écris, sans aucun nom ni chiffre de l'exercice.
+Rouvre la fiche et relis-la. Affiche la fiche de sortie, avec ce qui est allumé et ce qui est éteint. Puis demande trois lignes pour `reemploi.md`, section « Module 8 : Claude + Automatisation » : une méthode, un réglage, un piège. L'élève les dit, tu les écris, sans aucun nom ni chiffre de l'exercice. Explique ce qu'est chaque ligne sans donner d'exemple tiré de la séance : la réponse doit venir de lui. « Je ne sais pas » : propose une ligne, il la garde ou la change.
 
 En entraînement, termine par : « Dans ton vrai projet, quelle tâche passerais-tu au calcul en premier ? » Sa réponse n'a pas à être écrite.

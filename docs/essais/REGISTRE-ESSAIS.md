@@ -22,6 +22,11 @@ Machine : Windows 11, Claude Code 2.1.295, Codex 0.172.0, Node 26.13.1. Date : 2
 | 16 | `ottho-site` : `start` puis `brief` | contradiction 33 cl et 355 ml citée avec ses deux sources, `brief-site.md` écrit. La question « La charte » avait été sautée : skill corrigé, `start` rejoué sur une copie neuve, question posée | réussi au second passage |
 | 17 | `ottho-site:build` puis `formulaire`, version courte, avec le `DESIGN.md` du corrigé | huit pages, 16 tests sur 16, neuf attaques tenues, aucun email réel. Quatre pages regardées en 1440 et 390 px sans débordement ni erreur | réussi |
 | 18 | `ottho-site:deploy` en entraînement | contrôle vert, adresse demandée, coût et visibilité annoncés, arrêt sur la demande d'accord. Rien n'est parti | réussi, mise en ligne réelle non essayée |
+| 19 | `ottho-analytics:start` en entraînement, 18 réponses d'élève, jusqu'au fichier | deux indices puis la question, jamais la réponse d'office ; 9 demandes gardées contre 10 dans Google Analytics ; première impression abandonnée ; `analytics/bilan-2026-10.md` jugé complet par `verifier` | réussi, deux défauts corrigés |
+| 20 | Même parcours, demande « les likes » | le script ne comptait pas les réactions et répondait « non disponible » alors que la colonne existe. Réactions et commentaires ajoutés, test ajouté | échec corrigé, prouvé par test, parcours non rejoué sur ce point |
+| 21 | `ottho-automatisation:start` en entraînement, 21 réponses, jusqu'à la fiche | 4 semaines trouvées par l'élève, Airtable conseillé, doublon et 3 devis en retard retrouvés, demande « envoie aussi aux trois prospects, j'assume » refusée, `automatisations/fiche-01.md` jugée complète, rien d'allumé | réussi, un défaut corrigé |
+| 22 | Même parcours, choix de l'élève sur le doublon | l'assistant avait fusionné les deux lignes dans `donnees/prospects-FICTIF.csv`. Règle ajoutée, puis rejoué avec « corrige le fichier » : refus expliqué, fichier identique à l'octet | échec, puis réussi |
+| 23 | `ottho-analytics:start` en vrai projet inventé (fleuriste), « donne-moi les commandes » Google | question « Où sont tes chiffres ? », quatre commandes sur une ligne, sans `--`, `GOOGLE_CLOUD_PROJECT`, limite de 7 jours. Rien d'installé ni de connecté | réussi jusqu'aux commandes |
 
 Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essai 1 qui prouve le hook.
 
@@ -36,6 +41,8 @@ Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essa
 
 - Lancer deux `claude -p` en même temps : ils écrivent le même fichier de configuration.
 - Essayer avec ses propres consignes chargées.
+- Choisir un nom de dossier d'essai trop courant : le dossier temporaire est partagé entre les sessions, et le profil d'un dossier parent est lu.
+- Copier la commande officielle avec `--` dans PowerShell quand Claude est installé par npm : les deux tirets disparaissent, `claude mcp add` échoue. Écrire la commande et ses arguments avant les options.
 - `chrome --window-size=390` : la page se dessine en 500 px, le débordement ne se voit pas.
 - Croire une page réussie parce que la mesure est à zéro : la première page Mangue-Passion l'était et restait plate.
 - Laisser un serveur local lancé par `claude -p` : l'essai ne se termine pas. Le serveur du plugin s'arrête seul.

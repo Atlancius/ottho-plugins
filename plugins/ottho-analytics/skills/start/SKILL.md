@@ -129,7 +129,7 @@ Résume en quatre lignes : le mois, les trois chiffres, la décision, le refus. 
 
 ## 7. Clôture
 
-Affiche la fiche de sortie, puis demande trois lignes pour `reemploi.md`, section « Module 10 : Claude + Analytics » : une méthode, un réglage, un piège. L'élève les dit, tu les écris, sans aucun nom ni chiffre de l'exercice.
+Affiche la fiche de sortie, puis demande trois lignes pour `reemploi.md`, section « Module 10 : Claude + Analytics » : une méthode, un réglage, un piège. L'élève les dit, tu les écris, sans aucun nom ni chiffre de l'exercice. Explique ce qu'est chaque ligne sans donner d'exemple tiré de la séance : la réponse doit venir de lui. « Je ne sais pas » : propose une ligne, il la garde ou la change.
 
 - **En entraînement** : « Quels trois chiffres suivras-tu dans ton vrai projet, et où les trouveras-tu ? » Ajoute la réponse au carnet si elle ne cite que des noms de chiffres.
 - **En vrai projet** : « Quel jour fais-tu ton prochain bilan ? » Par défaut, le 5. Avec Buffer en gratuit, relève les chiffres avant 30 jours, sinon ils sont perdus.
