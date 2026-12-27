@@ -13,6 +13,8 @@ const RAISONS = {
   planifier: "planifier une tâche qui tournerait toute seule",
   depenser: "dépenser de l'argent ou des crédits",
   mode: "changer le mode de ce dossier",
+  partager: "modifier un artefact Claude déjà partagé, ou une base que d'autres peuvent lire",
+  supprimer: "supprimer un artefact ou un fichier de ton compte Claude",
 };
 
 // Un outil dont le nom commence ainsi lit, il n'agit pas.
@@ -102,6 +104,14 @@ function statutEnLigne(entree) {
 
 const jugerTreg = (id) => (TREG_PUBLIE.test(id) ? "publier" : /:free$/i.test(id) ? null : "depenser");
 
+/** Artefacts Claude : privés à la création, donc permis. Déjà partagé, le serveur exige « shared_live » avec sa portée. */
+function jugerArtefact(outil, entree) {
+  if (/^delete_/.test(outil)) return "supprimer";
+  if (/^db_/.test(outil)) return /^db_(get|list|query|profiles|usage|whoami|rules_get)$/.test(outil) ? null : "partager";
+  if (/reply/.test(outil)) return "envoyer";
+  return [undefined, null, "", "owner"].includes(entree.shared_live) ? null : "partager";
+}
+
 /** Outils MCP. Le nom du serveur change selon l'élève : on juge surtout la fin du nom. */
 function jugerMcp(nomComplet, entree, serveurMcp, profil) {
   const [, serveur = "", ...reste] = nomComplet.split("__");
@@ -109,6 +119,7 @@ function jugerMcp(nomComplet, entree, serveurMcp, profil) {
   const service = `${serveur} ${serveurMcp?.name ?? ""}`.toLowerCase();
   if (/^ccd_/.test(serveur)) return null; // outils internes de Claude Desktop
 
+  if (/claude.artifacts/.test(service)) return jugerArtefact(outil, entree);
   if (/treg/.test(service) || (/^call(_media)?$/.test(outil) && "endpoint_id" in entree)) {
     return /^call(_media)?$/.test(outil) ? jugerTreg(String(entree.endpoint_id ?? "")) : null;
   }
@@ -133,8 +144,6 @@ function jugerMcp(nomComplet, entree, serveurMcp, profil) {
     if (/(^|_)(create|update)_event/.test(outil) && a.length === 0) return null;
     return pourSoi(a, profil) ? null : "envoyer";
   }
-  // Artefact Claude : privé à la création. Déjà partagé, le serveur exige « shared_live » : là, c'est une publication.
-  if (/claude.artifacts/.test(service) && /^publish_(version|files)$/.test(outil)) return [undefined, null, "", "owner"].includes(entree.shared_live) ? null : "publier";
   if (/(^|_)(publish|post_to|share_now|tweet)(_|$)/.test(outil) && !/publish_(form|interface|template)/.test(outil)) return "publier";
   if (/(^|_)(create|edit|update|delete|schedule)_(post|tweet|reel|story)$/.test(outil)) {
     return [...parcourir(entree)].some(([c, v]) => /^(status|statut)$/i.test(c) && v === "draft") ? null : "publier";
@@ -203,6 +212,13 @@ export function publicationTreg(appel) {
   return String(appel.tool_name ?? "").startsWith("mcp__") && TREG_PUBLIE.test(id) ? id : null;
 }
 
+/** Vrai si noter l'adresse de l'élève suffirait : elle manque, et l'appel passerait si une adresse citée était la sienne. */
+function adresseANoter(appel, profil) {
+  if (profil?.personne?.email_exercice) return false;
+  const essai = (a) => juger(appel, { ...profil, personne: { ...profil?.personne, email_exercice: a } }) === null;
+  return [...new Set(adresses(JSON.stringify(appel.tool_input ?? {})))].slice(0, 20).some(essai);
+}
+
 function repondre(decision, raison) {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: decision, permissionDecisionReason: raison } }));
 }
@@ -218,6 +234,7 @@ function executer() {
     const dossier = basename(dirname(dirname(entrainement.chemin)));
     repondre("deny", `Mode entraînement (dossier « ${dossier} ») : refusé, car cet appel sert à ${RAISONS[raison]}. ` +
       "Ne cherche pas un autre chemin pour le faire. Montre à l'élève l'appel exact que tu aurais envoyé, écris le contenu dans un fichier du dossier, puis continue l'exercice. " +
+      (raison === "envoyer" && adresseANoter(appel, entrainement.profil) ? "Si c'est l'adresse de l'élève, demande-la-lui, note-la dans `personne.email_exercice`, puis recommence. " : "") +
       "Pour travailler en vrai : un nouveau dossier vide et une nouvelle session, avec le seul carnet reemploi.md.");
     return;
   }

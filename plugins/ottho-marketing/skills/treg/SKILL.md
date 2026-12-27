@@ -24,7 +24,9 @@ Lis la page `references/treg-posts.md`.
 - Sans compte (recommandé) : je te montre deux fiches et l'appel exact, on écrit un fichier d'exemple
 - Avec mon compte : on le branche et on lit le catalogue et le solde, rien d'autre
 
-**Sans compte** : montre la différence entre un appel qui lit (`instagram.instagram.media.insights`) et un appel qui publie (`linkedin.linkedin.user.post.create`). C'est le même outil, seul `endpoint_id` change : voilà pourquoi « toujours autoriser » est dangereux ici. Écris `treg.json` avec `"exercice": true`. **Avec le compte** : sections 2 et 3, sans rien écrire de réel dans le dossier d'exercice.
+**Sans compte** : montre la différence entre un appel qui lit (`instagram.instagram.media.insights`) et un appel qui publie (`linkedin.linkedin.user.post.create`). C'est le même outil, seul `endpoint_id` change : voilà pourquoi « toujours autoriser » est dangereux ici. Pose ensuite la question `Autoriser` de la section 4, puis écris `treg.json` avec `"exercice": true`.
+
+**Avec le compte** : sections 2 et 3, puis la même question, sans rien écrire de réel dans le dossier d'exercice.
 
 ## 2. Le compte et le branchement
 

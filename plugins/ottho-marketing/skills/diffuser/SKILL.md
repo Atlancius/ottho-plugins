@@ -41,7 +41,7 @@ En vrai projet, ne propose que des réseaux présents dans `buffer.json` ou `tre
 - Trois (recommandé) : une semaine tranquille
 - Cinq : un angle par jour ouvré, seulement si l'article dépasse 300 mots
 
-Un angle par post, jamais le même texte décliné : le **problème** (la gêne que l'article résout), le **contre-pied** (une croyance qu'il démonte), l'**histoire** (un cas, un avant, un après), la **liste** (trois points), la **coulisse** (pourquoi cet article existe). Propose les angles retenus et fais valider.
+Un angle par post, jamais le même texte décliné : le **problème** (la gêne que l'article résout), le **contre-pied** (une croyance qu'il démonte), l'**histoire** (un avant, un après, pris dans l'article), la **liste** (trois points), la **coulisse** (pourquoi cet article existe, d'après l'article ou une réponse de l'élève). Pour chaque angle, cite la phrase de l'article qui le porte ; aucune phrase : prends un autre angle. Propose les angles retenus et fais valider.
 
 Dates par défaut : prochains jours ouvrés, 9 h, un post par jour. Saute les dates déjà prises : lis `.marketing/diffusion.md` et chaque `posts.md` de `.marketing/brouillons/`, plus la liste des posts de Buffer en vrai projet.
 
@@ -51,13 +51,15 @@ Lis le skill de voix (`ton.skill_voix`) avant d'écrire. Absent : dis-le, le ton
 
 | Réseau | Longueur | Ton |
 |---|---|---|
-| LinkedIn | 150 à 250 mots, lignes courtes | professionnel, première personne, une leçon |
+| LinkedIn | 150 à 250 mots, lignes courtes | professionnel, une leçon ; « je » seulement pour un vécu donné par l'élève |
 | Instagram | 100 à 150 mots | l'image d'abord, un texte qui accroche |
 | Facebook | 100 à 200 mots | accessible, on raconte |
 | Threads | 100 à 200 mots | conversation, une question |
 | X | 280 caractères | direct, une idée |
 
-Un seul appel à l'action. L'adresse de l'article va dans chaque post, **sauf sur Instagram** : la légende dit « lien dans le profil », sans adresse. Aucun emoji ni flèche, sauf si la voix les admet. Aucun chiffre ni témoignage inventé.
+Un seul appel à l'action. L'adresse de l'article va dans chaque post, **sauf sur Instagram** : la légende dit « lien dans le profil », sans adresse. Aucun emoji ni flèche, sauf si la voix les admet. Aucun chiffre, témoignage, client ni souvenir inventé.
+
+Avant d'afficher, relis chaque phrase en « je », « nous », « un client » ou « hier » : d'où vient-elle ? Ni de l'article, ni du profil, ni d'une réponse : récris-la.
 
 Affiche chaque post avec son réseau, son angle et sa date, puis :
 

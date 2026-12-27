@@ -59,7 +59,8 @@ un seul appel à l'action.
 
 INTERDIT
 Publier : l'article reste en BROUILLON, sans exception.
-Inventer un chiffre, un prix, une date, une citation ou un témoignage.
+Inventer un chiffre, un prix, une date, une citation, un témoignage
+ou un souvenir en « je » ou en « nous ».
 Utiliser un tiret cadratin.
 
 RÉSULTAT

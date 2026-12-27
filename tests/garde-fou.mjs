@@ -103,7 +103,18 @@ export const CAS = [
   ["Airtable, post Facebook", airtable([{ key: "post", type: "facebookPagesCreatePost", inputs: {} }]), true],
   ["Automatisation d'un autre service, contenu inconnu", mcp("resend__create-automation", { name: "x", steps: [] }), true],
   ["Artefact Claude privé", mcp("claude-artifacts__publish_version", { title: "Maquette (exercice)", content: "<!DOCTYPE html>" }), false],
-  ["Artefact Claude déjà partagé", mcp("claude-artifacts__publish_files", { slug: "x", shared_live: "public", files: [] }), true],
+  ["Artefact Claude, fichiers", mcp("claude-artifacts__publish_files", { slug: "x", base_version: "1", files: [] }), false],
+  ["Artefact Claude, nouvelle version", mcp("claude-artifacts__edit_version", { slug: "x", base_version: "1", shared_live: "owner", edits: [] }), false],
+  ["Artefact Claude, depuis un modèle", mcp("claude-artifacts__create_from_type", { type: "design" }), false],
+  ["Artefact Claude, lire sa base", mcp("claude-artifacts__db_query", { slug: "x" }), false],
+  ["Artefact Claude reconnu par le nom du serveur", mcp(`${UUID}__publish_version`, { title: "x" }, "Claude Artifacts"), false],
+  ["Artefact Claude déjà partagé, fichiers", mcp("claude-artifacts__publish_files", { slug: "x", shared_live: "public", files: [] }), true],
+  ["Artefact Claude déjà partagé, retouche", mcp("claude-artifacts__edit_version", { slug: "x", shared_live: "org", edits: [] }), true],
+  ["Artefact Claude, supprimer", mcp("claude-artifacts__delete_artifact", { slug: "x" }), true],
+  ["Artefact Claude, supprimer un fichier", mcp("claude-artifacts__delete_asset", { slug: "x" }), true],
+  ["Artefact Claude, écrire dans sa base", mcp("claude-artifacts__db_write", { slug: "x" }), true],
+  ["Artefact Claude, retoucher sa base", mcp("claude-artifacts__db_str_replace", { slug: "x" }), true],
+  ["Artefact Claude, répondre à un commentaire", mcp("claude-artifacts__reply_comment", { slug: "x" }), true],
   ["Publication d'un autre service", mcp("site__publish_version", { content: "x" }), true],
 ];
 
@@ -118,13 +129,15 @@ function dossier(nom, profil) {
   return d;
 }
 
-/** Lance le script comme le fait l'agent et rend la décision : deny, ask ou null. */
-function decision(appel, cwd, options = {}) {
+/** Lance le script comme le fait l'agent et rend sa réponse complète, ou null s'il laisse passer. */
+function reponse(appel, cwd, options = {}) {
   const env = { ...process.env, CLAUDE_PROJECT_DIR: options.projet ?? "" };
   const r = spawnSync(process.execPath, [SCRIPT, ...(options.args ?? [])], { input: JSON.stringify({ hook_event_name: "PreToolUse", cwd, ...appel }), encoding: "utf8", env });
-  if (r.status !== 0) return `erreur ${r.stderr}`;
-  return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.permissionDecision : null;
+  if (r.status !== 0) return { permissionDecision: `erreur ${r.stderr}` };
+  return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput : null;
 }
+/** La décision seule : deny, ask ou null. */
+const decision = (...args) => reponse(...args)?.permissionDecision ?? null;
 
 export function lancer(verifier) {
   const entrainement = dossier("natura-fizz", { mode: "entrainement", personne: { email_exercice: "eleve@exemple.fr" } });
@@ -135,6 +148,16 @@ export function lancer(verifier) {
     verifier(decision(appel, entrainement) === (refuse ? "deny" : null), `garde-fou, entraînement : ${libelle} ${refuse ? "refusé" : "accepté"}`);
   }
   for (const [libelle, appel] of [CAS[0], CAS[7], CAS[14], CAS[46]]) verifier(decision(appel, vide) === null, `garde-fou, sans profil : ${libelle} accepté`);
+  // Adresse de l'élève absente du profil : le refus dit comment la noter, seulement si cela suffit à débloquer l'envoi.
+  const sansAdresse = dossier("natura-fizz-sans-adresse", { mode: "entrainement", personne: { email_exercice: null } });
+  const conseil = (appel, cwd) => { const r = reponse(appel, cwd); return r?.permissionDecision === "deny" ? r.permissionDecisionReason.includes("note-la dans `personne.email_exercice`") : null; };
+  const gmail = (to) => mcp("gmail__send_message", { to });
+  verifier(conseil(gmail(MOI), sansAdresse) === true, "garde-fou, adresse absente : email refusé, avec la façon de noter l'adresse");
+  verifier(conseil(airtable([email({ to: fixe(MOI) }), DATE]), sansAdresse) === true, "garde-fou, adresse absente : automatisation Airtable refusée, avec la façon de noter l'adresse");
+  verifier(conseil(airtable([email({ to: DE_LA_FICHE })]), sansAdresse) === false, "garde-fou, adresse absente : destinataire lu dans une fiche refusé, sans conseil");
+  verifier(conseil(mcp("brevo__transac_email_v4_email_send", { to: [{ email: MOI }] }), sansAdresse) === false, "garde-fou, adresse absente : Brevo refusé, sans conseil inutile");
+  verifier(conseil(gmail("client@example.com"), entrainement) === false, "garde-fou, adresse notée : email à un tiers refusé, sans conseil");
+  verifier(conseil(airtable([email({ to: fixe("client@example.com") })]), entrainement) === false, "garde-fou, adresse notée : automatisation vers un tiers refusée, sans conseil");
   verifier(decision(post, reel) === null, "garde-fou, vrai projet : Buffer accepté");
   verifier(decision(mcp("treg__call", LINKEDIN), reel) === "ask", "garde-fou, vrai projet : publication Treg soumise à l'accord");
   verifier(decision(mcp("treg__call", { endpoint_id: "treg.linkedin.post.detail" }), reel) === null, "garde-fou, vrai projet : lecture Treg acceptée");

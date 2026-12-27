@@ -49,6 +49,12 @@ Relève dans la matière : longueur des phrases, façon d'ouvrir et de conclure,
 
 « Ton direct » s'interprète de dix façons. Deux phrases côte à côte, l'une acceptée, l'autre refusée, ne laissent aucun doute.
 
+**Dans Claude Code, en faisant valider ces phrases, préviens aussi l'élève.** Une fenêtre va s'ouvrir, et un élève surpris refuse :
+
+> « Ensuite, Claude Code te demandera ton accord pour écrire dans le dossier `.claude`. Vérifie que le chemin finit par `<nom>/SKILL.md`, puis accepte pour toute la session. Si tu refuses, je garde la fiche dans `.marketing/`. »
+
+Dans Codex, l'accord peut être demandé pour `.agents` : même message, avec ce dossier.
+
 - **Trois validés** : des phrases réelles de l'élève ; en entraînement, celles qu'il vient de choisir.
 - **Trois refusés** : des phrases que la marque ne dirait jamais, validées par l'élève.
 
@@ -84,14 +90,9 @@ description: Le ton de <marque ou prénom> pour tout contenu publié (post, emai
 - « <phrase> » (<pourquoi>)
 ```
 
-**La fiche est prête. Fais ces trois choses, dans cet ordre :**
+Rappelle la demande d'accord en une phrase si tu ne l'as pas encore annoncée, puis écris le fichier.
 
-1. **Préviens l'élève dans le chat**, même s'il a déjà dit « écris la fiche ». Le dossier `.claude` est protégé : une fenêtre va demander l'accord, et un élève surpris refuse. Affiche :
-
-   > « Claude Code va te demander ton accord pour écrire dans `.claude`. Vérifie que le chemin finit par `<nom>/SKILL.md`, puis accepte pour toute la session. Si tu refuses, je garde la fiche dans `.marketing/`. »
-
-2. **Écris le fichier.** Dans Codex, l'accord peut être demandé pour `.agents` : même message, avec ce dossier.
-3. **Écriture refusée : n'insiste pas.** Écris la fiche dans `.marketing/<nom>.md`, enregistre `OTTHO noter voix en_cours fiche=".marketing/<nom>.md"`, dis à l'élève où elle est et comment la ranger : relancer ce skill et accepter. L'étape n'est pas faite tant que le skill n'est pas à sa place.
+**Écriture refusée : n'insiste pas.** Écris la fiche dans `.marketing/<nom>.md`, enregistre `OTTHO noter voix en_cours fiche=".marketing/<nom>.md"`, dis à l'élève où elle est et comment la ranger : relancer ce skill et accepter. L'étape n'est pas faite tant que le skill n'est pas à sa place.
 
 ## 5. Le test
 

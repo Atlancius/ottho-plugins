@@ -32,7 +32,7 @@ Réponse « une preuve ou une offre » :
 - Un cas client (recommandé) : un avant, un après, ce qui a changé
 - Une offre : son contenu, son prix, sa limite si elle est vraie
 
-En entraînement, un cas client est inventé et porte la mention « fictif » ; une offre vise les revendeurs, sans prix.
+En entraînement, demande d'abord : « Quel client on imagine, et qu'est-ce qui a changé pour lui ? » Le cas part de cette réponse et porte la mention « fictif ». Une offre vise les revendeurs, sans prix.
 
 Puis le destinataire (un client du panel) et **une seule** action attendue : lire, répondre, demander à être rappelé. Vrai projet : la matière vient de l'élève. Rien d'inventé, ce qui manque est marqué `[à fournir]`.
 
@@ -43,8 +43,9 @@ Lis le skill de voix d'abord.
 - **Objet** : cinq propositions dans trois registres (inquiétude, curiosité, utilité). Fais choisir parmi les trois meilleures. « Newsletter n° 45 » ne promet rien.
 - **Préambule** : il prolonge l'objet, il ne le répète pas.
 - **Ouverture** : une question, un chiffre vrai ou une scène. Jamais « J'espère que tu vas bien ».
-- **Corps** : 150 à 250 mots. Faire connaître : donner sans vendre. Faire réfléchir : une histoire, avant et après. Faire acheter : l'offre, franchement.
+- **Corps** : 150 à 250 mots. Faire connaître : donner sans vendre. Faire réfléchir : une histoire, avant et après, tirée de l'article ou d'une réponse de l'élève. Faire acheter : l'offre, franchement.
 - **Un seul** appel à l'action. Un email qui demande trois choses n'en obtient aucune.
+- **Aucun vécu inventé** : pas de souvenir, de client ni d'anecdote en « je » ou en « nous » sans source dans l'article, le profil ou une réponse. Relis chaque phrase de ce type avant d'afficher.
 
 Une séquence : un tableau (numéro, objet, but, délai, action), puis chaque email, puis la règle de sortie : on quitte la séquence dès que l'action est faite.
 

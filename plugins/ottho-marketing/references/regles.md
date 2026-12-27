@@ -17,7 +17,8 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 
 ## Écrire juste
 
-- N'invente ni chiffre, ni témoignage, ni prix, ni date, ni citation. Ce qui manque est demandé ou marqué `[à fournir]`. En entraînement, l'inventé est permis et marqué « fictif ».
+- N'invente ni chiffre, ni témoignage, ni prix, ni date, ni citation. Ce qui manque est demandé ou marqué `[à fournir]`. En entraînement, l'inventé est permis et marqué « fictif », sauf ce qui suit.
+- **Aucun vécu inventé, en entraînement non plus.** Un souvenir, un client, une conversation ou une anecdote en « je » ou en « nous » vient de l'article, du profil ou d'une réponse de l'élève. « Hier, une cliente m'a dit » sans source : supprime. À la place, une scène au présent que tout le monde connaît (« 18 h, la terrasse, un verre qui tinte »), ou une question à l'élève.
 - Aucun tiret cadratin ni demi-cadratin dans un contenu : virgule, deux-points, parenthèses ou point.
 - Lis le skill de voix (`ton.skill_voix` du profil) avant d'écrire.
 - **En entraînement, l'adresse d'un article est toujours `https://natura-fizz.example/magazine/<slug>.html`**, où `<slug>` est le nom de son fichier sans `.md`. Elle est fictive : dis-le, et n'en invente pas d'autre.

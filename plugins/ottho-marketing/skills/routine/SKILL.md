@@ -64,6 +64,8 @@ Décliner en posts le dernier article de <blog>, en BROUILLON.
    L'adresse de l'article va dans chaque post, sauf sur Instagram :
    écris « lien dans le profil », jamais l'adresse dans la légende.
    Aucun chiffre ni témoignage inventé. Aucun tiret cadratin.
+   Aucun souvenir, client ni anecdote en « je » ou en « nous » absent de
+   l'article. L'article n'en donne pas : prends un autre angle.
    Dates : les <n> prochains jours ouvrés encore libres, 9 h (<fuseau>).
 5. Images : <image de l'article, ou outil choisi>, avec un texte alternatif.
 6. <Destination, voir ci-dessous>

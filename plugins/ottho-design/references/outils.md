@@ -17,7 +17,7 @@ Tous facultatifs. Le HTML dans le dossier reste la voie normale : gratuit, sans 
 L'adresse `claude.ai/design` ne mène plus à un service à part : il a fermé le 14 décembre 2026. Le dessin se fait maintenant dans Claude.
 
 - Dans une conversation : **Output**, puis **Design**. Ou bien la page des artefacts, avec un modèle Design.
-- Dans Claude Code : `/design`. Le résultat est un artefact privé dans ton compte, pas un fichier de ton dossier. Dans un dossier d'entraînement, le garde-fou peut refuser de le créer : reste en HTML, ne cherche pas à le contourner.
+- Dans Claude Code : `/design`. Le résultat est un artefact privé dans ton compte, pas un fichier de ton dossier. Dans un dossier d'entraînement, le garde-fou laisse créer et modifier un artefact privé. Il refuse de le supprimer et de modifier un artefact partagé : ne le partage pas pendant l'exercice.
 - Revenir au dossier : menu sous le nom du dessin, **Hand off to Claude Code**, ou **Share**, **Export**, HTML.
 - Les design systems n'existent pas dans le plan Free. Donne-lui `DESIGN.md` en pièce jointe, cela suffit pour une page.
 
