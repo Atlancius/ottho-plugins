@@ -13,12 +13,12 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 | `CALCUL calculer fois=5 par=semaine minutes=6 creation=120 regle=fixe signal=fiche` | le point d'équilibre, l'avis, l'outil conseillé |
 | `CALCUL contacts <fichier> statut="devis envoyé" jours=7` | doublons, fiches sans email, fiches concernées |
 | `CALCUL prochaine` | le nom de la prochaine fiche |
-| `CALCUL verifier <fiche>` | ce qui manque dans la fiche |
+| `CALCUL verifier <fiche>` | ce qui manque dans la fiche et, en entraînement, chaque adresse de la partie « Action » qui n'est pas celle de l'élève |
 
 - `par` : `jour` (5 jours par semaine), `semaine`, `mois`, `an`. `regle` : `fixe`, `variable`, `jugement`. `signal` : `fiche`, `contact`, `horaire`.
 - Avis : 4 semaines ou moins, oui ; jusqu'à 12, oui si elle te pèse ; au-delà, plus tard ; jugement, non.
 - Une tâche rare écrite en fréquence arrondie peut donner un résultat un peu différent : 67 ou 69 semaines, c'est le même avis. Accepte les deux.
-- Le lancement du script est refusé : fais la même division à la main, montre-la, et dis que le contrôle automatique n'a pas tourné.
+- Le lancement du script est refusé : fais la même division à la main, montre-la, et dis que le contrôle automatique n'a pas tourné. Pour `verifier`, ne donne aucun verdict : seul le script dit si la fiche passe.
 
 ## Jamais sans l'élève
 

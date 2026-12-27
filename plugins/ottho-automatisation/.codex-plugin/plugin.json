@@ -1,6 +1,6 @@
 {
   "name": "ottho-automatisation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Qu'est-ce que j'automatise ? Un assistant à questions part d'une tâche que tu refais vraiment, calcule en combien de semaines l'automatiser se rembourse, conseille l'outil, puis écrit la fiche et guide l'essai jusqu'à l'arrêt. Démarrer avec le skill start.",
   "author": { "name": "Ottho Academy", "url": "https://academy.ottho.co" },
   "homepage": "https://academy.ottho.co",

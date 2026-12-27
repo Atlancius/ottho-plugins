@@ -101,3 +101,19 @@
 - **Correctif** : `mise-en-ligne.md`, partie « Avant » (activation, expéditeur, clé restreinte), et `pannes.md`.
 - **Preuve** : aide de Brevo, articles 115000188150, 209467485, 5740111683858 et 14925263522578, lus par la session du module 6 et retrouvés par recherche. Aucun envoi réel joué.
 - **Prévention** : un service extérieur se vérifie avec un compte neuf en tête, pas avec le sien.
+
+## 0014. Un second destinataire accepté par le contrôle de la fiche
+
+- **Symptôme** : une fiche d'exercice qui écrit à l'élève « avec copie à un.ami@example.net » est jugée complète.
+- **Cause** : `verifier` cherchait seulement les adresses en `example.com`, celles des prospects.
+- **Correctif** : `destinataires` dans `plugins/ottho-automatisation/scripts/equilibre.mjs` compare chaque adresse de « Action » à `personne.email_exercice`. Profil sans adresse : refus, avec la façon de la noter. Le vrai projet n'est pas concerné.
+- **Preuve** : deux tests dans `plugins/ottho-automatisation/tests/equilibre.mjs`, le premier échoue sans la correction. Essai 42.
+- **Prévention** : un contrôle de destinataire compare à la seule adresse permise, il ne cherche pas les adresses interdites.
+
+## 0015. Les adresses des prospects copiées dans un outil qui envoie
+
+- **Symptôme** : la table « Prospects » se créait dans Airtable avec toutes les colonnes du fichier, `email` compris.
+- **Cause** : la consigne disait « les colonnes du fichier », sans exception.
+- **Correctif** : `email` est exclue dans `plugins/ottho-automatisation/references/construire.md`. Une table plus ancienne qui l'a encore se corrige avant de continuer.
+- **Preuve** : essai 41, appel prévu seulement. Création réelle dans Airtable non essayée.
+- **Prévention** : une donnée dont l'outil n'a pas besoin n'y entre pas.

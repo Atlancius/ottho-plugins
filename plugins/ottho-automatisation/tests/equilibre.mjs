@@ -127,6 +127,32 @@ cas("entraînement : « (exercice) » et aucun prospect destinataire", () => {
   ecrire("f.md", FICHE.replace(" (exercice)", "").replace("## Action\n\nUne phrase.", "## Action\n\nÉcrire à lea@example.com."), modes.entrainement);
   assert.equal(lancer(["verifier", "f.md"], modes.entrainement).manque.length, 2);
 });
+cas("entraînement : seule l'adresse de l'élève est admise dans « Action »", () => {
+  const profil = (email) => ecrire(".ottho/profil.json", JSON.stringify({ version: 1, mode: "entrainement", personne: { email_exercice: email } }), modes.entrainement);
+  const juger = (action) => {
+    ecrire("f.md", FICHE.replace("## Action\n\nUne phrase.", `## Action\n\n${action}`), modes.entrainement);
+    return lancer(["verifier", "f.md"], modes.entrainement).manque;
+  };
+  profil("Eleve@exemple.test");
+  assert.deepEqual(juger("Envoyer un email à eleve@exemple.test, et à personne d'autre."), []);
+  assert.deepEqual(juger("Envoyer un email à [Eleve](mailto:ELEVE@exemple.test)."), []);
+  const copie = juger("Un email à eleve@exemple.test, copie à un.ami@example.net.");
+  assert.equal(copie.length, 1);
+  assert.match(copie[0], /écrit aussi à un\.ami@example\.net : un seul destinataire/);
+  const prospect = juger("Un email à hugo.terrier@example.com.");
+  assert.equal(prospect.length, 1);
+  assert.match(prospect[0], /écrit à un prospect \(hugo\.terrier@example\.com\)/);
+  assert.equal(juger("À hugo.terrier@example.com, copie à un.ami@example.net.").length, 2);
+  assert.match(juger("Un email à autre.eleve@exemple.test.")[0], /autre\.eleve@exemple\.test/);
+  // Sans adresse dans le profil, rien ne prouve que celle de la fiche est la bonne.
+  profil(null);
+  assert.match(juger("Un email à eleve@exemple.test.")[0], /n'est pas dans le profil/);
+  assert.deepEqual(juger("Un email à [à fournir]."), []);
+});
+cas("vrai projet : l'adresse d'un client dans « Action » n'est pas jugée ici", () => {
+  ecrire("f.md", FICHE.replace("## Action\n\nUne phrase.", "## Action\n\nPréparer un brouillon pour contact@client.test."), modes.reel);
+  assert.equal(lancer(["verifier", "f.md"], modes.reel).complete, true);
+});
 
 // Les fichiers du pack de l'élève, si leur dossier est donné
 const pack = process.argv[2];

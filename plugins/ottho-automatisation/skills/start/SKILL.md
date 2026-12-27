@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Qu'est-ce que j'automatise ? Part d'une tâche que tu refais vraiment, calcule en combien de semaines l'automatiser se rembourse, conseille de la garder à la main ou de la confier à une tâche planifiée, à Airtable ou à Brevo, écrit la fiche automatisations/fiche-NN.md, puis guide l'essai jusqu'à l'arrêt. Exercice sur Natura Fizz ou vrai projet. Déclencheurs : quoi automatiser, cette tâche me prend du temps, automatiser mes relances, reprendre ma fiche, /ottho-automatisation:start, $ottho-automatisation:start."
+description: "Qu'est-ce que j'automatise ? Part d'une tâche que tu refais vraiment, calcule en combien de semaines l'automatiser se rembourse, conseille de la garder à la main ou de la confier à une tâche planifiée, à Airtable ou à Brevo, écrit la fiche automatisations/fiche-NN.md, puis guide l'essai jusqu'à l'arrêt. Exercice sur Natura Fizz ou vrai projet. Déclencheurs : quoi automatiser, cette tâche me prend du temps, automatiser mes relances, vérifier ma fiche, reprendre ma fiche, /ottho-automatisation:start, $ottho-automatisation:start."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/equilibre.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/scripts/equilibre.mjs" *)
 ---
 
@@ -18,6 +18,10 @@ Une tâche, une fiche. Tu poses une question, puis tu attends. `CALCUL` désigne
 
 Les cinq étapes forment un seul parcours : d'une étape à l'autre, une phrase suffit, puis la question suivante. La fiche de sortie s'affiche une seule fois, à la clôture, ou quand l'élève veut s'arrêter.
 
+**En entrant dans une étape, avant sa première question** : `OTTHO noter <etape> en_cours`. L'élève peut s'arrêter à cette question. Sans cette ligne, **Reprendre** ne lui serait pas proposé la fois suivante.
+
+**L'élève demande de contrôler sa fiche** (« Relance ton contrôle de la fiche », « vérifie la fiche ») : lance `CALCUL verifier <fiche>`, tout de suite et à chaque demande. Cela vaut aussi pour une réponse libre à un menu, et avec « sans rien modifier » : le script lit, il n'écrit rien. Ni ta relecture ni un résultat précédent ne le remplacent, la fiche a pu changer. Sans nom donné : la fiche notée à l'étape `fiche`, sinon celle du plus grand numéro. Dis d'abord si elle passe ou non, cite chaque ligne de `manque` avec l'adresse en cause, et laisse l'élève corriger lui-même son fichier. Puis repose la question restée ouverte, avec ses options.
+
 ## 1. Le mode, la reprise, le diagnostic
 
 Suis les sections 2, 3 et 4 de `assistant.md`. Pour la question « Outils », propose : Airtable, Brevo, Claude Desktop, Gmail.
@@ -33,7 +37,7 @@ Nouvelle fiche : remets les cinq étapes à `a_faire`, puis commence.
 
 ## 2. La tâche
 
-Étape : `tache`.
+Étape : `tache`. Commence par `OTTHO noter tache en_cours`.
 
 **En entraînement.** `CALCUL taches donnees/taches-FICTIF.csv`. Montre les six tâches, numérotées, avec leur fréquence et leur durée. Demande dans le chat : « Laquelle te paraît la plus pénible à refaire ? » « Je ne sais pas » : prends la première.
 
@@ -106,11 +110,11 @@ Résume en quatre lignes (déclencheur, action, limite, destinataire), demande l
 Étape : `essai`. `OTTHO page references/construire.md`, puis suis la partie de l'outil choisi, dans le bon mode.
 
 **Question, `L'essai`** : « On construit et on essaie maintenant ? »
-- Oui (recommandé) : environ 20 minutes, avec un seul destinataire
+- Oui (recommandé) : environ 25 minutes, avec un seul destinataire
 - Plus tard : la fiche garde l'essai prévu, on reprend ici
 - Montre-moi seulement : j'écris l'appel exact, sans rien envoyer
 
-« Plus tard » : laisse l'étape `en_cours` et va à la clôture. « Montre-moi seulement », ou outil non branché : écris l'« Appel prévu, non envoyé » dans la fiche, dis que l'essai n'a pas eu lieu, `OTTHO noter essai saute`.
+« Plus tard » : laisse l'étape `en_cours` et va à la clôture. « Montre-moi seulement », ou outil non branché : écris l'« Appel prévu, non envoyé » dans la partie « Preuve » de la fiche, dis que l'essai n'a pas eu lieu, `OTTHO noter essai saute`.
 
 Un essai réussi se prouve : heure, donnée utilisée, résultat attendu, résultat obtenu. Écris-le dans la partie « Preuve ». Résultat différent : cherche la cause, corrige une seule chose, recommence.
 
@@ -130,4 +134,4 @@ Fais utiliser le bouton d'arrêt par l'élève au moins une fois. Relis ensuite 
 
 Rouvre la fiche et relis-la. Affiche la fiche de sortie, avec ce qui est allumé et ce qui est éteint. Puis demande trois lignes pour `reemploi.md`, section « Module 8 : Claude + Automatisation » : une méthode, un réglage, un piège. L'élève les dit, tu les écris, sans aucun nom ni chiffre de l'exercice. Explique ce qu'est chaque ligne sans donner d'exemple tiré de la séance : la réponse doit venir de lui. « Je ne sais pas » : propose une ligne, il la garde ou la change.
 
-En entraînement, termine par : « Dans ton vrai projet, quelle tâche passerais-tu au calcul en premier ? » Sa réponse n'a pas à être écrite.
+En entraînement, arrête-toi là : aucune question sur le vrai projet de l'élève. En vrai projet, termine par : « Quelle autre tâche passerais-tu au calcul ensuite ? » Sa réponse n'a pas à être écrite.

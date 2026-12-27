@@ -6,7 +6,7 @@
     { "cle": "tache", "titre": "La tâche", "duree": "5 min" },
     { "cle": "calcul", "titre": "Le calcul et le conseil", "duree": "10 min" },
     { "cle": "fiche", "titre": "La fiche", "duree": "10 min" },
-    { "cle": "essai", "titre": "Construire et essayer", "duree": "20 min" },
+    { "cle": "essai", "titre": "Construire et essayer", "duree": "25 min" },
     { "cle": "arret", "titre": "Éteindre et prouver", "duree": "5 min" }
   ]
 }

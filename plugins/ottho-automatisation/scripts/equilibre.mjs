@@ -110,6 +110,21 @@ export function prochaine() {
 
 const PARTIES = ["Déclencheur", "Données lues", "Action", "Limite", "Essai prévu", "Bouton d'arrêt", "Propriétaire", "Preuve"];
 
+const adressesDans = (texte) => [...new Set(texte.toLowerCase().match(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu) ?? [])];
+
+/** Entraînement : toute adresse de « Action » autre que celle de l'élève est un second destinataire. */
+function destinataires(action, eleve) {
+  const [moi] = adressesDans(String(eleve ?? ""));
+  const autres = adressesDans(action).filter((a) => a !== moi);
+  const prospects = autres.filter((a) => a.endsWith("@example.com"));
+  const inconnues = autres.filter((a) => !prospects.includes(a));
+  const manque = [];
+  if (prospects.length) manque.push(`l'action écrit à un prospect (${prospects.join(", ")}) : un seul destinataire, l'adresse de l'élève`);
+  if (inconnues.length && moi) manque.push(`l'action écrit aussi à ${inconnues.join(", ")} : un seul destinataire, l'adresse de l'élève`);
+  if (inconnues.length && !moi) manque.push(`l'action écrit à ${inconnues.join(", ")}, mais l'adresse de l'élève n'est pas dans le profil : demande-la, note-la dans personne.email_exercice, puis relance ce contrôle`);
+  return manque;
+}
+
 export function verifier([fichier]) {
   if (!fichier || !existsSync(fichier)) refuser(`Fiche introuvable : ${fichier ?? "donne son chemin"}.`);
   const texte = readFileSync(fichier, "utf8").replaceAll("\u2019", "'");
@@ -120,10 +135,10 @@ export function verifier([fichier]) {
   const manque = PARTIES.filter((p) => !parties[sansAccent(p)]).map((p) => `partie « ${p} » vide ou absente`);
   if (/[\u2013\u2014]/.test(texte)) manque.push("tiret long : remplace-le par une virgule, deux-points ou un point");
   if (/<(?!https?:)[^>\n]{3,}>/.test(texte)) manque.push("une consigne entre chevrons est restée dans la fiche");
-  if (lireMode(process.cwd()).mode === "entrainement") {
+  const { mode, profil } = lireMode(process.cwd());
+  if (mode === "entrainement") {
     if (!/\(exercice\)/i.test(texte)) manque.push("la mention « (exercice) » dans le titre");
-    const prospects = [...new Set((parties["action"] ?? "").match(/[\w.+-]+@example\.com/gi) ?? [])];
-    if (prospects.length) manque.push(`l'action écrit à un prospect (${prospects.join(", ")}) : un seul destinataire, l'adresse de l'élève`);
+    manque.push(...destinataires(parties["action"] ?? "", profil?.personne?.email_exercice));
   }
   return { fichier: basename(fichier), complete: manque.length === 0, manque, a_fournir: (texte.match(/\[à fournir\]/gi) ?? []).length };
 }
