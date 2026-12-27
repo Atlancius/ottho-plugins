@@ -56,7 +56,7 @@ Lis la page `references/mise-en-ligne.md` et suis son tableau, geste par geste. 
 - Note l'adresse : `OTTHO noter deploy en_cours adresse="https://..."` et `OTTHO profil outils.hebergement=vercel`.
 - La règle du pare-feu se fait maintenant, pas « plus tard ». Guide l'élève écran par écran.
 
-Pas de compte Brevo : le site peut partir quand même. Le formulaire répondra « L'envoi ne marche pas pour le moment ». Dis-le.
+Pas de compte Brevo, ou l'envoi transactionnel pas encore activé : le site peut partir quand même. Le formulaire répondra « L'envoi ne marche pas pour le moment ». Dis-le.
 
 ## 4. Relire
 
@@ -64,7 +64,7 @@ Pas de compte Brevo : le site peut partir quand même. Le formulaire répondra �
 node "${CLAUDE_PLUGIN_ROOT}/outils/controle.mjs" en-ligne https://... --rafale
 ```
 
-Remplace par l'adresse courte. Le script visite chaque page, cherche les fuites et déclenche la limite de débit avec des demandes vides : aucun email ne part. Un point rouge : `corrige`, tout de suite.
+Remplace par l'adresse courte, celle de **Settings**, **Domains**. Le script visite chaque page, cherche les fuites et déclenche la limite de débit avec des demandes vides : aucun email ne part. Un point rouge : `corrige`, tout de suite.
 
 Puis l'élève, lui-même : il ouvre l'adresse sur son téléphone, envoie **une** demande, et attend l'email. « Reçu » vient de lui, pas de toi. Rien après cinq minutes : la page `references/pannes.md`, partie « Le formulaire, ou l'email ».
 

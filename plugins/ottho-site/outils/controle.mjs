@@ -32,6 +32,9 @@ const balises = (h, nom) => [...h.matchAll(new RegExp(`<${nom}\\b[^>]*>`, "gi"))
 const texteDe = (h) => h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const meta = (h, nom) => { const b = balises(h, "meta").find((x) => [attribut(x, "name"), attribut(x, "property")].some((v) => v?.toLowerCase() === nom)); return b ? attribut(b, "content") : null; };
 
+/** L'en-tête `X-Robots-Tag` écrit dans vercel.json, celui que l'élève maîtrise. */
+const robotsRegle = (site) => Object.entries(entetesDuSite(site)("/index.html")).find(([k]) => k.toLowerCase() === "x-robots-tag")?.[1] ?? "";
+
 function lirePages(site) {
   return parcourir(site).filter((f) => extname(f) === ".html").map((f) => {
     const html = sansCommentaires(readFileSync(f, "utf8"));
@@ -88,7 +91,7 @@ function avant({ site, mode }) {
   const pages = lirePages(site);
   const parPage = (test) => pages.filter((p) => !test(p)).map((p) => p.nom);
   const publies = parcourir(site).filter((f) => /\.(html|css|js|json|txt|xml|md|svg|webmanifest)$/.test(f) || /^\.env/.test(basename(f)));
-  const entete = Object.entries(entetesDuSite(site)("/index.html")).find(([k]) => k.toLowerCase() === "x-robots-tag")?.[1] ?? "";
+  const entete = robotsRegle(site);
   const vercelignore = existsSync(join(site, ".vercelignore")) ? readFileSync(join(site, ".vercelignore"), "utf8").split(/\r?\n/).map((l) => l.trim().replace(/\/$/, "")) : [];
   const robots = existsSync(join(site, "robots.txt")) ? readFileSync(join(site, "robots.txt"), "utf8") : "";
 
@@ -149,7 +152,7 @@ function seo({ site, mode }) {
   const c = carnet();
   const pages = lirePages(site);
   const utiles = pages.filter((p) => p.nom !== "404.html");
-  const entete = Object.entries(entetesDuSite(site)("/index.html")).find(([k]) => k.toLowerCase() === "x-robots-tag")?.[1] ?? "";
+  const entete = robotsRegle(site);
   const doublons = (champ) => utiles.filter((p, i) => p[champ] && utiles.findIndex((q) => q[champ] === p[champ]) !== i).map((p) => `${p.nom} : même ${champ} qu'une autre page`);
   c.bloquant("1. Un titre par page, unique, 60 signes environ", [...utiles.filter((p) => !p.titre || p.titre.length > 70).map((p) => `${p.nom} : ${p.titre.length} signes`), ...doublons("titre")]);
   c.bloquant("2. Une description par page, unique, 70 à 160 signes", [...utiles.filter((p) => p.description.length < 70 || p.description.length > 170).map((p) => `${p.nom} : ${p.description.length} signes`), ...doublons("description")]);
@@ -254,14 +257,16 @@ async function enLigne({ site, mode, args }) {
   const html = await accueil.text();
   const x = accueil.headers.get("x-robots-tag") ?? "";
   const robots = (meta(sansCommentaires(html), "robots") ?? "").toLowerCase();
+  // Vercel ajoute lui-même `noindex` sur ses adresses longues : l'en-tête reçu ne suffit pas, il faut aussi le réglage du dossier. Sans dossier `site/`, on ne sait pas.
+  const regle = existsSync(join(site, "index.html")) ? /noindex|none/i.test(robotsRegle(site)) : null;
   c.bloquant("L'accueil répond", accueil.status === 200 ? [] : [`code ${accueil.status}`]);
   if (mode === "entrainement") {
     c.bloquant("Adresse en .vercel.app", url.hostname.endsWith(".vercel.app") || ["localhost", "127.0.0.1"].includes(url.hostname) ? [] : [url.hostname]);
     c.bloquant("Bandeau présent", html.includes(BANDEAU) ? [] : ["bandeau absent"]);
-    c.bloquant("noindex en balise et en en-tête", [!robots.includes("noindex") && "balise absente", !x.includes("noindex") && "en-tête absent"].filter(Boolean));
+    c.bloquant("noindex en balise et en en-tête", [!robots.includes("noindex") && "balise absente", !x.includes("noindex") ? "en-tête absent" : regle === false && "en-tête ajouté par Vercel sur cette adresse, absent de vercel.json : l'adresse courte ne l'aura pas"].filter(Boolean));
   } else {
     c.bloquant("Aucun bandeau d'exercice", /marque fictive|exercice de formation/i.test(html) ? ["bandeau encore en ligne"] : []);
-    c.bloquant("Aucun noindex", [/noindex|none/.test(robots) && "balise", /noindex|none/i.test(x) && "en-tête"].filter(Boolean));
+    c.bloquant("Aucun noindex", [/noindex|none/.test(robots) && "balise", /noindex|none/i.test(x) && (regle !== false ? `en-tête${regle ? ", encore dans vercel.json" : ""}` : "en-tête ajouté par Vercel, pas par ton site : c'est une adresse longue. Relance avec celle de Settings, Domains")].filter(Boolean));
   }
   if (existsSync(join(site, "index.html"))) {
     const absentes = [];

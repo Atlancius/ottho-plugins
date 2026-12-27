@@ -63,7 +63,7 @@ C'est l'exercice du module. L'élève essaie d'abord à la main : le serveur loc
 <img src=x onerror="alert('piraté')"> <b>gras</b>
 ```
 
-L'email simulé apparaît dans `.ottho/emails-simules/`. Il l'ouvre : le code doit s'y lire en toutes lettres. Puis toutes les attaques d'un coup :
+L'email simulé apparaît dans `.ottho/emails-simules/`. Donne le chemin complet du fichier. Le dossier `.ottho` est caché sur Mac : Cmd + Maj + . l'affiche dans le Finder. Il l'ouvre : le code doit s'y lire en toutes lettres. Puis toutes les attaques d'un coup :
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/outils/controle.mjs" attaques
@@ -73,6 +73,6 @@ Montre le tableau : l'attaque, ce qu'on attend, ce qu'on obtient. L'email piég�
 
 ## 4. Ce qu'il faudra pour recevoir de vrais emails
 
-Rien maintenant. À la mise en ligne : un compte Brevo gratuit, une adresse d'expéditeur validée, une clé. L'élève peut créer le compte pendant que tu avances. **La clé ne passe jamais par le chat.** En entraînement, le seul destinataire est son adresse à lui.
+Rien maintenant. À la mise en ligne : un compte Brevo gratuit, une adresse d'expéditeur validée, une clé. L'élève peut créer le compte pendant que tu avances. **Un compte neuf doit souvent demander au support d'activer l'envoi transactionnel, un ou deux jours ouvrés : mieux vaut le faire aujourd'hui.** Le détail est dans `references/mise-en-ligne.md`, partie « Avant ». **La clé ne passe jamais par le chat.** En entraînement, le seul destinataire est son adresse à lui.
 
 `OTTHO noter formulaire fait`, puis la fiche de sortie avec le nombre de tests et d'attaques tenues. Suite : `seo-audit`.

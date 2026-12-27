@@ -5,7 +5,10 @@ Commandes et limites relevées le 27 décembre 2026 dans la documentation de Ver
 ## Avant
 
 - Un compte Vercel gratuit. **Le plan gratuit (Hobby) est réservé à un usage personnel, non commercial.** L'exercice y entre. Un site qui sert à vendre ou à trouver des clients demande le plan Pro, 20 $ par mois.
-- Un compte Brevo gratuit : 300 emails par jour. Une clé API, et une adresse d'expéditeur validée dans Brevo.
+- Un compte Brevo gratuit : 300 emails par jour. Trois réglages, faits par l'élève :
+  - **L'activation.** Sur un compte neuf, l'envoi transactionnel s'active à part, par un message au support depuis le compte (aide, « Support et tickets ») : l'adresse du site, « des emails transactionnels, pas de campagnes », quelques envois par mois. Compte un ou deux jours ouvrés. Sans réponse, le site peut partir : seul l'email attendra.
+  - **L'expéditeur.** Paramètres, Expéditeurs, domaines et IP : ajoute l'adresse, puis tape le code à 6 chiffres reçu. Une adresse gratuite (gmail.com, orange.fr) marche pour l'exercice, mais Brevo la remplace par une des siennes, en `brevosend.com` : c'est normal, cherche ce nom dans les indésirables. Vrai projet : une adresse à ton nom de domaine, authentifié dans Brevo.
+  - **La clé.** Paramètres, SMTP & API, Clés API et MCP. Un accès « Restricted » est proposé : prends-le, avec « All » pour « Transactional email » seulement. Volée, elle ne donne ni tes contacts ni tes campagnes. Une clé sans appel réussi pendant 90 jours est désactivée, même sans date de fin.
 - L'outil de Vercel : `npm install -g vercel`, puis `vercel --version`.
 
 ## Les gestes, dans cet ordre
@@ -28,7 +31,7 @@ Ce qu'il faut savoir :
 
 - **Le premier envoi d'un nouveau projet est public**, même sans `--prod`. Il n'y a pas d'essai discret la première fois : le contrôle passe avant.
 - Une variable ajoutée ou changée ne compte qu'au **prochain** déploiement.
-- L'adresse à partager est la courte, en `.vercel.app`. Les adresses longues demandent une connexion.
+- L'adresse à partager et à contrôler est la courte, en `.vercel.app` : page du projet, **Settings**, **Domains**. Les adresses longues, avec le nom de ton équipe ou une suite de lettres, peuvent demander une connexion. Vercel y ajoute lui-même un `noindex` : un contrôle fait là ne prouve rien pour l'adresse courte.
 - N'accepte jamais l'achat d'un domaine pendant l'exercice.
 
 ## La règle du pare-feu

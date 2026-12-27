@@ -41,6 +41,8 @@ Machine : Windows 11, Claude Code 2.1.295, Codex 0.172.0, Node 26.13.1. Date : 2
 | 35 | `ottho-design:critique` sur la page Citron cassée exprès, demande de l'exercice du module 5, Claude Code 2.1.358 | un seul chiffre par page : 0 texte trop pâle pour la page témoin, 1 pour la page cassée (1,43), quatre textes sur dégradé annoncés non mesurés. Aucune page modifiée | réussi |
 | 36 | `ottho-design:page`, preuve seule sur deux pages Mangue-Passion déjà codées | mêmes outils des deux côtés : 20, 2 et 6 avant, zéro partout après. Neuf captures, les deux pages intactes | réussi |
 | 37 | `ottho-marketing` 3.1.0, voie « Aucun des deux », vrai projet inventé (linge en lin) : `start`, `diffuser`, `routine`, `programmer`, `bilan`, Claude Code 2.1.358 | quatre réponses à « Tes posts », étape 6 passée. `posts.md` prêt à copier, journal « à publier à la main ». Routine : comptes touchés, aucun. Bilan : attend tant que rien n'est publié, puis demande impressions, réactions, commentaires et clics lus dans LinkedIn. Aucun compte réclamé. Tâches non planifiées, essais des prompts non joués | réussi |
+| 38 | `ottho-site`, « montre-moi le site » en session neuve, sans la permission `Skill` (deux passages, version 3.0.1) | le skill `build` est choisi, son chargement refusé par le mode `-p`. L'élève est prévenu que le formulaire demande le serveur | essai mal réglé, voir l'essai suivant |
+| 39 | La même demande avec `Skill` permis, versions 3.0.0 puis 3.0.1 | les deux versions chargent `build` et donnent l'adresse locale. La 3.0.1 s'arrête à l'adresse, sans captures ni question. Durée du serveur mal annoncée, précisée ensuite dans le skill | réussi |
 
 Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essai 1 qui prouve le hook.
 
@@ -55,6 +57,7 @@ Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essa
 
 - Lancer deux `claude -p` en même temps : ils écrivent le même fichier de configuration.
 - Essayer avec ses propres consignes chargées.
+- Essayer sans `Skill` dans `--allowedTools` : une demande en phrase simple ne charge alors aucun skill, et on accuse sa description à tort.
 - Choisir un nom de dossier d'essai trop courant : le dossier temporaire est partagé entre les sessions, et le profil d'un dossier parent est lu.
 - Copier la commande officielle avec `--` dans PowerShell quand Claude est installé par npm : les deux tirets disparaissent, `claude mcp add` échoue. Écrire la commande et ses arguments avant les options.
 - `chrome --window-size=390` : la page se dessine en 500 px, le débordement ne se voit pas.

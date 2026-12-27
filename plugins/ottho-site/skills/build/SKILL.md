@@ -1,6 +1,6 @@
 ---
 name: build
-description: "Construit les pages du site en HTML, CSS et JavaScript simples dans site/, à partir de brief-site.md et de DESIGN.md : l'accueil d'abord, à valider, puis les autres. Montre le site sur l'ordinateur et le mesure en grand et au téléphone. Déclencheurs : construis mon site, code les pages, ajoute une page, fais l'accueil, montre-moi le site, /ottho-site:build, $ottho-site:build."
+description: "Montre le site ou construit ses pages. « Montre-moi le site », « ouvre le site », « relance le site » : charge ce skill avant d'ouvrir site/index.html, seul son serveur local fait marcher le formulaire et la page 404. Construit les pages en HTML, CSS et JavaScript simples dans site/, à partir de brief-site.md et de DESIGN.md : l'accueil d'abord, à valider, puis les autres, mesurées en grand et au téléphone. Déclencheurs : montre-moi le site, construis mon site, code les pages, ajoute une page, fais l'accueil, /ottho-site:build, $ottho-site:build."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), Bash(node "${CLAUDE_PLUGIN_ROOT}/outils/gabarits.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/outils/gabarits.mjs" *), Bash(node "${CLAUDE_PLUGIN_ROOT}/outils/serveur.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/outils/serveur.mjs" *), Bash(node "${CLAUDE_PLUGIN_ROOT}/outils/regard.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/outils/regard.mjs" *)
 ---
 
@@ -40,13 +40,15 @@ Note `OTTHO noter build en_cours accueil="..."`. Puis écris `site/styles.css` e
 
 ## 4. Montrer
 
+L'élève demande seulement à voir le site : cette partie, jusqu'à l'adresse, puis arrête-toi. Pas de question, pas de reconstruction.
+
 Lance le serveur en tâche de fond et donne l'adresse affichée :
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/outils/serveur.mjs"
 ```
 
-Le serveur imite Vercel. Un double-clic sur le fichier ne suffit pas : le formulaire et la page 404 ne marcheraient pas. Pas de tâche de fond possible : donne la commande à l'élève, dans son propre terminal.
+Il s'arrête après une heure sans visite, ou quand la session se ferme. Le serveur imite Vercel. Un double-clic sur le fichier ne suffit pas : le formulaire et la page 404 ne marcheraient pas. Pas de tâche de fond possible : donne la commande à l'élève, dans son propre terminal.
 
 Puis `REGARD http://localhost:4173/`. Ouvre les captures en 1440 et en 390 px, corrige ce qui dépasse, se coupe ou se lit mal. Ensuite seulement :
 
@@ -72,7 +74,7 @@ Plus de six pages : annonce la liste, puis avance sans redemander à chaque page
 
 `REGARD` sur l'accueil, une page de contenu et la page la plus chargée. Une recherche dans `site/` : le menu et le pied sont identiques partout, chaque page a son titre et sa description. Le plugin `ottho-design` est installé : propose `/ottho-design:critique` sur l'accueil, facultatif.
 
-`OTTHO noter build fait`, puis la fiche de sortie avec l'adresse locale. Suite : `image`, ou `formulaire` si les photos sont déjà en place.
+`OTTHO noter build fait`, puis la fiche de sortie avec l'adresse locale, et la phrase entière pour revoir le site un autre jour, à copier : `/ottho-site:start montre-moi le site`. Suite : `image`, ou `formulaire` si les photos sont déjà en place.
 
 ## Ajouter ou modifier une page plus tard
 

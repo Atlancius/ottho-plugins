@@ -64,7 +64,7 @@ Une étape déjà faite autrement : `OTTHO noter <etape> saute`.
 ## 4. Raccourcis
 
 - « Où j'en suis ? » : le tableau avec l'état de chaque étape.
-- « Montre-moi le site » : le serveur local, comme dans `skills/build/SKILL.md`, partie 4.
+- « Montre-moi le site » : le serveur local, comme dans `skills/build/SKILL.md`, partie 4. Dans une nouvelle session, l'élève tape la phrase entière : `/ottho-site:start montre-moi le site`.
 - « Ça ne marche pas » : `corrige`, tout de suite.
 - Une commande lancée directement marche sans `start` : elle pose elle-même la question du mode.
 

@@ -85,3 +85,19 @@
 - **Correctif** : les deux commandes sur les deux pages dans `plugins/ottho-design/skills/page/SKILL.md`, partie 3, avec les captures des deux.
 - **Preuve** : le même fichier de tests, un cas échouait avant. Essai 36.
 - **Prévention** : une comparaison liste les mêmes commandes des deux côtés.
+
+## 0012. Un `noindex` de Vercel pris pour celui du site
+
+- **Symptôme** : `controle.mjs en-ligne`, lancé sur l'adresse longue, annonce l'en-tête `noindex` présent alors que `vercel.json` ne le règle pas. L'adresse courte, elle, ne l'a pas. En vrai projet, l'inverse : un rouge dont le site n'est pas la cause.
+- **Cause** : Vercel ajoute lui-même `x-robots-tag: noindex` sur les aperçus, les adresses de déploiement et l'adresse générée ([documentation](https://vercel.com/docs/headers/response-headers)).
+- **Correctif** : le contrôle compare l'en-tête reçu à `site/vercel.json` et nomme la cause. `deploy` et `mise-en-ligne.md` demandent l'adresse de Settings, Domains.
+- **Preuve** : `plugins/ottho-site/tests/en-ligne.mjs`, trois cas échouaient avant.
+- **Prévention** : une preuve en ligne se fait à l'adresse que les visiteurs utilisent.
+
+## 0013. Des pannes Brevo absentes ou mal conseillées
+
+- **Symptôme** : compte neuf refusé, clé éteinte, adresse IP bloquée ou expéditeur remplacé, sans explication dans `pannes.md`. Le conseil « adresse IP à autoriser » ne tenait pas : les adresses de Vercel changent.
+- **Cause** : seuls le code 401 et l'expéditeur non validé avaient été prévus.
+- **Correctif** : `mise-en-ligne.md`, partie « Avant » (activation, expéditeur, clé restreinte), et `pannes.md`.
+- **Preuve** : aide de Brevo, articles 115000188150, 209467485, 5740111683858 et 14925263522578, lus par la session du module 6 et retrouvés par recherche. Aucun envoi réel joué.
+- **Prévention** : un service extérieur se vérifie avec un compte neuf en tête, pas avec le sien.
