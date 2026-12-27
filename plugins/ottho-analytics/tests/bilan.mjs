@@ -101,6 +101,13 @@ cas("position moyenne pondérée par les affichages", () => {
   assert.deepEqual([r.au_bord_de_la_premiere_page[0].requete, r.au_bord_de_la_premiere_page[0].position], ["four à bois", 12]);
   assert.equal(r.les_plus_affichees.find((x) => x.requete === "pain, levain").position, 5.6);
 });
+cas("position absente ou exportée à zéro : ignorée, jamais une première place", () => {
+  ecrire("zero/recherches.csv", "date,requete,clics,impressions,position\n2026-04-01,brioche,0,100,12\n2026-04-02,brioche,0,100,0\n2026-04-03,brioche,0,100,\n2026-04-01,tarte,0,300,0\n");
+  const r = lancer(["recherches", "zero"]), position = (q) => r.les_plus_affichees.find((x) => x.requete === q).position;
+  assert.deepEqual([position("brioche"), position("tarte")], [12, null]);
+  assert.deepEqual(r.bien_placees_peu_cliquees, []);
+  assert.deepEqual(r.au_bord_de_la_premiere_page.map((x) => x.requete), ["brioche"]);
+});
 cas("recherches exportées à part : lues, jamais ajoutées aux totaux", () => {
   ecrire("part/search-console.csv", "date,clics,impressions\n2026-04-01,9,90\n");
   refuse(["recherches", "part"], /requete et position/);

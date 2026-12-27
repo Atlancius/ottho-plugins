@@ -336,12 +336,14 @@ export function recherches(args) {
   const lignes = liste(grouper(du(sc, mois), "requete"), (requete, l) => {
     const affichages = somme(l, "impressions"), clics = somme(l, "clics");
     // Position moyenne pondérée : un jour à cent affichages compte plus qu'un jour à deux.
-    return { requete, page: l[0].page ?? null, affichages, clics, pour_cent_clics: affichages ? arrondi((clics / affichages) * 100) : null, position: affichages ? arrondi(l.reduce((t, x) => t + (x.position ?? 0) * x.impressions, 0) / affichages) : null };
+    // La première place vaut 1. Un zéro dans l'export veut dire « non disponible » : la ligne ne compte pas.
+    const classees = l.filter((x) => x.position >= 1 && x.impressions > 0), poids = somme(classees, "impressions");
+    return { requete, page: l[0].page ?? null, affichages, clics, pour_cent_clics: affichages ? arrondi((clics / affichages) * 100) : null, position: poids ? arrondi(classees.reduce((t, x) => t + x.position * x.impressions, 0) / poids) : null };
   }).sort((a, b) => b.affichages - a.affichages);
   return {
     mois, fichier: sc.fichier,
     au_bord_de_la_premiere_page: lignes.filter((l) => l.position > 10 && l.position <= 20).slice(0, 5),
-    bien_placees_peu_cliquees: lignes.filter((l) => l.position <= 5 && l.affichages >= 100 && l.pour_cent_clics < 2).slice(0, 5),
+    bien_placees_peu_cliquees: lignes.filter((l) => l.position != null && l.position <= 5 && l.affichages >= 100 && l.pour_cent_clics < 2).slice(0, 5),
     les_plus_affichees: lignes.slice(0, 10),
     limite: "Google cache certaines recherches pour protéger les visiteurs : la somme des lignes peut être plus petite que le total affiché dans Search Console.",
   };

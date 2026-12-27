@@ -30,7 +30,7 @@ Le lancement du script est refusé : dis que les totaux ne sont pas contrôlés,
 
 ## Jamais sans l'élève
 
-Connecter un compte, poser une balise, changer un réglage de Google Analytics ou de Search Console, activer un mode d'écriture (`--allow-write`, `GSC_ALLOW_WRITE`, `GSC_ALLOW_DESTRUCTIVE`), lancer un appel Treg payant sans prix annoncé, appliquer une décision.
+Connecter un compte, poser une balise, changer un réglage de Google Analytics ou de Search Console, activer un mode d'écriture (`--allow-write`, `GSC_ALLOW_WRITE`, `GSC_ALLOW_DESTRUCTIVE`), appeler un outil Treg qui crée, modifie ou supprime, lancer un appel Treg payant sans prix annoncé, appliquer une décision.
 
 ## Jamais en entraînement
 
