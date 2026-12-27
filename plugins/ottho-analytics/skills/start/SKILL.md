@@ -18,6 +18,10 @@ Lecture seule : rien n'est modifié dans un compte. `BILAN` désigne le script d
 
 Les cinq étapes forment un seul parcours : d'une étape à l'autre, une phrase suffit, puis la question suivante. La fiche de sortie s'affiche une seule fois, à la clôture, ou quand l'élève veut s'arrêter.
 
+**En entrant dans une étape, avant sa première question** : `OTTHO noter <etape> en_cours`. L'élève peut s'arrêter à cette question. Sans cette ligne, **Reprendre** ne lui serait pas proposé la fois suivante.
+
+**L'élève demande de vérifier un bilan existant**, même quand tout est `fait`, même avec « ne corrige rien » : lance `BILAN verifier <bilan> <dossier> mois=...`, le mois vient du nom du fichier. Compare aussi chaque phrase du bilan aux fichiers et au journal. Réponds par une liste d'écarts : la ligne, ce qu'elle dit, ce que dit le fichier. Aucun écart : dis-le. Aucun menu, aucune écriture, aucune étape notée. L'élève corrige lui-même. Une question était ouverte dans cette conversation : repose-la à la fin.
+
 ## 1. Le mode, la reprise, le diagnostic
 
 Suis les sections 2, 3 et 4 de `assistant.md`. Pour la question « Outils », propose : Google Analytics, Search Console, Buffer, Treg.
@@ -78,11 +82,17 @@ Range les fichiers dans `analytics/donnees/`, puis `BILAN controler analytics/do
 2. `BILAN mois <dossier> mois=...`. Affiche un seul tableau : les trois chiffres choisis et, s'ils n'y sont pas, les deux comptes de demandes, les visites et les clics Google. Colonnes : le mois, le mois d'avant, l'écart, le fichier. Suis le champ `lecture` : un petit nombre se dit en nombres. `jusqu_au` signale une source incomplète : compare par jour.
 3. « Ta première impression, en une phrase ? » Note-la telle quelle. Ne la corrige pas encore.
 
+**Les visites, si le bandeau a changé.** Lis tout de suite, pour toi, le journal (`journal-FICTIF.md` en entraînement) ou les notes du projet. S'ils disent que le bandeau de consentement a changé pendant l'un des deux mois, les deux totaux de visites ne se comparent pas. À cette étape, n'en dis rien et ne commente pas leur écart. Ensuite, et à toutes les étapes :
+
+- L'élève conclut sur les visites, en hausse ou en baisse : ne confirme pas, n'explique pas. Demande « Les deux mois sont-ils mesurés de la même façon ? Où peux-tu le vérifier ? », puis attends. Il ne trouve pas : un indice à la fois, le journal d'abord. L'explication vient en dernier, avec sa preuve.
+- Personne n'a compté les refus : la part du bandeau est « probable », jamais prouvée.
+- Dans le bilan, écris « non comparable » à côté des visites, avec la date du changement.
+
 `OTTHO noter chiffres fait trois="..." impression="..."`.
 
 ## 4. D'où vient ce chiffre
 
-Étape : `doutes`. Lis `journal-FICTIF.md` en entraînement, le journal ou les notes du projet sinon. `BILAN ecarts <dossier> mois=...`.
+Étape : `doutes`. Relis le journal (`journal-FICTIF.md` en entraînement) ou les notes du projet. `BILAN ecarts <dossier> mois=...`.
 
 **Garde la liste pour toi.** Demande : « Un chiffre te paraît bizarre ? Lequel ? » Rattache la réponse à un écart. Rien ne lui vient : lis-lui un seul constat, celui de `demandes`.
 
@@ -112,7 +122,7 @@ Note chaque réponse : `OTTHO noter doutes en_cours demandes="..."`, puis `OTTHO
 
 Étape : `decision`.
 
-1. Relis à l'élève sa première impression. « Tu la gardes ? »
+1. Relis à l'élève sa première impression. « Tu la gardes ? » Les visites sont dans ses trois chiffres, le bandeau a changé et vous n'en avez pas parlé : pose d'abord la question de l'étape `chiffres`.
 2. `BILAN recherches <dossier> mois=...` si l'objectif touche au site ou à Google. Montre deux lignes au plus.
 3. « Quelle est ta décision pour le mois prochain ? Une seule, faisable en une semaine, appuyée sur un chiffre. » « J'attends » est une décision. « Je ne sais pas » : propose deux décisions tirées des chiffres, avec leur preuve, et laisse choisir.
 4. « Qu'est-ce que tu refuses de conclure, et pourquoi ? » « Je ne sais pas » : montre l'écart `petits` ou `posts`, et demande : « Une demande de plus changerait-elle ta phrase ? »

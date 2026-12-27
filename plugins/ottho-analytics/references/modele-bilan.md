@@ -35,5 +35,6 @@ Garde les titres `##` tels quels : le contrôle les cherche. Remplace chaque tex
 ```
 
 - Exactement **trois lignes** dans le premier tableau. La deuxième colonne porte le mois du bilan, et chaque ligne cite un nom de fichier.
+- La mesure a changé pendant l'un des deux mois, par exemple un nouveau bandeau : la case « Preuve » des visites finit par « non comparable, bandeau changé le <date> ».
 - Un chiffre corrigé va dans le deuxième tableau, avec son calcul.
 - « Demandes » vient toujours du suivi des demandes, jamais de Google Analytics.

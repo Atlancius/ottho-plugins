@@ -117,3 +117,11 @@
 - **Correctif** : `email` est exclue dans `plugins/ottho-automatisation/references/construire.md`. Une table plus ancienne qui l'a encore se corrige avant de continuer.
 - **Preuve** : essai 41, appel prévu seulement. Création réelle dans Airtable non essayée.
 - **Prévention** : une donnée dont l'outil n'a pas besoin n'y entre pas.
+
+## 0016. Des visites comparées alors que la mesure a changé
+
+- **Symptôme** : le bilan compare 384 visites à 362 sans réserve, et écrit « c'est la mesure qui baisse, pas le public » comme un fait.
+- **Cause** : le changement de bandeau n'était traité que si l'élève parlait des visites. Rien ne disait quoi écrire dans le bilan.
+- **Correctif** : règle « Les visites, si le bandeau a changé » dans `plugins/ottho-analytics/skills/start/SKILL.md`, reprise dans `references/modele-bilan.md`. L'explication reste pour la fin, après une question et des indices.
+- **Preuve** : essai 44.
+- **Prévention** : avant de comparer deux mois, vérifier que la mesure est restée la même.

@@ -1,6 +1,6 @@
 {
   "name": "ottho-analytics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Mon bilan du mois : un assistant à questions lit tes chiffres, les compare au mois d'avant, signale ce qui ne colle pas et te demande d'où ça vient. Tu repars avec trois chiffres prouvés, une décision et une conclusion refusée, dans un fichier. Mode entraînement sur des chiffres fictifs : aucun compte n'est lu.",
   "author": { "name": "Ottho Academy", "url": "https://academy.ottho.co" },
   "homepage": "https://academy.ottho.co",
