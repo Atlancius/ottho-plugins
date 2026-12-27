@@ -43,7 +43,7 @@ Dis clairement ce qui marche pour les réseaux de l'élève :
 | Réseau | Publier | Mesurer |
 |---|---|---|
 | LinkedIn | direct, sans brouillon, gratuit | réactions et commentaires publics seulement, **pas les vues** ; quelques dixièmes de centime par post |
-| Page Facebook | direct, non publié ou daté, gratuit | portée et clics, compte relié |
+| Page Facebook | direct, non publié ou daté, gratuit | abonnés gagnés et interactions, compte relié |
 | Instagram | en deux temps, sans brouillon visible, gratuit | portée, enregistrements, interactions, compte relié |
 | X | direct, payant | selon la fiche |
 

@@ -20,6 +20,8 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 - N'invente ni chiffre, ni témoignage, ni prix, ni date, ni citation. Ce qui manque est demandé ou marqué `[à fournir]`. En entraînement, l'inventé est permis et marqué « fictif ».
 - Aucun tiret cadratin ni demi-cadratin dans un contenu : virgule, deux-points, parenthèses ou point.
 - Lis le skill de voix (`ton.skill_voix` du profil) avant d'écrire.
+- **En entraînement, l'adresse d'un article est toujours `https://natura-fizz.example/magazine/<slug>.html`**, où `<slug>` est le nom de son fichier sans `.md`. Elle est fictive : dis-le, et n'en invente pas d'autre.
+- Sur Instagram, un lien collé dans la légende n'est pas cliquable : écris « lien dans le profil », jamais l'adresse.
 - Un identifiant (canal, liste, expéditeur) vient d'une liste rendue par le service, jamais deviné.
 
 ## Fichiers du projet

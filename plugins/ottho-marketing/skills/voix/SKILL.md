@@ -62,6 +62,12 @@ Relève dans la matière : longueur des phrases, façon d'ouvrir et de conclure,
 
 En entraînement, jamais dans le dossier personnel. En vrai projet, un `ma-voix` existe déjà : montre-le, puis demande s'il faut le remplacer ou en créer un second (`voix-<activité>`).
 
+**Dans Claude Code, préviens avant d'écrire.** Le dossier `.claude` est protégé : l'accord est demandé même quand tout est déjà autorisé. Dis-le d'abord, avec le chemin exact :
+
+> « Claude Code va te demander ton accord pour écrire dans `.claude`. Vérifie que le chemin finit par `<nom>/SKILL.md`, puis accepte pour toute la session. Si tu refuses, je garde la fiche dans `.marketing/`. »
+
+Écriture refusée : n'insiste pas. Écris la fiche dans `.marketing/<nom>.md`, enregistre `OTTHO noter voix en_cours fiche=".marketing/<nom>.md"`, dis à l'élève où elle est et comment la ranger : relancer ce skill et accepter. L'étape n'est pas faite tant que le skill n'est pas à sa place. Codex peut aussi demander l'accord pour `.agents` : même conduite.
+
 ```markdown
 ---
 name: <nom>

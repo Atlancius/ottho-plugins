@@ -20,7 +20,7 @@ Lis aussi la page `references/images.md`, puis selon `outils.publication` : `ref
 
 ## 1. L'article
 
-**En entraînement**, regarde `blog/articles/`, puis `brief/calendrier-editorial.csv`. Rien : écris un article court de 200 mots sur un sujet du calendrier, dans `.marketing/brouillons/article-exercice.md`.
+**En entraînement**, regarde `blog/articles/`, puis `brief/calendrier-editorial.csv`. Rien : écris un article court de 200 mots sur un sujet du calendrier, dans `.marketing/brouillons/article-exercice.md`. L'étape `blog` n'est pas faite : continue, l'adresse fictive de l'article est dans les règles du plugin.
 
 **Question, `L'article`** : « Quel article on diffuse ? »
 - Le plus récent (recommandé) : <titre>
@@ -43,7 +43,7 @@ En vrai projet, ne propose que des réseaux présents dans `buffer.json` ou `tre
 
 Un angle par post, jamais le même texte décliné : le **problème** (la gêne que l'article résout), le **contre-pied** (une croyance qu'il démonte), l'**histoire** (un cas, un avant, un après), la **liste** (trois points), la **coulisse** (pourquoi cet article existe). Propose les angles retenus et fais valider.
 
-Dates par défaut : prochains jours ouvrés, 9 h, un post par jour.
+Dates par défaut : prochains jours ouvrés, 9 h, un post par jour. Saute les dates déjà prises : lis `.marketing/diffusion.md` et chaque `posts.md` de `.marketing/brouillons/`, plus la liste des posts de Buffer en vrai projet.
 
 ## 3. Écrire
 
@@ -57,7 +57,7 @@ Lis le skill de voix (`ton.skill_voix`) avant d'écrire. Absent : dis-le, le ton
 | Threads | 100 à 200 mots | conversation, une question |
 | X | 280 caractères | direct, une idée |
 
-Un seul appel à l'action et l'adresse de l'article dans chaque post. Aucun emoji ni flèche, sauf si la voix les admet. Aucun chiffre ni témoignage inventé. Instagram ne rend pas les liens cliquables dans la légende : écris « lien en bio ».
+Un seul appel à l'action. L'adresse de l'article va dans chaque post, **sauf sur Instagram** : la légende dit « lien dans le profil », sans adresse. Aucun emoji ni flèche, sauf si la voix les admet. Aucun chiffre ni témoignage inventé.
 
 Affiche chaque post avec son réseau, son angle et sa date, puis :
 
@@ -77,7 +77,7 @@ Selon `outils.images`. En entraînement (`pack`) : une photo de `images/photos/`
 Aucun compte n'est nécessaire. Écris dans `.marketing/brouillons/AAAA-MM-JJ-<sujet>/` :
 
 - `posts.md` : première ligne « Exercice, marque fictive, jamais publié ». Puis chaque post : réseau, date, angle, texte, image, texte alternatif.
-- `appels.md` : pour chaque post, un bloc « Appel prévu, non envoyé » avec l'outil et tous ses champs, texte du post compris, au format de la page lue. L'élève doit voir exactement ce qui serait parti. Identifiants d'exemple : `canal-linkedin-exemple`.
+- `appels.md` : pour chaque post, un bloc « Appel prévu, non envoyé » avec l'outil et tous ses champs, texte du post compris, au format de la page lue. L'élève doit voir exactement ce qui serait parti : du JSON valide, sans commentaire `//`. Les explications vont sous le bloc. Identifiants d'exemple : `canal-linkedin-exemple`.
 
 Montre un appel à l'écran et explique ses champs en une ligne chacun. Puis fais jouer la décision, un post à la fois :
 

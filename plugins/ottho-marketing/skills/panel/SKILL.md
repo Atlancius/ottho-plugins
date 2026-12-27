@@ -59,6 +59,12 @@ La somme fait 100.
 
 En entraînement, n'écris **jamais** dans le dossier personnel : ces clients inventés reviendraient dans tous les projets. En vrai projet, vérifie d'abord qu'aucun skill ne porte déjà ce nom ; s'il existe, montre-le et demande avant de le remplacer. Les deux agents sont utilisés : le même fichier aux deux endroits.
 
+**Dans Claude Code, préviens avant d'écrire.** Le dossier `.claude` est protégé : l'accord est demandé même quand tout est déjà autorisé. Dis-le d'abord, avec le chemin exact :
+
+> « Claude Code va te demander ton accord pour écrire dans `.claude`. Vérifie que le chemin finit par `<nom>/SKILL.md`, puis accepte pour toute la session. Si tu refuses, je garde la fiche dans `.marketing/`. »
+
+Écriture refusée : n'insiste pas. Écris la fiche dans `.marketing/<nom>.md`, enregistre `OTTHO noter panel en_cours fiche=".marketing/<nom>.md"`, dis à l'élève où elle est et comment la ranger : relancer ce skill et accepter. L'étape n'est pas faite tant que le skill n'est pas à sa place. Codex peut aussi demander l'accord pour `.agents` : même conduite.
+
 ```markdown
 ---
 name: <nom>

@@ -54,13 +54,17 @@ Décliner en posts le dernier article de <blog>, en BROUILLON.
 
 ÉTAPES
 1. Lis .marketing/diffusion.md : les articles déjà diffusés.
+   Relève aussi les dates déjà prises, là et dans chaque posts.md
+   de .marketing/brouillons/.
 2. Prends l'article publié le plus récent qui n'y figure pas.
    Aucun : arrête-toi et note-le.
 3. Lis le skill <voix> et respecte-le.
 4. Écris <n> posts, un angle chacun : le problème, le contre-pied,
-   l'histoire, la liste, la coulisse. Un seul appel à l'action et
-   l'adresse de l'article dans chacun. Aucun chiffre ni témoignage
-   inventé. Aucun tiret cadratin.
+   l'histoire, la liste, la coulisse. Un seul appel à l'action.
+   L'adresse de l'article va dans chaque post, sauf sur Instagram :
+   écris « lien dans le profil », jamais l'adresse dans la légende.
+   Aucun chiffre ni témoignage inventé. Aucun tiret cadratin.
+   Dates : les <n> prochains jours ouvrés encore libres, 9 h (<fuseau>).
 5. Images : <image de l'article, ou outil choisi>, avec un texte alternatif.
 6. <Destination, voir ci-dessous>
 7. Ajoute une ligne dans .marketing/diffusion.md : date, titre, adresse,
@@ -74,9 +78,10 @@ Publier, mettre en file, envoyer, supprimer, dépenser.
 
 ```text
 6. Organisation Buffer <nom> (<identifiant>), canaux <liste>.
+   Liste les posts programmés et les brouillons : leurs dates sont prises.
    Crée chaque post EN BROUILLON : saveToDraft true, mode customScheduled,
-   schedulingType automatic, dueAt sur les <n> prochains jours ouvrés
-   à 9 h (<fuseau>). Relis chaque réponse : le post est bien en brouillon.
+   schedulingType automatic, dueAt aux dates libres de l'étape 4.
+   Relis chaque réponse : le post est bien en brouillon.
 ```
 
 Étape 6, voie Treg ou entraînement :
@@ -86,11 +91,11 @@ Publier, mettre en file, envoyer, supprimer, dépenser.
    N'appelle ni Treg ni Buffer.
 ```
 
-Vérifie avec l'élève : la source est-elle « le dernier article pas encore diffusé » ? Le mot BROUILLON y est-il ? Le journal est-il lu **et** écrit ?
+Vérifie avec l'élève : la source est-elle « le dernier article pas encore diffusé » ? Le mot BROUILLON y est-il ? Le journal est-il lu **et** écrit ? Le post Instagram renvoie-t-il au profil, sans adresse ?
 
 ## 4. L'essai
 
-Crée `.marketing/diffusion.md` avec les articles déjà diffusés. Joue le prompt une fois, tel quel. Ouvre le résultat. Puis joue-le une **seconde** fois : il doit s'arrêter, l'article est déjà au journal. C'est la preuve contre les doublons.
+Crée `.marketing/diffusion.md` avec les articles déjà diffusés. En entraînement, il part vide : les simulations de `diffuser` ne comptent pas comme des diffusions, mais leurs dates restent prises. Joue le prompt une fois, tel quel. Ouvre le résultat. Puis joue-le une **seconde** fois : il doit s'arrêter, l'article est déjà au journal. C'est la preuve contre les doublons.
 
 **En entraînement**, montre « Tâche prévue, non créée » : nom, dossier, jour, heure, mode de permission. Fin.
 
