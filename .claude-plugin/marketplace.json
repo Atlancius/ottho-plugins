@@ -8,6 +8,18 @@
   },
   "plugins": [
     {
+      "name": "ottho-design",
+      "source": "./plugins/ottho-design",
+      "description": "Du dessin au code, guidé par des questions : charte avec contrastes calculés, wireframe, maquette, page responsive, critique mesurée. Tout en HTML dans ton dossier, sans outil à installer.",
+      "category": "productivity"
+    },
+    {
+      "name": "ottho-site",
+      "source": "./plugins/ottho-site",
+      "description": "Ton site en ligne, guidé par des questions : brief, pages, images, formulaire protégé et testé, référencement, contrôle avant mise en ligne sur Vercel, dépannage. Mode entraînement : caché des moteurs.",
+      "category": "productivity"
+    },
+    {
       "name": "ottho-marketing",
       "source": "./plugins/ottho-marketing",
       "description": "Ta machine marketing, guidée par des questions : positionnement, panel, voix, calendrier, posts avec Buffer ou Treg, emails, routine et bilan. Mode entraînement : rien ne part.",

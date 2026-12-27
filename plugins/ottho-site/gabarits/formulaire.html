@@ -1,0 +1,41 @@
+<form class="formulaire" id="revendeur" action="/api/revendeur" method="post" novalidate>
+  <div class="champ">
+    <label for="nom">Ton nom</label>
+    <input id="nom" name="nom" autocomplete="name" maxlength="80" required>
+  </div>
+  <div class="champ">
+    <label for="email">Ton email</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+  </div>
+  <div class="champ">
+    <label for="etablissement">Ton établissement</label>
+    <input id="etablissement" name="etablissement" autocomplete="organization" maxlength="120" required>
+  </div>
+  <div class="champ">
+    <label for="ville">Sa ville</label>
+    <input id="ville" name="ville" autocomplete="address-level2" maxlength="80" required>
+  </div>
+  <div class="champ large">
+    <label for="type">Type de lieu</label>
+    <select id="type" name="type" required>
+      <option value="">Choisis dans la liste</option>
+      <option value="café">Café</option>
+      <option value="épicerie">Épicerie</option>
+      <option value="restaurant">Restaurant</option>
+      <option value="concept-store">Concept-store</option>
+      <option value="autre">Autre</option>
+    </select>
+  </div>
+  <div class="champ large">
+    <label for="message">Un mot sur ton lieu (facultatif)</label>
+    <textarea id="message" name="message" maxlength="1500"></textarea>
+  </div>
+  <div class="piege" aria-hidden="true">
+    <label for="site_web">Laisse ce champ vide</label>
+    <input id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+  </div>
+  <p class="champ large doux">Tes réponses servent seulement à te répondre. Elles ne vont dans aucune liste de diffusion. <a href="mentions.html#donnees">Ce que devient ton message</a></p>
+  <div class="champ large"><button class="bouton" type="submit">Envoyer ma demande</button></div>
+  <p class="etat" role="status" aria-live="polite"></p>
+  <noscript><p class="champ large">Ce formulaire a besoin de JavaScript pour partir.</p></noscript>
+</form>

@@ -5,6 +5,30 @@
   },
   "plugins": [
     {
+      "name": "ottho-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ottho-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "ottho-site",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ottho-site"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "ottho-marketing",
       "source": {
         "source": "local",

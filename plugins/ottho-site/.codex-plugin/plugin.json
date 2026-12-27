@@ -1,0 +1,47 @@
+{
+  "name": "ottho-site",
+  "version": "3.0.0",
+  "description": "Un site en ligne, guidé par des questions : brief, pages en HTML et CSS selon ta charte, images, formulaire protégé avec ses tests, référencement, contrôle avant mise en ligne sur Vercel et dépannage. Mode entraînement sur une marque fictive. Démarrer avec le skill start.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": [
+    "site web",
+    "html",
+    "vercel",
+    "brevo",
+    "formulaire",
+    "seo",
+    "noindex",
+    "accessibilité",
+    "responsive",
+    "entrainement",
+    "codex",
+    "claude-code",
+    "french"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ottho Site",
+    "shortDescription": "Un site en ligne, guidé par des questions",
+    "longDescription": "Huit skills pour le module « Claude + Site Web » de la formation Mastery : un brief en une page, des pages en HTML et CSS qui suivent DESIGN.md, des images, un formulaire protégé livré avec ses tests, un contrôle du référencement, une vérification complète avant la mise en ligne sur Vercel, et un dépannage qui part de ce que tu vois. En entraînement, le site reste caché des moteurs de recherche.",
+    "developerName": "Ottho Academy",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://academy.ottho.co",
+    "defaultPrompt": [
+      "Lance mon parcours site",
+      "Construis les pages de mon site",
+      "Mon site ne marche pas, aide-moi"
+    ]
+  },
+  "hooks": "./socle/hooks-codex.json"
+}

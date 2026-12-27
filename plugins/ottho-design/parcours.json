@@ -1,0 +1,38 @@
+{
+  "plugin": "ottho-design",
+  "module": 5,
+  "etat": ".ottho/design.json",
+  "etapes": [
+    {
+      "cle": "temoin",
+      "titre": "Page témoin, sans charte",
+      "duree": "5 min",
+      "facultatif": true
+    },
+    {
+      "cle": "charte",
+      "titre": "Charte",
+      "duree": "20 min"
+    },
+    {
+      "cle": "wireframe",
+      "titre": "Wireframe",
+      "duree": "10 min"
+    },
+    {
+      "cle": "maquette",
+      "titre": "Maquette",
+      "duree": "20 min"
+    },
+    {
+      "cle": "page",
+      "titre": "Page codée",
+      "duree": "20 min"
+    },
+    {
+      "cle": "critique",
+      "titre": "Critique",
+      "duree": "10 min"
+    }
+  ]
+}

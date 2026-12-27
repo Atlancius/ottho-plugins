@@ -1,0 +1,28 @@
+{
+  "name": "ottho-site",
+  "version": "3.0.0",
+  "description": "Un site en ligne, guidé par des questions : brief, pages en HTML et CSS selon ta charte, images, formulaire protégé avec ses tests, référencement, contrôle avant mise en ligne sur Vercel et dépannage. Mode entraînement sur une marque fictive.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": [
+    "site web",
+    "html",
+    "vercel",
+    "brevo",
+    "formulaire",
+    "seo",
+    "noindex",
+    "accessibilité",
+    "responsive",
+    "entrainement",
+    "codex",
+    "claude-code",
+    "french"
+  ],
+  "hooks": "./socle/hooks-claude.json"
+}

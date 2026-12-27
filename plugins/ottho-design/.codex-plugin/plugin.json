@@ -1,0 +1,47 @@
+{
+  "name": "ottho-design",
+  "version": "3.0.0",
+  "description": "De l'idée à une page codée, guidé par des questions : charte écrite dans DESIGN.md avec contrastes calculés, wireframe, maquette, page responsive, puis critique mesurée. Mode entraînement sur une marque fictive. Démarrer avec le skill start.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "charte graphique",
+    "design system",
+    "wireframe",
+    "maquette",
+    "html",
+    "contraste",
+    "accessibilité",
+    "figma",
+    "entrainement",
+    "codex",
+    "claude-code",
+    "french"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ottho Design",
+    "shortDescription": "De l'idée à une page codée, guidé par des questions",
+    "longDescription": "Six skills pour le module « Claude + Design » de la formation Mastery : une charte dans DESIGN.md avec des contrastes calculés, un wireframe, une maquette à comparer, une page responsive, puis une critique qui mesure les écarts avec la charte. Tout est écrit en HTML dans le dossier. Frame0, Figma, pen.dev et le mode Design de Claude restent facultatifs.",
+    "developerName": "Ottho Academy",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://academy.ottho.co",
+    "defaultPrompt": [
+      "Lance mon parcours design",
+      "Écris la charte de ma marque",
+      "Critique cette page"
+    ]
+  },
+  "hooks": "./socle/hooks-codex.json"
+}

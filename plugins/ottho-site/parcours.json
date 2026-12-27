@@ -1,0 +1,43 @@
+{
+  "plugin": "ottho-site",
+  "module": 6,
+  "etat": ".ottho/site.json",
+  "etapes": [
+    {
+      "cle": "brief",
+      "titre": "Brief",
+      "duree": "15 min"
+    },
+    {
+      "cle": "build",
+      "titre": "Pages",
+      "duree": "45 min"
+    },
+    {
+      "cle": "image",
+      "titre": "Images",
+      "duree": "10 min"
+    },
+    {
+      "cle": "formulaire",
+      "titre": "Formulaire",
+      "duree": "25 min"
+    },
+    {
+      "cle": "seo_audit",
+      "titre": "Référencement",
+      "duree": "10 min"
+    },
+    {
+      "cle": "deploy",
+      "titre": "Mise en ligne",
+      "duree": "25 min"
+    },
+    {
+      "cle": "corrige",
+      "titre": "Dépannage",
+      "duree": "10 min",
+      "facultatif": true
+    }
+  ]
+}

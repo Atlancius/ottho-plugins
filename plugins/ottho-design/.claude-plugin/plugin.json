@@ -1,0 +1,28 @@
+{
+  "name": "ottho-design",
+  "version": "3.0.0",
+  "description": "De l'idée à une page codée, guidé par des questions : charte écrite dans DESIGN.md avec contrastes calculés, wireframe, maquette, page responsive, puis critique mesurée. Tout en HTML dans ton dossier, sans outil à installer. Mode entraînement sur une marque fictive.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "charte graphique",
+    "design system",
+    "wireframe",
+    "maquette",
+    "html",
+    "contraste",
+    "accessibilité",
+    "figma",
+    "entrainement",
+    "codex",
+    "claude-code",
+    "french"
+  ],
+  "hooks": "./socle/hooks-claude.json"
+}
