@@ -174,7 +174,7 @@ export function listeDesSources(faits, liens) {
   const vues = new Map();
   for (const f of faits) if (f.statut === "réel avec source" && liens.includes(f.source) && !vues.has(f.source)) vues.set(f.source, f);
   return [...vues.values()].map((f) => {
-    const nom = f.source_nom ?? new URL(f.source).hostname;
+    const nom = (f.source_nom ?? new URL(f.source).hostname).replaceAll("'", "\u2019");
     const date = /\b(?:19|20)\d{2}\b/.test(nom) || !f.date ? "" : `, vérifié le ${enFrancais(f.date)}`;
     return `<li><a href="${echapper(f.source)}">${echapper(nom)}</a>${date}</li>`;
   });

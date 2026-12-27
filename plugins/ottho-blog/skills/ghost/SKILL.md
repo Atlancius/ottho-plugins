@@ -1,7 +1,7 @@
 ---
 name: ghost
 description: "Voie facultative pour un vrai blog : choix de l'hébergement Ghost, clé rangée hors du chat, test en lecture, puis dépôt d'un article en brouillon. Ne publie jamais et ne touche jamais un article en ligne. En entraînement, montre l'appel sans l'envoyer. Déclencheurs : connecte Ghost, envoie mon article dans Ghost, crée un blog Ghost, /ottho-blog:ghost, $ottho-blog:ghost."
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/blog.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/scripts/blog.mjs" *)
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/blog.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/scripts/blog.mjs" *), Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/ghost.mjs" apercu *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/scripts/ghost.mjs" apercu *)
 ---
 
 # Ghost : la connexion et le brouillon
@@ -14,7 +14,7 @@ node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 
 Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
-Étape : `ghost`. Lis la page `references/ghost.md`. `GHOST` demande une autorisation à chaque envoi : c'est normal, dis-le.
+Étape : `ghost`. Lis la page : `OTTHO page references/ghost.md`. `GHOST apercu` passe sans question : il ne contacte pas Ghost. `GHOST tester` et `GHOST brouillon` demandent une autorisation à chaque fois : c'est normal, dis-le.
 
 ## 1. En entraînement
 

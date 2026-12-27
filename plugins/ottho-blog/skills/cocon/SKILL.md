@@ -14,7 +14,7 @@ node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 
 Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
-Étape : `cocon`. Lis la page `references/methode-cocon.md`. Le format du fichier est dans `references/formats.md`.
+Étape : `cocon`. Lis la page : `OTTHO page references/methode-cocon.md`. Le format du fichier est dans `references/formats.md`.
 
 ## 1. La matière
 
@@ -54,7 +54,7 @@ Répète tant que ce n'est pas oui. `OTTHO noter cocon en_cours filles="..."`
 
 Trois à cinq petites-filles par fille. Une recherche web par requête, comme dans la méthode. Pas d'accès au web : dis-le, demande à l'élève de taper trois requêtes dans Google et de te dire ce qu'il voit.
 
-Montre une rubrique à la fois : titre, requête, verdict (garder, préciser, retirer) et ce que tu as vu. En entraînement, vérifie une seule rubrique en détail, celle des recettes, et dis que les autres ne le sont pas. Garde tel quel l'article « Trois mocktails sans alcool à base de framboise » du calendrier : les modules suivants le réutilisent.
+Montre une rubrique à la fois : titre, requête, verdict (garder, préciser, retirer) et ce que tu as vu. En entraînement, vérifie une seule rubrique en détail, celle des recettes, et dis que les autres ne le sont pas. Garde tel quel l'article « Trois mocktails sans alcool à base de framboise » du calendrier, avec le slug `mocktails-framboise` : les modules suivants le réutilisent.
 
 **Question, `Articles`** : « On garde ces articles pour <rubrique> ? »
 - Oui, rubrique suivante (recommandé) : les verdicts « retirer » sont retirés

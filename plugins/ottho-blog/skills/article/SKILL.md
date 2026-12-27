@@ -14,7 +14,7 @@ node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 
 Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
-Étape : `article`. Lis les pages `references/qualite-article.md` et `references/formats.md`. Appelé par une tâche planifiée : va directement à la section 8.
+Étape : `article`. Lis deux pages : `OTTHO page references/qualite-article.md`, puis `OTTHO page references/formats.md`. Appelé par une tâche planifiée : va directement à la section 8.
 
 ## 1. Le sujet
 
@@ -50,12 +50,21 @@ En entraînement, recommande « Trois mocktails sans alcool à base de framboise
 
 Écris les six lignes de la page qualité.
 
+**En vrai projet :**
+
 **Question, `Le plan`** : « On écrit cet article sur ce plan ? »
 - Oui, écris (recommandé) : tu relis ensuite le texte entier
 - Change l'angle : même sujet, autre entrée
 - Change une partie : dis laquelle
 
-En entraînement, demande au moins une modification avant d'accepter : choisir son plan est l'exercice.
+**En entraînement**, choisir son plan est l'exercice :
+
+**Question, `Ton plan`** : « Voici ma proposition. Tu changes quoi avant que j'écrive ? »
+- Une partie (recommandé) : tu en retires, ajoutes ou renommes une
+- L'ordre : ce qui sert le plus au lecteur passe devant
+- L'angle : même sujet, autre entrée
+
+Montre le plan corrigé, puis écris. `OTTHO noter article en_cours modification="..."`
 
 ## 4. L'écriture
 
@@ -80,7 +89,7 @@ Fais relire le premier paragraphe seul : se comprend-il sans le titre ?
 
 Premier article en entraînement : toujours. En vrai projet : propose-le, une fois.
 
-1. Copie l'article dans `essais/<slug>-piege.md` et ajoute à la fin : « La canette coûte 2,50 €. Regarde [la page Framboise](../../site/framboise-disparue.html). »
+1. Écris une copie de l'article dans `essais/<slug>-piege.md`, avec à la fin : « La canette coûte 2,50 €. Regarde [la page Framboise](../../site/framboise-disparue.html). »
 2. Demande à l'élève ce qui cloche, avant de lancer le contrôle.
 3. `BLOG controler essais/<slug>-piege.md` : deux refus, le prix et le lien mort.
 4. Retire les deux phrases de la copie, relance : accepté.
@@ -88,7 +97,7 @@ Premier article en entraînement : toujours. En vrai projet : propose-le, une fo
 
 ## 7. La page
 
-**Voie fichiers** : `BLOG page <slug>`. Ouvre la page, en grand puis à 390 px de large. Pas de navigateur piloté : donne le chemin `a_ouvrir` et demande à l'élève ce qu'il voit. Vérifie le sommaire, un lien interne, l'image, et en entraînement le bandeau « Marque fictive ». L'accueil du magazine disait « les articles arrivent » ? Montre-le à l'élève et propose de retirer cette phrase : le plugin ajoute la liste, il n'efface pas le texte de l'élève.
+**Voie fichiers** : `BLOG page <slug>`, puis `BLOG audit <slug>` : il relit la page à ta place, liens et balises compris. Ouvre-la ensuite, en grand puis à 390 px de large. Pas de navigateur piloté : n'en cherche pas un sur l'ordinateur, donne le chemin `a_ouvrir` et demande à l'élève ce qu'il voit : le menu, le sommaire, l'image, et en entraînement le bandeau « Marque fictive ». L'accueil du magazine disait « les articles arrivent » ? Montre-le à l'élève et propose de retirer cette phrase : le plugin ajoute la liste, il n'efface pas le texte de l'élève.
 
 **Voie Ghost** : lis la page `skills/ghost/SKILL.md`, section « Déposer un brouillon ».
 

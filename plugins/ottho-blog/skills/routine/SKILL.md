@@ -15,7 +15,7 @@ node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 
 Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
-Étape : `routine`. Lis la page `references/taches-planifiees.md`.
+Étape : `routine`. Lis la page : `OTTHO page references/taches-planifiees.md`.
 
 ## 1. Avant d'automatiser
 
@@ -49,10 +49,11 @@ OBJECTIF
 ÉTAPES
 1. Lis blog/routine/journal.md. Un article écrit il y a moins de
    <6 ou 13> jours : arrête-toi, note « trop tôt ».
-2. Utilise le skill ottho-blog:article, section « Quand personne
+2. Lis blog/cocon.json. Un article au statut draft attend une
+   relecture : arrête-toi, note-le.
+3. Utilise le skill ottho-blog:article, section « Quand personne
    n'est là ». Il choisit le prochain article du cocon, écrit
    blog/articles/<slug>.md, le contrôle et le marque draft.
-3. Un brouillon attend déjà une relecture : arrête-toi, note-le.
 4. Ajoute une ligne dans blog/routine/journal.md : date, article,
    contrôle (accepté ou refus restants), faits ajoutés avec leur
    adresse, ce que le lecteur doit vérifier en premier.
@@ -66,7 +67,7 @@ Vérifie avec l'élève : le mot BROUILLON y est-il ? Le journal est-il lu **et*
 
 ## 4. L'essai
 
-Crée `blog/routine/journal.md` avec une ligne de titre. Joue le prompt une fois, tel quel, dans cette session. Ouvre l'article et le journal. Puis joue-le une **seconde** fois : il doit s'arrêter, un brouillon attend. C'est la preuve qu'elle ne s'emballe pas.
+Crée `blog/routine/journal.md` avec une ligne de titre. Joue le prompt une fois, tel quel, dans cette session. Ouvre l'article et le journal. Puis joue-le une **seconde** fois : il doit s'arrêter, parce que c'est trop tôt et qu'un brouillon attend. C'est la preuve qu'elle ne s'emballe pas.
 
 **En entraînement**, montre ensuite « Tâche prévue, non créée » : nom, dossier, jour, heure, mode de permission. Ne crée aucune tâche. Passe à la clôture.
 

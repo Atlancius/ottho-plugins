@@ -33,7 +33,7 @@ Propose les suivants du cocon, dans la même rubrique de préférence : ils se r
 
 ## 3. Les faits, pour tout le lot
 
-Complète `blog/faits.json` en une fois, comme à la section 2 de la page `skills/article/SKILL.md`. Les titres et les premières phrases des articles doivent être différents : le contrôle voit les titres, pas les phrases.
+Complète `blog/faits.json` en une fois, comme à la section 2 de cette page : `OTTHO page skills/article/SKILL.md`. Les titres et les premières phrases des articles doivent être différents : le contrôle voit les titres, pas les phrases.
 
 ## 4. Un article, puis stop
 

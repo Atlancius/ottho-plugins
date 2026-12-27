@@ -6,7 +6,7 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 
 - Dossier du plugin : `${CLAUDE_PLUGIN_ROOT}`. Dans Codex, c'est deux dossiers au-dessus du `SKILL.md` lu.
 - `BLOG` désigne la commande `node "${CLAUDE_PLUGIN_ROOT}/scripts/blog.mjs"`, toujours écrite en entier, sans variable ni `eval` (la commande serait refusée), lancée depuis le dossier de l'élève. Elle contrôle et écrit des fichiers. Elle ne publie rien.
-- `GHOST` désigne `node "${CLAUDE_PLUGIN_ROOT}/scripts/ghost.mjs"`. Elle demande une autorisation à chaque fois, et c'est voulu : c'est la seule qui écrit ailleurs que dans le dossier.
+- `GHOST` désigne `node "${CLAUDE_PLUGIN_ROOT}/scripts/ghost.mjs"`. Ses commandes `tester` et `brouillon` demandent une autorisation à chaque fois, et c'est voulu : ce sont les seules qui parlent à un blog en ligne. `apercu` n'envoie rien.
 - Un autre skill du plugin est une page : `OTTHO page skills/<nom>/SKILL.md`.
 - L'élève tape `/ottho-blog:<skill>` dans Claude Code, `$ottho-blog:<skill>` dans Codex.
 
