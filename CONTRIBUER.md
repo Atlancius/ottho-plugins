@@ -2,7 +2,7 @@
 
 Un plugin par module. Tous partagent le même socle : l'assistant à questions, le profil du dossier, le garde-fou. Tu n'écris que ce qui est propre à ton module.
 
-Un seul contrôle à retenir : `node tests/check.mjs`.
+Un seul contrôle à retenir : `node tests/check.mjs`. Il lance aussi les tests de chaque plugin, tout fichier `plugins/<nom>/tests/*.mjs`.
 
 ## Pas à pas
 

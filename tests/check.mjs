@@ -1,5 +1,6 @@
 // Contrôle complet du dépôt : node tests/check.mjs
-// Structure, skills, menus, liens, socle, textes, outil d'état, garde-fou. Sans dépendance.
+// Structure, skills, menus, liens, socle, textes, outil d'état, garde-fou, tests propres aux plugins. Sans dépendance.
+import { execFile } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -155,6 +156,16 @@ for (const f of ["README.md", "CONTRIBUER.md", "LICENSE", "JOURNAL.md"]) verifie
 // 7. Comportement
 testerOttho(verifier);
 testerGardeFou(verifier);
+
+// 8. Tests propres aux plugins : chaque plugins/<nom>/tests/*.mjs, lancés ensemble. Un fichier compte pour un contrôle.
+const TESTS = TOUS.filter((f) => /^plugins\/[^/]+\/tests\/[^/]+\.mjs$/.test(nomCourt(f)));
+await Promise.all(TESTS.map((f) => new Promise((fini) => {
+  execFile(process.execPath, [f], { cwd: RACINE, timeout: 120000, windowsHide: true }, (erreur, sortie, erreurs) => {
+    const fin = `${sortie}\n${erreurs}`.trim().split("\n").slice(-12).join("\n    ");
+    verifier(!erreur, `${nomCourt(f)} : ${erreur?.killed ? "arrêté après 120 secondes" : "tests en échec"}\n    ${fin}`);
+    fini();
+  });
+})));
 
 for (const e of echecs) console.log(`ÉCHEC  ${e}`);
 console.log(`${basename(RACINE)} : ${reussis} contrôles réussis, ${echecs.length} échec(s)`);
