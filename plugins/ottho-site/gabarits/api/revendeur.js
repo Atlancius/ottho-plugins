@@ -76,7 +76,8 @@ function verifier(recu) {
     // Les retours à la ligne ne servent que dans le message. Ailleurs, ils deviennent des espaces.
     const propre = (regle.lignes ? brut.replace(/[^\P{Cc}\n]/gu, "") : brut.replace(/\p{Cc}+/gu, " ")).trim();
     if ((regle.requis && !propre) || propre.length > regle.max) erreurs.push(nom);
-    demande[nom] = propre;
+    // Brevo exécute {{ }}, {% %} et {# #} dans un email. Une espace entre les deux signes, et ce n'est plus que du texte.
+    demande[nom] = propre.replace(/\{(?=[{%#])|[}%#](?=\})/g, "$& ");
   }
   if (demande.type && !TYPES.includes(demande.type) && !erreurs.includes("type")) erreurs.push("type");
   if (demande.email && !EMAIL.test(demande.email) && !erreurs.includes("email")) erreurs.push("email");

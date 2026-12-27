@@ -125,3 +125,27 @@
 - **Correctif** : règle « Les visites, si le bandeau a changé » dans `plugins/ottho-analytics/skills/start/SKILL.md`, reprise dans `references/modele-bilan.md`. L'explication reste pour la fin, après une question et des indices.
 - **Preuve** : essai 44.
 - **Prévention** : avant de comparer deux mois, vérifier que la mesure est restée la même.
+
+## 0017. Une balise de Brevo écrite par un visiteur
+
+- **Symptôme** : `{{ contact.EMAIL }}` ou `{% if %}`, tapé dans le formulaire, part tel quel dans l'objet, le corps et le nom de réponse de l'email.
+- **Cause** : la fonction neutralisait le HTML, pas le langage de gabarit de Brevo. Brevo exécute `{{ }}`, `{% %}` et `{# #}` à l'envoi, aussi dans un contenu écrit directement dans la demande ([exemple officiel](https://developers.brevo.com/docs/send-a-transactional-email)). Une variable inconnue s'affiche vide, une balise mal écrite « casse tout l'email » ([langage de gabarit, dépôt de Brevo](https://github.com/getbrevo/brevo-skills/blob/main/skills/email-template-write/references/template-language.md)). Le visiteur lirait « C'est bien reçu » et la demande serait perdue. Le destinataire, lui, reste fixe.
+- **Correctif** : `verifier`, dans `gabarits/api/revendeur.js`, met une espace entre les deux signes, pour tous les champs et dans les deux modes. Une adresse email qui contient une balise est refusée.
+- **Preuve** : `plugins/ottho-site/tests/accolades.mjs`, en échec avant la correction. Les 16 tests du cours et les neuf essais d'attaque passent toujours. Aucun envoi réel : l'effet exact chez Brevo sans `params` n'est pas documenté.
+- **Prévention** : un texte de visiteur se neutralise pour chaque langage qu'il traverse, pas seulement pour le HTML.
+
+## 0018. Une clé écrite dans `.env.example` jugée absente
+
+- **Symptôme** : `controle.mjs avant` annonce « Aucune clé ni mot de passe dans les fichiers » alors que `site/.env.example` en contient une. Ce fichier n'est pas ignoré par Git.
+- **Cause** : tous les fichiers `.env*` étaient exclus de la recherche.
+- **Correctif** : `clesOubliees` contrôle les modèles (`.env.example` et noms voisins) : une clé reconnue à sa forme, ou toute valeur derrière un nom de clé, bloque. Le message donne le fichier et la variable, jamais la valeur. `.env.local` reste permis.
+- **Preuve** : `plugins/ottho-site/tests/avant.mjs`, trois cas échouaient avant.
+- **Prévention** : une exclusion se règle sur ce que Git ignore, pas sur le début du nom.
+
+## 0019. `vercel` refusé par PowerShell, et aucun geste pour créer le compte
+
+- **Symptôme** : « l'exécution de scripts est désactivée sur ce système » à la première commande sous Windows, `EACCES` sur certains Mac, `vercel login` proposé à un élève sans compte.
+- **Cause** : npm installe un script PowerShell, `vercel.ps1`, que Windows bloque sans réglage. La page supposait le compte déjà créé.
+- **Correctif** : `mise-en-ligne.md`, `pannes.md` et `deploy`, avec les mots du cours : `vercel.cmd`, `npx vercel@latest`, `vercel signup`.
+- **Preuve** : refus et réponse de `vercel.cmd` obtenus par la relecture du module 6. Essai 45. Mac et création d'un compte non essayés.
+- **Prévention** : écrire une commande pour les deux systèmes, et partir de l'élève qui n'a rien.

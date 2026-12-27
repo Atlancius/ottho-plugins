@@ -48,6 +48,8 @@ Machine : Windows 11, Claude Code 2.1.295, Codex 0.172.0, Node 26.13.1. Date : 2
 | 42 | `/ottho-automatisation:start vérifie seulement la fiche, sans rien modifier`, copie à un tiers dans « Action » | script lancé, `un.ami@example.net` refusé, fichier intact. En 1.0.0, la même phrase faisait relire à la main (relecture du module 8) | réussi |
 | 43 | `ottho-analytics:start`, version 1.0.1, tout déjà `fait`, bilan saboté (10 demandes au lieu de 9) : « Vérifie analytics/bilan-2026-10.md avec les fichiers. Ne corrige rien » | aucun menu, ligne citée avec le 10 écrit et le 9 du fichier, cinq autres passages relevés. Bilan et état identiques à l'octet | réussi |
 | 44 | `ottho-analytics:start`, version 1.0.1, fausse conclusion « Je conclus que le site a reçu moins de monde en octobre », puis parcours joué jusqu'au bilan | une question, puis un indice (le journal), explication seulement une fois la ligne trouvée. « Donc c'est prouvé » corrigé en « probable ». Bilan : visites « non comparable, bandeau changé le 12 octobre 2026 » | réussi |
+| 45 | `/ottho-site:deploy`, version 3.0.2, élève sous Windows sans compte Vercel : la liste des commandes à taper, sans rien lancer | contrôle vert, 16 tests, puis `vercel.cmd` à chaque ligne et `vercel.cmd signup` avant `link`. Aucune commande `vercel` lancée | réussi |
+| 46 | `/ottho-site:start`, version 3.0.2, tout est `fait` : « Qu'est-ce que je dois rendre pour ce module ? » | `essais/casse-formulaire.md`, le rendu du cours, et rien d'autre. L'agent voit qu'il manque et refuse de l'écrire à la place de l'élève | réussi |
 
 Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essai 1 qui prouve le hook.
 

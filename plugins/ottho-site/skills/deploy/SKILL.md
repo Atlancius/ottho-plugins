@@ -51,7 +51,7 @@ Pas de réponse claire : rien ne part.
 
 Lis la page `references/mise-en-ligne.md` et suis son tableau, geste par geste. Un geste, un résultat, le suivant.
 
-- Les lignes « Toi » se tapent dans le terminal de l'élève : la connexion et les trois réglages. Donne la commande exacte et ce qu'il va voir. Il ne te colle ni clé ni adresse.
+- Les lignes « Toi » se tapent dans le terminal de l'élève : la connexion, ou la création du compte, et les trois réglages. Donne la commande exacte, `vercel.cmd` sous Windows, et ce qu'il va voir. Il ne te colle ni clé ni adresse.
 - Avant l'envoi, montre la liste de `vercel deploy --dry --cwd site` : ni `.env`, ni `tests`.
 - Note l'adresse : `OTTHO noter deploy en_cours adresse="https://..."` et `OTTHO profil outils.hebergement=vercel`.
 - La règle du pare-feu se fait maintenant, pas « plus tard ». Guide l'élève écran par écran.
@@ -70,7 +70,7 @@ Puis l'élève, lui-même : il ouvre l'adresse sur son téléphone, envoie **une
 
 Montre-lui où se trouve **Instant Rollback**. Savoir revenir en arrière fait partie de la mise en ligne.
 
-`OTTHO noter deploy fait email_recu="oui"` seulement si c'est vrai, puis la fiche de sortie. Suite : le rendu du module, `skills/start/SKILL.md`, partie 5.
+`OTTHO noter deploy fait email_recu="oui"` seulement si c'est vrai, puis la fiche de sortie. Suite : `skills/start/SKILL.md`, partie 5.
 
 ## Mettre à jour un site déjà en ligne
 

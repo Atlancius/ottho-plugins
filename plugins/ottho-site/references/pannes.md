@@ -50,6 +50,8 @@ Demande d'abord **le message exact affiché sous le bouton**.
 
 ## Autre chose
 
+- « L'exécution de scripts est désactivée sur ce système », après `vercel` sous Windows : écris `vercel.cmd` à la place, avec la même suite. `EACCES` pendant l'installation sur Mac : écris `npx vercel@latest` à la place. Même geste pour toutes les commandes `vercel` de cette page.
+- « L'email montre une espace entre deux accolades, `{ {` » : c'est voulu. Brevo exécute ce qui est écrit entre `{{ }}` ou `{% %}`, et une balise mal écrite par un visiteur peut empêcher tout l'email de partir. La fonction les coupe. Un formulaire posé avant la version 3.0.2 ne le fait pas : `GABARITS formulaire --remplacer`, après accord.
 - « Google ne montre pas mon site » : en entraînement, c'est voulu. En vrai projet : `CONTROLE seo`, puis quelques jours de patience et la Search Console.
 - « Google montre mon exercice » : `CONTROLE en-ligne` sur l'adresse courte, les deux `noindex` doivent être là, et aucun `Disallow: /`.
 - « C'est moche sur mon téléphone » : `REGARD` sur la page, puis corrige le premier élément qui dépasse.

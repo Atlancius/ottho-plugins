@@ -19,6 +19,21 @@ class Refus extends Error {}
 const refuser = (m) => { throw new Refus(m); };
 const slash = (c) => c.replaceAll("\\", "/");
 
+/** Où une clé traîne dans un fichier, sans jamais donner sa valeur. Un `.env` rempli est normal, son modèle `.env.example` doit rester vide : lui n'est pas ignoré par Git. */
+function clesOubliees(f) {
+  const nom = basename(f);
+  const modele = /^\.env\.(example|exemple|sample|template|dist)$/i.test(nom);
+  if (/^\.env/.test(nom) && !modele) return [];
+  const t = readFileSync(f, "utf8");
+  if (!modele) return SECRET.test(t) ? [""] : [];
+  const remplies = [...t.matchAll(/^[ \t]*(?:export[ \t]+)?(\w+)[ \t]*=[ \t]*(.*)$/gm)]
+    .filter(([, v, valeur]) => SECRET.test(valeur) || (/KEY|CLE|TOKEN|SECRET|PASS/i.test(v) && valeur.replace(/^#.*|\s#.*$/, "").replace(/["'\s]/g, "")))
+    .map(([, v]) => v);
+  const conseil = "Efface la valeur, garde le nom. Si la clé est vraie, supprime-la chez le service et crées-en une autre.";
+  if (remplies.length) return [` : ${remplies.join(", ")} a une valeur. ${conseil}`];
+  return SECRET.test(t) ? [` : une clé est écrite hors des réglages. ${conseil}`] : [];
+}
+
 function parcourir(dossier) {
   return readdirSync(dossier, { withFileTypes: true }).flatMap((e) => {
     if (["node_modules", ".vercel", ".git"].includes(e.name)) return [];
@@ -116,7 +131,7 @@ function avant({ site, mode }) {
     !p.titre && "titre absent", !p.description && p.nom !== "404.html" && "description absente", !/<html[^>]*\slang=/i.test(p.html) && "langue absente", !meta(p.html, "viewport") && "balise viewport absente", p.h1.length !== 1 && `${p.h1.length} balise(s) h1`,
   ].filter(Boolean).map((d) => `${p.nom} : ${d}`)));
   c.bloquant("Chaque image a un texte alternatif, même vide si elle décore", pages.flatMap((p) => p.images.filter((b) => !/\salt(\s|=|>|\/)/i.test(b)).map((b) => `${p.nom} : ${attribut(b, "src")}`)));
-  c.bloquant("Aucune clé ni mot de passe dans les fichiers", publies.filter((f) => !/^\.env/.test(basename(f)) && SECRET.test(readFileSync(f, "utf8"))).map((f) => slash(relative(site, f))));
+  c.bloquant("Aucune clé ni mot de passe dans les fichiers", publies.flatMap((f) => clesOubliees(f).map((ou) => slash(relative(site, f)) + ou)));
   c.bloquant(".vercelignore garde les secrets et les tests à la maison", [".env*", "tests", ...(existsSync(join(site, ".ottho")) ? [".ottho"] : [])].filter((l) => !vercelignore.includes(l)).map((l) => `ligne manquante : ${l}`));
   c.bloquant("robots.txt ne ferme pas le site", /^\s*disallow:\s*\/\s*$/im.test(robots) ? ["« Disallow: / » empêche Google de lire la page, donc de voir le noindex. Retire cette ligne."] : []);
 

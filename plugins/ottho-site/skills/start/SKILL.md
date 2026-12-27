@@ -68,10 +68,10 @@ Une étape déjà faite autrement : `OTTHO noter <etape> saute`.
 - « Ça ne marche pas » : `corrige`, tout de suite.
 - Une commande lancée directement marche sans `start` : elle pose elle-même la question du mode.
 
-## 5. Le rendu du module
+## 5. À la fin du module
 
-Quand `build`, `formulaire`, `seo_audit` et `deploy` sont faites, propose d'écrire `rendu-module-6.md` : l'adresse du site, le tableau des attaques du formulaire et leur résultat, la preuve du 429 en ligne, la présence du `noindex` dans la balise et dans l'en-tête, ce que l'élève referait pour son vrai site. Ni clé, ni adresse email. En entraînement, le premier titre dit « Exercice, marque fictive ».
+**En entraînement**, le rendu est celui du cours : `essais/casse-formulaire.md`, cinq lignes écrites par l'élève pendant l'exercice final. Ne l'écris pas à sa place et ne propose pas d'autre fichier de rendu. S'il te demande une relecture, dis ce qui manque, sans corriger. Le site n'a pas besoin d'être en ligne.
 
-Sans mise en ligne, le rendu reste valable : écris « non mis en ligne » et garde les preuves locales.
+**En vrai projet**, rien à rendre.
 
 Suite : le module 7 ajoute le blog dans `site/magazine/`, commande `/ottho-blog:start`.
