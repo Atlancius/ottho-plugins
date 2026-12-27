@@ -61,7 +61,7 @@ La recommandation ne vaut qu'après avoir regardé.
 
 Écris-les d'un trait, avec le même en-tête, le même menu, le même pied. Toujours `mentions.html` et `404.html`. En entraînement :
 
-- Les parfums viennent de `brief/parfums.json`, les adresses de `donnees/points-de-vente.csv`. Ne retape pas les données de mémoire : lis-les.
+- Les parfums viennent de `brief/parfums.json`, les adresses de `brief/points-de-vente.csv`. Ne retape pas les données de mémoire : lis-les.
 - `espace-revendeur.html` : les textes, et un emplacement pour le formulaire. `formulaire` le remplit.
 - `magazine/index.html` : une page d'attente honnête, le module 7 la remplit.
 - Aucun prix, aucun avis, aucune promesse de santé, aucune vente.

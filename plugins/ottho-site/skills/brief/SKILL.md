@@ -22,7 +22,7 @@ Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Enregistre chaque réponse : `OTTHO noter brief en_cours taille="..." action="..."`.
 
-**En entraînement**, tout est dans `brief/brief-marque.md`. Lis-le, avec `brief/parfums.json` et `donnees/points-de-vente.csv`. Lis aussi `brief/note-agence.md` : **elle contredit le brief sur un point**. Trouve lequel, montre les deux lignes et demande :
+**En entraînement**, tout est dans `brief/brief-marque.md`. Lis-le, avec `brief/parfums.json` et `brief/points-de-vente.csv`. Lis aussi `brief/note-agence.md` : **elle contredit le brief sur un point**. Trouve lequel, montre les deux lignes et demande :
 
 **Question, `Qui croire`** : « Le brief et la note de l'agence ne disent pas la même chose. On suit lequel ? »
 - Le brief de marque (recommandé) : c'est le document validé, la note est plus ancienne ou moins sûre
@@ -38,6 +38,8 @@ C'est la leçon de l'étape : deux documents qui se contredisent, on le dit, on 
 - Trouver une adresse (recommandé) : la marque ne vend rien en ligne, elle envoie en boutique
 - Découvrir les parfums : il se promène, puis cherche une adresse
 - Devenir revendeur : l'accueil parle aux cafés, moins aux buveurs
+
+Cette question règle le bouton principal de l'accueil, lu surtout par des buveurs. Le site garde un second but, celui qu'on mesure : la demande de revendeur, sur la page `espace-revendeur.html`, avec un rappel sur l'accueil. Écris les deux dans `brief-site.md`.
 
 **En vrai projet**, une question ouverte par message, en sautant ce que le profil contient déjà (`activite.phrase`, `activite.cible`, `activite.offre`, `activite.objectif`) :
 
