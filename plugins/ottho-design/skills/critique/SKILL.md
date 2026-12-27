@@ -38,7 +38,9 @@ node "${CLAUDE_PLUGIN_ROOT}/outils/charte.mjs" comparer design/parfum-apres.html
 node "${CLAUDE_PLUGIN_ROOT}/outils/regard.mjs" design/parfum-apres.html
 ```
 
-Une adresse en ligne : seulement `REGARD <adresse>`. Rapporte les écarts en clair : la valeur, la ligne, ce que la charte prévoit à la place. N'en cache aucun, même petit.
+Une adresse en ligne : seulement `REGARD <adresse>`. Une deuxième page à comparer : les deux mêmes commandes sur elle aussi. Rapporte les écarts en clair : la valeur, la ligne, ce que la charte prévoit à la place. N'en cache aucun, même petit.
+
+**Textes trop pâles : un seul chiffre par page**, `textes_trop_pales`, donné par `REGARD`. `CHARTE` lit seulement le code : son `conforme` ne couvre pas l'écran, et sa liste aide à trouver la ligne à corriger, pas à compter. `REGARD` répond « non mesuré » ou un refus : dis que la mesure à l'écran n'a pas été faite, et pourquoi. N'écris pas zéro. Un texte posé sur une image ou un dégradé n'est pas mesuré : juge-le sur la capture.
 
 ## 3. Le regard ensuite
 
@@ -59,7 +61,7 @@ Choisis trois corrections selon la fin de `references/principes.md`. Pour chacun
 - La première seulement : la plus grave, le reste est noté
 - Aucune : tu gardes la liste, rien ne change
 
-Applique, relance les deux commandes, montre avant et après. Un défaut bloquant reste : dis-le, ne marque pas l'étape faite.
+Applique, relance les deux commandes, montre avant et après, avec les mêmes trois mesures : couleurs hors charte, polices hors charte, textes trop pâles. Un défaut bloquant reste : dis-le, ne marque pas l'étape faite.
 
 ## 5. Enregistrer
 

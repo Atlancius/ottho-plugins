@@ -70,15 +70,24 @@ node "${CLAUDE_PLUGIN_ROOT}/outils/charte.mjs" comparer design/parfum-apres.html
 node "${CLAUDE_PLUGIN_ROOT}/outils/regard.mjs" design/parfum-apres.html
 ```
 
-Corrige jusqu'à `conforme: true` et aucun défaut mesuré. Puis ouvre les captures en 1440 et en 390 px et juge comme un visiteur pressé. Une mesure juste n'empêche pas une page laide : le sujet occupe-t-il vraiment le premier écran, chaque bloc a-t-il sa forme à lui, une image est-elle coupée ou encadrée pour rien ?
+Corrige jusqu'à `conforme: true` pour la première commande **et** `defaut_mesure: false` pour la seconde. La première lit seulement le code : seule, elle ne prouve pas que les textes se lisent. Puis ouvre les captures en 1440 et en 390 px et juge comme un visiteur pressé. Une mesure juste n'empêche pas une page laide : le sujet occupe-t-il vraiment le premier écran, chaque bloc a-t-il sa forme à lui, une image est-elle coupée ou encadrée pour rien ?
 
-La page témoin existe : lance aussi `CHARTE comparer design/parfum-avant.html` et montre les deux résultats côte à côte.
+La page témoin existe : mesure-la avec les deux mêmes outils, sans la corriger.
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/outils/charte.mjs" comparer design/parfum-avant.html
+node "${CLAUDE_PLUGIN_ROOT}/outils/regard.mjs" design/parfum-avant.html
+```
+
+Montre les deux résultats côte à côte, puis donne le chemin des captures des deux pages, en 1440 et en 390 px.
 
 | Mesure | Avant | Après |
 |---|---|---|
 | Couleurs hors charte | | |
 | Polices hors charte | | |
-| Contrastes faibles | | |
+| Textes trop pâles | | |
+
+La dernière ligne vient de `REGARD` des deux côtés : `textes_trop_pales`. « Non mesuré » s'écrit tel quel, jamais zéro.
 
 ## 4. Enregistrer
 

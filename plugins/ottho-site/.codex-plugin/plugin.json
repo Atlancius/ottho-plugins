@@ -1,6 +1,6 @@
 {
   "name": "ottho-site",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Un site en ligne, guidé par des questions : brief, pages en HTML et CSS selon ta charte, images, formulaire protégé avec ses tests, référencement, contrôle avant mise en ligne sur Vercel et dépannage. Mode entraînement sur une marque fictive. Démarrer avec le skill start.",
   "author": {
     "name": "Ottho Academy",

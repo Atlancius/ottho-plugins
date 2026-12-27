@@ -11,6 +11,8 @@ import { pathToFileURL } from "node:url";
 const TAILLES = [{ nom: "1440", largeur: 1440, hauteur: 900, tranche: 1800 }, { nom: "390", largeur: 390, hauteur: 844, tranche: 1700, mobile: true }];
 const TRANCHES_MAX = 4;
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Sans mesure à l'écran, le chiffre manque : il ne vaut pas zéro. */
+const NON_MESURE = { textes_trop_pales: "non mesuré" };
 const finir = (reponse, code) => { console.log(JSON.stringify(reponse, null, 2)); process.exitCode = code; };
 
 function navigateur() {
@@ -88,7 +90,7 @@ async function mesurer() {
   const enPanne = [...document.fonts].filter((f) => f.status === "error").map((f) => f.family.replace(/["']/g, ""));
   return {
     hauteur: document.documentElement.scrollHeight, largeur: large, deborde, coupables,
-    textes_peu_lisibles: [...faibles.values()].slice(0, 12), textes_sur_image_ou_degrade: nonMesures, cibles_sous_44_px: petits,
+    textes_peu_lisibles: [...faibles.values()], textes_sur_image_ou_degrade: nonMesures, cibles_sous_44_px: petits,
     images_cassees: [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.getAttribute("src")),
     polices_chargees: [...new Set(chargees)], polices_en_panne: [...new Set(enPanne)],
     vide: document.body.innerText.trim().length < 20,
@@ -102,7 +104,7 @@ const [cible] = args;
 const enLigne = /^https?:\/\//.test(cible ?? "");
 const exe = navigateur();
 if (!cible || (!enLigne && !existsSync(cible))) finir({ refus: `Page introuvable : ${cible ?? "donne un fichier ou une adresse"}.` }, 2);
-else if (!exe || typeof WebSocket === "undefined") finir({ refus: exe ? "Node est trop ancien pour ce contrôle : il faut la version 22 ou plus." : "Aucun navigateur Chrome, Edge, Brave ou Chromium trouvé.", a_faire: "Demande à l'élève d'ouvrir la page et d'envoyer deux captures : une en grand, une en fenêtre étroite." }, 2);
+else if (!exe || typeof WebSocket === "undefined") finir({ refus: exe ? "Node est trop ancien pour ce contrôle : il faut la version 22 ou plus." : "Aucun navigateur Chrome, Edge, Brave ou Chromium trouvé.", ...NON_MESURE, a_faire: "Demande à l'élève d'ouvrir la page et d'envoyer deux captures : une en grand, une en fenêtre étroite." }, 2);
 else {
   const nom = enLigne ? (new URL(cible).pathname.replace(/^\/|\/$|\.html$/g, "").replaceAll("/", "-") || "accueil") : basename(cible).replace(/\.html?$/i, "");
   const sortie = resolve(vers ?? (existsSync("design") ? "design/captures" : ".ottho/captures"));
@@ -117,7 +119,8 @@ else {
     const pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     const { envoyer, fermer } = await brancher(pages.find((p) => p.type === "page").webSocketDebuggerUrl);
     await envoyer("Page.enable");
-    const resultat = { page: cible, vues: {} };
+    const resultat = { page: cible, textes_trop_pales: 0, vues: {} };
+    const pales = new Set();
     let defaut = false;
     for (const t of TAILLES) {
       await envoyer("Emulation.setDeviceMetricsOverride", { width: t.largeur, height: t.hauteur, deviceScaleFactor: 1, mobile: Boolean(t.mobile) });
@@ -132,6 +135,9 @@ else {
       if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? "mesure impossible");
       const { hauteur, largeur, ...mesures } = result.value;
       if (largeur > t.largeur) mesures.balise_viewport_absente = true;
+      // Un seul chiffre pour la page : le même texte vu en grand et au téléphone compte une fois.
+      for (const { texte, fond } of mesures.textes_peu_lisibles) pales.add(texte + fond);
+      mesures.textes_peu_lisibles = mesures.textes_peu_lisibles.slice(0, 12);
       const captures = [];
       for (let i = 0; i * t.tranche < hauteur && i < TRANCHES_MAX; i++) {
         const { data } = await envoyer("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: i * t.tranche, width: t.largeur, height: Math.min(t.tranche, hauteur - i * t.tranche), scale: 1 } });
@@ -142,11 +148,12 @@ else {
       resultat.vues[t.nom] = { captures, hauteur, ...(hauteur > TRANCHES_MAX * t.tranche && { suite: "page plus longue que les captures" }), ...mesures };
       defaut ||= mesures.deborde || Boolean(mesures.balise_viewport_absente) || mesures.vide || mesures.textes_peu_lisibles.length > 0 || mesures.images_cassees.length > 0 || mesures.polices_en_panne.length > 0;
     }
+    resultat.textes_trop_pales = pales.size;
     await envoyer("Browser.close").catch(() => {});
     fermer();
     finir({ ...resultat, defaut_mesure: defaut, a_faire: "Ouvre les captures avant de juger. Un très grand titre peut descendre à 3 de contraste, un texte jamais sous 4,5." }, defaut ? 1 : 0);
   } catch (erreur) {
-    finir({ refus: erreur.message, a_faire: "Demande deux captures à l'élève : une en grand, une en fenêtre étroite." }, 2);
+    finir({ refus: erreur.message, ...NON_MESURE, a_faire: "Demande deux captures à l'élève : une en grand, une en fenêtre étroite." }, 2);
   } finally {
     chrome.kill();
     await pause(300);

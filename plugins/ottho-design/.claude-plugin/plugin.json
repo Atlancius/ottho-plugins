@@ -1,6 +1,6 @@
 {
   "name": "ottho-design",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "De l'idée à une page codée, guidé par des questions : charte écrite dans DESIGN.md avec contrastes calculés, wireframe, maquette, page responsive, puis critique mesurée. Tout en HTML dans ton dossier, sans outil à installer. Mode entraînement sur une marque fictive.",
   "author": {
     "name": "Ottho Academy",

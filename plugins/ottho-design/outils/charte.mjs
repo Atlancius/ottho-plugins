@@ -256,11 +256,11 @@ function comparer(args) {
   const conforme = !horsCharte.couleurs.length && !horsCharte.polices.length && !faibles.length && !illisibles.length;
   return {
     page: fichier, charte: cheminCharte, conforme,
-    couleurs_hors_charte: horsCharte.couleurs, polices_hors_charte: horsCharte.polices, contrastes_faibles: faibles,
+    reste_a_mesurer: `Les contrastes à l'écran : lance regard.mjs ${fichier}. Ce script lit seulement le code, il ne voit pas un texte pâle posé sur le fond d'un autre bloc.`,
+    couleurs_hors_charte: horsCharte.couleurs, polices_hors_charte: horsCharte.polices, contrastes_faibles_dans_le_code: faibles,
     ...(illisibles.length && { couleurs_a_ecrire_en_hexadecimal: ranger(illisibles) }),
     ...(externes.length && { charge_depuis_un_autre_site: externes }),
     couleurs_de_la_charte_utilisees: [...utilisees],
-    a_savoir: "Lecture du code seulement : un texte clair posé sur le fond d'un autre bloc se vérifie avec regard.mjs.",
     code: conforme ? 0 : 1,
   };
 }

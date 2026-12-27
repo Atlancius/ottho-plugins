@@ -38,6 +38,8 @@ Machine : Windows 11, Claude Code 2.1.295, Codex 0.172.0, Node 26.13.1. Date : 2
 | 32 | `ottho-marketing:email`, newsletter tirée de l'article | scène au présent, rien d'inventé, aucun envoi. Texte plus court que les 150 mots demandés | réussi, longueur à relire |
 | 33 | `ottho-marketing:treg`, sans compte | deux appels montrés, puis la question sur l'outil `call`, « Oui, cette fois » recommandé, avant d'écrire `treg.json` | réussi |
 | 34 | `ottho-blog:cocon` puis `article`, copie neuve du pack, après les remarques de la session du module 7 | un essai précédent nommait l'article `fabriquer-boisson-gazeuse`. Les deux slugs imposés sont dans le cocon, la fabrication est recommandée en premier | réussi |
+| 35 | `ottho-design:critique` sur la page Citron cassée exprès, demande de l'exercice du module 5, Claude Code 2.1.358 | un seul chiffre par page : 0 texte trop pâle pour la page témoin, 1 pour la page cassée (1,43), quatre textes sur dégradé annoncés non mesurés. Aucune page modifiée | réussi |
+| 36 | `ottho-design:page`, preuve seule sur deux pages Mangue-Passion déjà codées | mêmes outils des deux côtés : 20, 2 et 6 avant, zéro partout après. Neuf captures, les deux pages intactes | réussi |
 
 Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essai 1 qui prouve le hook.
 

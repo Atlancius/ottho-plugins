@@ -69,3 +69,19 @@
 - **Correctif** : quand noter l'adresse suffirait, le refus demande de la noter dans `personne.email_exercice`. Sinon, il reste tel quel.
 - **Preuve** : six contrôles dans `tests/garde-fou.mjs`. Sans la correction, deux échouent.
 - **Prévention** : un refus dit ce qui le lèverait, quand quelque chose peut le lever.
+
+## 0010. Deux chiffres de contraste qui se contredisent
+
+- **Symptôme** : `critique` affichait zéro texte trop pâle « dans le code » et un « à l'écran » pour la même page. Sans navigateur, il restait le zéro.
+- **Cause** : `charte.mjs comparer` lit le code. Il ne voit un texte pâle que si sa couleur et son fond sont dans la même règle, et répondait `conforme: true` avec une liste vide.
+- **Correctif** : `regard.mjs` rend un seul chiffre, `textes_trop_pales`, ou « non mesuré ». `comparer` dit juste après `conforme` que l'écran reste à mesurer. `critique` et `start` citent le chiffre de `REGARD`.
+- **Preuve** : `plugins/ottho-design/tests/mesures.mjs`, les cas échouaient avant. Essai 35.
+- **Prévention** : un script qui ne mesure pas tout le dit à côté de son verdict. Une mesure absente ne vaut jamais zéro.
+
+## 0011. L'avant et l'après mesurés avec deux outils différents
+
+- **Symptôme** : `page` donnait un texte trop pâle pour la page témoin, alors que l'écran en montre quatre. Les captures de l'avant pouvaient manquer.
+- **Cause** : la page finale passait par `CHARTE` et `REGARD`, la page témoin par `CHARTE` seulement.
+- **Correctif** : les deux commandes sur les deux pages dans `plugins/ottho-design/skills/page/SKILL.md`, partie 3, avec les captures des deux.
+- **Preuve** : le même fichier de tests, un cas échouait avant. Essai 36.
+- **Prévention** : une comparaison liste les mêmes commandes des deux côtés.

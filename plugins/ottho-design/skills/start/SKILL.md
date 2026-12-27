@@ -66,6 +66,6 @@ Une étape déjà faite autrement : `OTTHO noter <etape> saute`.
 
 ## 5. Le rendu du module
 
-Quand `charte`, `page` et `critique` sont faites, propose d'écrire `rendu-module-5.md` : l'idée de la charte en deux phrases, les liens vers l'avant et l'après, un tableau de mesures (couleurs hors charte, polices hors charte, contrastes faibles, pour chaque page), les trois corrections, ce que l'élève referait pour sa marque. Les chiffres viennent de `CHARTE comparer`. En entraînement, le premier titre dit « Exercice, marque fictive ».
+Quand `charte`, `page` et `critique` sont faites, propose d'écrire `rendu-module-5.md` : l'idée de la charte en deux phrases, les liens vers l'avant et l'après, un tableau de mesures (couleurs hors charte, polices hors charte, textes trop pâles, pour chaque page), les trois corrections, ce que l'élève referait pour sa marque. Les couleurs et les polices viennent de `CHARTE comparer`, les textes trop pâles du champ `textes_trop_pales` de `REGARD`, pour les deux pages. En entraînement, le premier titre dit « Exercice, marque fictive ».
 
 Suite : le module 6 fabrique le site avec cette charte, commande `/ottho-site:start`.
