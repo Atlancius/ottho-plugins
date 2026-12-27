@@ -1,6 +1,6 @@
 ---
 name: bilan
-description: "Fait le bilan chiffré du marketing sur deux à quatre semaines : statistiques des posts et des emails, ce qui marche, ce qui ne marche pas, trois décisions et l'ajustement du calendrier. Lecture seule. Chiffres fictifs du pack en entraînement, Buffer, Treg et Brevo en vrai projet. Déclencheurs : bilan de mes posts, qu'est-ce qui marche, mes statistiques, /ottho-marketing:bilan, $ottho-marketing:bilan."
+description: "Fait le bilan chiffré du marketing sur deux à quatre semaines : statistiques des posts et des emails, ce qui marche, ce qui ne marche pas, trois décisions et l'ajustement du calendrier. Lecture seule. Chiffres fictifs du pack en entraînement, Buffer, Treg, Brevo ou chiffres lus dans chaque réseau en vrai projet. Déclencheurs : bilan de mes posts, qu'est-ce qui marche, mes statistiques, /ottho-marketing:bilan, $ottho-marketing:bilan."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -33,6 +33,8 @@ Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 | Instagram, Facebook | Treg | Buffer | Treg |
 
 Valeur vide, `google` ou `export` : elle vient du plugin Analytics et parle du site, pas des posts. Prends `outils.publication` à la place. Des exports CSV de posts sont dans le dossier : lis-les.
+
+**Voie « Aucun des deux »** : les chiffres se lisent dans chaque réseau, et c'est l'élève qui les lit. Prends dans `.marketing/diffusion.md` les posts publiés sur la période, puis demande, un réseau à la fois : « Ouvre les statistiques de ces posts et donne-moi, pour chacun, impressions, réactions, commentaires et clics. Une capture ou un export convient aussi. » Un chiffre que le réseau n'affiche pas : « non disponible ». Ne réclame ni Buffer ni Treg, et n'estime rien. Aucun post publié : dis-le, le bilan attend. Source écrite dans le bilan : « lus par l'élève dans <réseau>, le <date> ».
 
 - **Buffer**, offre gratuite : 30 jours d'historique, chiffres à 24 h près (relevé le 27 décembre 2026).
 - **Treg** : cherche la fiche du réseau dans le catalogue. Compte relié : gratuit. Appel payant : annonce le prix et le total, puis attends l'accord. Garde seulement date, type, lien, mesures et 80 caractères de légende.

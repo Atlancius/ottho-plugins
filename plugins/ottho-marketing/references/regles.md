@@ -15,6 +15,14 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 - Avant de créer quoi que ce soit dans un compte, nomme ce compte et fais-le confirmer.
 - Treg lit et publie avec le même outil, `call`. Regarde `endpoint_id` avant chaque appel.
 
+## Sans Buffer ni Treg
+
+**La voie « Aucun des deux » se lit ainsi : `outils.publication` vide et étape `publication` à `saute`.** C'est un choix, pas un oubli.
+
+- Ne repose pas la question « Tes posts ». Ne réclame ni compte, ni branchement, ni `buffer.json`, ni `treg.json`.
+- Les posts sont dans `posts.md`. L'élève copie le texte, publie à la main, puis lit ses chiffres dans chaque réseau.
+- Il change d'avis : repose « Tes posts » (page `skills/start/SKILL.md`).
+
 ## Écrire juste
 
 - N'invente ni chiffre, ni témoignage, ni prix, ni date, ni citation. Ce qui manque est demandé ou marqué `[à fournir]`. En entraînement, l'inventé est permis et marqué « fictif », sauf ce qui suit.

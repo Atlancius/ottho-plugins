@@ -64,4 +64,4 @@ Lis le dernier article publié : titre, date, adresse, image, 200 premiers carac
 
 `credentials` dit où est la clé, jamais sa valeur. `statut_par_defaut` reste `draft`.
 
-`OTTHO profil outils.blog=<mode>` en vrai projet, `OTTHO noter blog fait`, fiche de sortie. Suite : `buffer` et `treg`.
+`OTTHO profil outils.blog=<mode>` en vrai projet, `OTTHO noter blog fait`, fiche de sortie. Suite : `buffer` et `treg`, ou `diffuser` sans Buffer ni Treg.

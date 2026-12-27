@@ -27,6 +27,7 @@ Lis la page `references/taches-planifiees.md`.
 |---|---|
 | `les_deux`, `buffer` | des brouillons datés dans Buffer |
 | `treg` | des fichiers dans `.marketing/brouillons/`. **La routine ne publie jamais** : tu passes ensuite par `diffuser`, un oui par post |
+| vide, voie « Aucun des deux » | des fichiers dans `.marketing/brouillons/`, aucun compte. Tu copies le texte depuis `posts.md` et tu publies à la main |
 | entraînement | des fichiers, dans tous les cas |
 
 Une image générée et payante chaque semaine : annonce le coût mensuel et demande l'accord. ChatGPT à la main ne marche pas sans toi : propose l'image de l'article.
@@ -86,7 +87,7 @@ Publier, mettre en file, envoyer, supprimer, dépenser.
    Relis chaque réponse : le post est bien en brouillon.
 ```
 
-Étape 6, voie Treg ou entraînement :
+Étape 6, voie Treg, voie « Aucun des deux » ou entraînement :
 
 ```text
 6. Écris les posts dans .marketing/brouillons/<date>-<sujet>/posts.md.
@@ -103,10 +104,12 @@ Crée `.marketing/diffusion.md` avec les articles déjà diffusés. En entraîne
 
 ## 5. Planifier, vrai projet seulement
 
-Résume : prompt, dossier, jour, heure, comptes touchés, coût. Après un oui, suis `references/taches-planifiees.md`, puis « Run now ». Ouvre Buffer ou le dossier : brouillons, bonnes dates, images. Un post parti en ligne : arrête la tâche, corrige, reteste.
+Résume : prompt, dossier, jour, heure, comptes touchés, coût. Après un oui, suis `references/taches-planifiees.md`, puis « Run now ». Ouvre Buffer, ou `posts.md` dans les autres voies : brouillons, bonnes dates, images. Un post parti en ligne : arrête la tâche, corrige, reteste.
 
 ## 6. Clôture
 
 > « Chaque semaine, relis les brouillons, passe-en un au panel si tu doutes, approuve ceux qui tiennent. C'est ton accord qui publie, pas la routine. »
+
+Voie « Aucun des deux » : remplace « approuve » par « copie et publie à la main ».
 
 `OTTHO noter routine fait`, fiche de sortie. Suite : `bilan` dans deux semaines, ou tout de suite en entraînement.

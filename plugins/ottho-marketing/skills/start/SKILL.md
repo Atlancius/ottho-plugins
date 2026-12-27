@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Lance ou reprend la machine marketing, une question à la fois : entraînement sur Natura Fizz ou vrai projet, choix de Buffer, de Treg ou des deux, puis positionnement, panel, voix, calendrier, diffusion, emails, routine et bilan. Retient où l'élève s'est arrêté. Déclencheurs : lance ma machine marketing, on continue mon marketing, par où je commence, change mon outil de publication, /ottho-marketing:start, $ottho-marketing:start."
+description: "Lance ou reprend la machine marketing, une question à la fois : entraînement sur Natura Fizz ou vrai projet, choix de Buffer, de Treg, des deux ou d'aucun, puis positionnement, panel, voix, calendrier, diffusion, emails, routine et bilan. Retient où l'élève s'est arrêté. Déclencheurs : lance ma machine marketing, on continue mon marketing, par où je commence, change mon outil de publication, /ottho-marketing:start, $ottho-marketing:start."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -22,14 +22,17 @@ Suis les sections 2, 3 et 4 de `assistant.md`, dans cet ordre. Une question, pui
 
 ## 2. Le choix de départ
 
-Pose cette question si `outils.publication` est vide, dans les deux modes : apprendre à choisir fait partie de l'exercice.
+Pose cette question si `outils.publication` est vide et que l'étape `publication` n'est pas à `saute`, dans les deux modes : apprendre à choisir fait partie de l'exercice.
 
 **Question, `Tes posts`** : « Où prépares-tu et mesures-tu tes posts ? »
 - Les deux (recommandé) : Buffer prépare les brouillons, Treg mesure Instagram et Facebook
 - Buffer seul : brouillons, calendrier et statistiques, gratuit jusqu'à 3 réseaux et 10 posts programmés par réseau
 - Treg seul : publication directe, sans brouillon sur LinkedIn, donc un oui de ta part à chaque post
+- Aucun des deux : aucun compte, tu copies le texte depuis `posts.md`, tu publies à la main et tu lis tes chiffres dans chaque réseau
 
 Enregistre : `OTTHO profil outils.publication=les_deux` (ou `buffer`, `treg`). Si Treg est retenu, donne le lien du compte avec sa mention, comme dans la page `references/connexions.md`.
+
+« Aucun des deux » : `OTTHO noter publication saute voie="aucun"`, et `outils.publication` reste vide. Dis la suite en une phrase : « Je prépare tes posts dans `posts.md`, avec la date et l'image. Tu copies, tu publies, et au bilan tu me donnes les chiffres affichés par chaque réseau. » L'étape 6 du parcours est passée.
 
 **En entraînement**, c'est tout : images, statistiques et emails viennent du pack. Dis-le en une ligne et passe au parcours.
 
@@ -43,7 +46,7 @@ Enregistre : `OTTHO profil outils.publication=les_deux` (ou `buffer`, `treg`). S
 - Brouillon dans Brevo (recommandé) : compte gratuit, tu relis et tu envoies toi-même
 - Texte prêt à coller : tu gardes ton outil actuel
 
-Note `outils.email` (`brevo` ou `texte`). Déduis `outils.statistiques` du choix de publication : `les_deux`, `buffer` ou `treg`. Ne pose pas la question. Déjà rempli par le plugin Analytics (`google` ou `export`) : laisse.
+Note `outils.email` (`brevo` ou `texte`). Déduis `outils.statistiques` du choix de publication : `les_deux`, `buffer` ou `treg` ; « Aucun des deux » : laisse vide. Ne pose pas la question. Déjà rempli par le plugin Analytics (`google` ou `export`) : laisse.
 
 ## 3. Le parcours
 
@@ -72,9 +75,9 @@ Une étape déjà faite autrement : `OTTHO noter <etape> saute`.
 ## 4. Raccourcis
 
 - « Où j'en suis ? » : le tableau avec l'état de chaque étape.
-- « Change mon outil de publication, d'image ou d'email » : repose la question, puis `OTTHO profil ... --accord`.
+- « Change mon outil de publication, d'image ou d'email » : repose la question, puis `OTTHO profil ... --accord`. Vers « Aucun des deux » : `OTTHO profil outils.publication=null outils.statistiques=null --accord`, sauf `google` ou `export` à garder, puis la commande de la section 2. Depuis « Aucun des deux » : note le nouvel outil, puis `OTTHO noter publication a_faire`.
 - Une commande lancée directement marche sans `start` : elle pose elle-même la question du mode et celles dont elle a besoin.
 
 ## 5. Le rendu du module
 
-Quand les étapes 1 à 4, 6, 7 et 10 sont faites, propose d'écrire `rendu-module-9.md` : la phrase et le verdict du panel, les trois clients types, le calendrier, le prompt de la routine, les posts et leur angle, les appels prévus. En entraînement, le premier titre dit « Exercice, marque fictive ».
+Quand les étapes 1 à 4, 6, 7 et 10 sont faites ou passées, propose d'écrire `rendu-module-9.md` : la phrase et le verdict du panel, les trois clients types, le calendrier, le prompt de la routine, les posts et leur angle, les appels prévus. En entraînement, le premier titre dit « Exercice, marque fictive ».
