@@ -30,7 +30,7 @@ Toujours : `mentions.html` et `404.html`. Les mentions légales d'un vrai site o
 - Lien « Aller au contenu », bandeau en entraînement, `<header>`, `<nav aria-label>`, `<main id="contenu">`, `<footer>`.
 - Un seul `h1`, puis les titres dans l'ordre. Le menu signale la page ouverte avec `aria-current="page"`.
 - Chemins relatifs : `styles.css` à la racine, `../styles.css` dans un sous-dossier. **`404.html` fait exception** : tous ses chemins commencent par `/`, car elle s'affiche à n'importe quelle adresse.
-- Images : `width`, `height`, `alt`, `loading="lazy"` sauf la première. Un produit, une étiquette ou un logo n'est jamais coupé. Une photo à fond clair sur un aplat : `mix-blend-mode: multiply`, sinon elle fait un cadre.
+- Images : `width`, `height`, `alt`, `loading="lazy"` sauf la première. Un produit, une étiquette ou un logo n'est jamais coupé. Une photo à fond clair sur un aplat : `mix-blend-mode: multiply`, sinon elle fait un cadre. Aucun filtre sur le produit lui-même : ses couleurs sont les vraies.
 - Boutons et liens du menu : 44 px de haut. Contour visible au clavier. Mouvement coupé avec `prefers-reduced-motion`.
 
 ## L'aspect

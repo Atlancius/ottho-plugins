@@ -53,6 +53,7 @@ Aucune couleur ni police hors de ce fichier.
 ## Les photos
 
 - <sujet, cadrage, fond, ce qu'on n'ajoute jamais>
+- Le fond clair d'une photo peut se fondre dans l'aplat. Les couleurs du produit, elles, ne changent jamais.
 
 ## Le ton des textes
 

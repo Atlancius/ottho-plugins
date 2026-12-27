@@ -29,9 +29,9 @@ Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 `OTTHO noter temoin en_cours parfum="mangue-passion"` (ou `orange-sanguine-gingembre`, `citron`).
 
-N'ouvre ni le brief, ni les images, ni la page `references/principes.md`. Écris `design/parfum-avant.html` d'un trait, comme si la demande était seulement « une page web pour un soda Mangue-Passion ». Un seul fichier, styles dedans. Deux ajouts obligatoires : le bandeau « Marque fictive, exercice de formation » et `<meta name="robots" content="noindex">`.
+N'ouvre ni le brief, ni les images, ni la page `references/principes.md`. L'ouverture t'a déjà montré le résumé de la marque : n'en prends que le nom, ni couleur, ni police, ni ton. Écris `design/parfum-avant.html` d'un trait, comme si la demande était seulement « une page web pour un soda Mangue-Passion ». Un seul fichier, styles dedans. Deux ajouts obligatoires : le bandeau « Marque fictive, exercice de formation » et `<meta name="robots" content="noindex">`.
 
-Fais ouvrir le fichier et demande : « Si tu cachais le nom, à quelle marque irait cette page ? » Note la réponse : `OTTHO noter temoin fait remarque="..."`. Suite : `charte`.
+Présente-la pour ce qu'elle est : « Je l'ai écrite sans charte, sans ouvrir le brief ni les images. » Fais ouvrir le fichier et demande : « Si tu cachais le nom, à quelle marque irait cette page ? » Note la réponse : `OTTHO noter temoin fait remarque="..."`. Suite : `charte`.
 
 ## 1. Ce qu'il faut avoir
 
@@ -58,7 +58,7 @@ Fichier : `design/parfum-apres.html` en entraînement, `design/<page>.html` sino
 - Les couleurs et les polices de `DESIGN.md` deviennent des variables en haut du fichier. **Le reste du code ne contient que `var(--...)`.** C'est ce qui rend un changement possible en une ligne.
 - Commence par le téléphone, élargis ensuite. Titres en `clamp()`, colonnes en grille, aucune largeur fixe.
 - Polices : `@font-face` vers `../polices/...`, avec `font-display: swap`. Photos : `width`, `height`, texte alternatif utile, `loading="lazy"` sauf la première.
-- Un produit, une étiquette, un logo : jamais coupés. Garde la forme de l'image (`aspect-ratio`) ou `object-fit: contain`. Une photo à fond clair posée sur un aplat fait un cadre : `mix-blend-mode: multiply` sur la photo la pose dans la couleur. Aplat vif : ajoute par-dessus la même photo découpée avec `clip-path`, elle garde ses vraies couleurs et la première donne l'ombre.
+- Un produit, une étiquette, un logo : jamais coupés. Garde la forme de l'image (`aspect-ratio`) ou `object-fit: contain`. Une photo à fond clair posée sur un aplat fait un cadre : `mix-blend-mode: multiply` sur la photo la pose dans la couleur. Aplat vif : ajoute par-dessus la même photo découpée avec `clip-path`, elle garde ses vraies couleurs et la première donne l'ombre. Le rectangle du fond se voit encore : éclaircis la couche du dessous (`filter: brightness`), jamais celle du produit.
 - Un seul `h1`, un ordre de titres logique, `<main>`, une langue déclarée, un titre de page et une description.
 - Boutons et liens : 44 px de haut, état au survol, contour visible au clavier. Mouvement coupé avec `prefers-reduced-motion`.
 - En entraînement : bandeau et `noindex`. Aucun prix, aucun avis, aucune promesse de santé.
