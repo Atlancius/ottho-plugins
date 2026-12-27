@@ -1,0 +1,18 @@
+{
+  "plugin": "ottho-marketing",
+  "module": 9,
+  "etat": ".marketing/etat.json",
+  "etapes": [
+    { "cle": "positionnement", "titre": "Positionnement", "duree": "20 min" },
+    { "cle": "panel", "titre": "Panel de clients", "duree": "15 min" },
+    { "cle": "voix", "titre": "Voix", "duree": "15 min" },
+    { "cle": "calendrier", "titre": "Calendrier", "duree": "20 min" },
+    { "cle": "blog", "titre": "Blog", "duree": "10 min" },
+    { "cle": "publication", "titre": "Buffer et Treg", "duree": "10 min", "ancien_nom": "buffer" },
+    { "cle": "diffuser", "titre": "Diffusion", "duree": "15 min" },
+    { "cle": "email", "titre": "Email", "duree": "15 min" },
+    { "cle": "programmer", "titre": "Articles programmés", "duree": "15 min", "facultatif": true },
+    { "cle": "routine", "titre": "Routine", "duree": "15 min" },
+    { "cle": "bilan", "titre": "Bilan", "duree": "10 min" }
+  ]
+}

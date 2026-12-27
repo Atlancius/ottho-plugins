@@ -1,0 +1,46 @@
+{
+  "name": "ottho-marketing",
+  "version": "3.0.0",
+  "description": "Ta machine marketing, guidée par des questions : positionnement, panel de clients, voix, calendrier, posts dans Buffer ou avec Treg, emails, routine de la semaine et bilan chiffré. Mode entraînement sur une marque fictive : rien ne part. Démarrer avec le skill start.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "personas",
+    "panel",
+    "positionnement",
+    "buffer",
+    "treg",
+    "brevo",
+    "blog",
+    "entrainement",
+    "codex",
+    "claude-code",
+    "french"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ottho Marketing",
+    "shortDescription": "Ta machine marketing, guidée par des questions",
+    "longDescription": "Quatorze skills pour le module « Claude + Marketing » de la formation Mastery : positionnement, panel de trois clients qui notent tes contenus, voix, calendrier, articles programmés, posts préparés dans Buffer ou publiés un par un avec Treg, emails en brouillon, routine de la semaine et bilan. En mode entraînement, tout s'écrit dans des fichiers et rien ne part.",
+    "developerName": "Ottho Academy",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://academy.ottho.co",
+    "defaultPrompt": [
+      "Lance ma machine marketing",
+      "Diffuse mon dernier article",
+      "Fais le bilan de mes posts"
+    ]
+  },
+  "hooks": "./socle/hooks-codex.json"
+}

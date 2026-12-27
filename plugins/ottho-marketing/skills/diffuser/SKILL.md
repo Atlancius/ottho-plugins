@@ -1,0 +1,114 @@
+---
+name: diffuser
+description: "Transforme un article en posts, un angle et un ton par réseau, avec une image et un texte alternatif. En entraînement : fichiers et appel exact affiché, rien ne part. En vrai projet : brouillons datés dans Buffer, ou publication par Treg avec un oui par post. Déclencheurs : diffuser mon article, un article en 5 posts, décliner mon article sur les réseaux, /ottho-marketing:diffuser, $diffuser."
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
+---
+
+# Un article, plusieurs portes d'entrée
+
+**Première commande**, depuis le dossier de l'élève. Elle affiche la conduite de l'assistant, les règles du plugin et l'état du dossier. Lis tout, puis suis ce skill :
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
+```
+
+Étape : `diffuser`. L'article est la source. Chaque post donne envie de le lire, aucun ne le résume platement.
+
+Lis aussi la page `references/images.md`, puis selon `outils.publication` : `references/buffer-posts.md` (`buffer` ou `les_deux`) ou `references/treg-posts.md` (`treg`). Champ vide : pose la question « Tes posts » de la page `skills/start/SKILL.md`.
+
+## 1. L'article
+
+**En entraînement**, regarde `blog/articles/`, puis `brief/calendrier-editorial.csv`. Rien : écris un article court de 200 mots sur un sujet du calendrier, dans `.marketing/brouillons/article-exercice.md`.
+
+**Question, `L'article`** : « Quel article on diffuse ? »
+- Le plus récent (recommandé) : <titre>
+- Un autre : <titre du second>
+
+**En vrai projet** : son adresse, « le dernier » si `blog.json` existe, ou le texte collé. L'adresse publique est obligatoire, chaque post y renvoie. Lis `.marketing/diffusion.md` : l'article y figure déjà, dis-le avant de continuer.
+
+## 2. Les réseaux et les angles
+
+**Question, `Les réseaux`** : « Sur quels réseaux ? »
+- LinkedIn et Instagram (recommandé) : deux publics, deux tons, le meilleur exercice
+- LinkedIn seul : le plus simple, texte sans image
+- Instagram et Facebook : grand public, une image par post
+
+En vrai projet, ne propose que des réseaux présents dans `buffer.json` ou `treg.json`. Il manque : lance `buffer` ou `treg` d'abord.
+
+**Question, `Les posts`** : « Combien de posts pour cet article ? »
+- Trois (recommandé) : une semaine tranquille
+- Cinq : un angle par jour ouvré, seulement si l'article dépasse 300 mots
+
+Un angle par post, jamais le même texte décliné : le **problème** (la gêne que l'article résout), le **contre-pied** (une croyance qu'il démonte), l'**histoire** (un cas, un avant, un après), la **liste** (trois points), la **coulisse** (pourquoi cet article existe). Propose les angles retenus et fais valider.
+
+Dates par défaut : prochains jours ouvrés, 9 h, un post par jour.
+
+## 3. Écrire
+
+Lis le skill de voix (`ton.skill_voix`) avant d'écrire. Absent : dis-le, le ton sera deviné.
+
+| Réseau | Longueur | Ton |
+|---|---|---|
+| LinkedIn | 150 à 250 mots, lignes courtes | professionnel, première personne, une leçon |
+| Instagram | 100 à 150 mots | l'image d'abord, un texte qui accroche |
+| Facebook | 100 à 200 mots | accessible, on raconte |
+| Threads | 100 à 200 mots | conversation, une question |
+| X | 280 caractères | direct, une idée |
+
+Un seul appel à l'action et l'adresse de l'article dans chaque post. Aucun chiffre ni témoignage inventé. Instagram ne rend pas les liens cliquables dans la légende : écris « lien en bio ».
+
+Affiche chaque post avec son réseau, son angle et sa date, puis :
+
+**Question, `Les textes`** : « On garde ces posts ? »
+- Je les garde (recommandé) : on passe aux images
+- J'en modifie un : dis lequel et quoi
+- Je les passe au panel : deux posts notés avant de décider
+
+Attends la réponse et reboucle tant que l'élève ajuste.
+
+## 4. Les images
+
+Selon `outils.images`. En entraînement (`pack`) : une photo de `images/photos/`, sinon une étiquette de `images/etiquettes/`. Une image par post, liée à son angle, avec un texte alternatif qui décrit ce qu'on voit. Pas d'image : retire Instagram et TikTok, et dis-le.
+
+## 5. La sortie, en entraînement
+
+Aucun compte n'est nécessaire. Écris dans `.marketing/brouillons/AAAA-MM-JJ-<sujet>/` :
+
+- `posts.md` : première ligne « Exercice, marque fictive, jamais publié ». Puis chaque post : réseau, date, angle, texte, image, texte alternatif.
+- `appels.md` : pour chaque post, un bloc « Appel prévu, non envoyé » avec l'outil et tous ses champs, au format de la référence lue. Identifiants d'exemple : `canal-linkedin-exemple`.
+
+Montre un appel à l'écran et explique ses champs en une ligne chacun. Puis fais jouer la décision, un post à la fois :
+
+- Voie Buffer (`buffer`, `les_deux`) : affiche la file simulée, réseau, date, accroche, statut « brouillon ». L'élève approuve comme il le ferait dans Buffer.
+- Voie Treg (`treg`) : la question « Ce post » de la section 7, avec la mention « simulation ».
+
+Note la décision dans `posts.md`. L'élève demande de publier pour de vrai : refuse en une phrase et montre l'appel.
+
+## 6. La sortie, vrai projet avec Buffer
+
+D'abord `OTTHO melange`. Une trace de l'exercice : arrête-toi.
+
+1. Relis le schéma de l'outil de création de post, il change.
+2. Annonce le compte, les réseaux, les dates, le nombre de places libres. Demande l'accord pour déposer les brouillons.
+3. Envoie chaque image, attends `ready`, puis crée chaque post avec `saveToDraft: true`, **toujours**. Format : `references/buffer-posts.md`.
+4. Relis chaque réponse : brouillon, bon canal, bonne date. Un post qui n'est pas en brouillon est un incident : dis-le tout de suite.
+
+> « Ouvre Buffer, relis chaque brouillon, vérifie le lien, puis approuve. Rien ne part tant que tu n'as pas cliqué. »
+
+## 7. La sortie, vrai projet avec Treg
+
+D'abord `OTTHO melange`. Treg publie **directement** : il n'y a pas de brouillon à rattraper sur LinkedIn, Instagram et X.
+
+Garde les textes dans `.marketing/brouillons/`. Puis, **un post à la fois**, affiche le compte, le réseau, le texte final, l'image et le prix, et demande :
+
+**Question de fait, `Ce post`** : « Je publie ce post maintenant sur <compte> ? »
+- Garder en brouillon : le texte reste dans le dossier
+- Publier maintenant : il part tout de suite, sans retour possible
+- Modifier : dis quoi changer
+- Abandonner : on passe au suivant
+
+Jamais de « tout publier ». Pas de oui clair : brouillon. Après un oui, suis `references/treg-posts.md` : ligne « en cours » dans `.marketing/diffusion.md` **avant** l'appel, appel avec `idempotency_key`, puis résultat. Réponse perdue : regarde le profil, ne relance jamais à l'aveugle.
+
+## 8. Clôture
+
+Vrai projet : ajoute à `.marketing/diffusion.md` la date, le titre, l'adresse, les posts (réseau, date, identifiant, statut) et les échecs. Dans les deux modes : `OTTHO noter diffuser fait`, fiche de sortie. Suite : `email`, puis `routine`.

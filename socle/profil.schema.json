@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Atlancius/ottho-plugins/blob/main/socle/profil.schema.json",
+  "title": "Profil du dossier, partagé par tous les plugins Ottho",
+  "description": "Fichier .ottho/profil.json. Un champ inconnu est gardé tel quel. Aucun secret.",
+  "type": "object",
+  "required": ["version", "mode", "projet"],
+  "properties": {
+    "version": { "type": "integer", "enum": [1] },
+    "mode": { "type": "string", "enum": ["entrainement", "reel"], "description": "Fixé à la création, ne change plus dans ce dossier." },
+    "projet": {
+      "type": "object",
+      "required": ["nom", "fictif"],
+      "properties": {
+        "nom": { "type": "string" },
+        "fictif": { "type": "boolean" },
+        "url": { "type": ["string", "null"] }
+      }
+    },
+    "personne": {
+      "type": "object",
+      "properties": {
+        "prenom": { "type": ["string", "null"] },
+        "niveau": { "type": ["string", "null"], "enum": ["debutant", "a_l_aise", "code", null] },
+        "systeme": { "type": ["string", "null"], "enum": ["windows", "macos", "linux", null] },
+        "budget_mensuel_eur": { "type": ["number", "null"] },
+        "email_exercice": { "type": ["string", "null"], "description": "Adresse de l'élève. En entraînement, seule adresse à qui un email peut partir." }
+      }
+    },
+    "activite": {
+      "type": "object",
+      "properties": {
+        "phrase": { "type": ["string", "null"] },
+        "cible": { "type": ["string", "null"] },
+        "offre": { "type": ["string", "null"] },
+        "objectif": { "type": ["string", "null"] }
+      }
+    },
+    "ton": {
+      "type": "object",
+      "properties": {
+        "adresse": { "type": ["string", "null"], "enum": ["tu", "vous", null] },
+        "adjectifs": { "type": "array", "items": { "type": "string" } },
+        "a_eviter": { "type": "array", "items": { "type": "string" } },
+        "skill_voix": { "type": ["string", "null"] },
+        "skill_panel": { "type": ["string", "null"] }
+      }
+    },
+    "outils": {
+      "type": "object",
+      "properties": {
+        "assistant": { "type": "array", "items": { "type": "string", "enum": ["claude", "codex"] } },
+        "en_place": { "type": "array", "items": { "type": "string" }, "description": "Comptes ou logiciels que l'élève a déjà." },
+        "images": { "type": ["string", "null"] },
+        "publication": { "type": ["string", "null"], "enum": ["les_deux", "buffer", "treg", null] },
+        "statistiques": { "type": ["string", "null"], "enum": ["jeu_fourni", "buffer", "treg", "les_deux", null] },
+        "email": { "type": ["string", "null"], "enum": ["fichier", "brevo", "texte", null] },
+        "blog": { "type": ["string", "null"] },
+        "hebergement": { "type": ["string", "null"] }
+      }
+    },
+    "documents": {
+      "type": "object",
+      "properties": {
+        "brief": { "type": ["string", "null"] },
+        "positionnement": { "type": ["string", "null"] },
+        "charte": { "type": ["string", "null"] },
+        "cocon": { "type": ["string", "null"] },
+        "reemploi": { "type": ["string", "null"] }
+      }
+    },
+    "cree_le": { "type": "string" },
+    "mis_a_jour": {
+      "type": "object",
+      "properties": { "date": { "type": "string" }, "par": { "type": "string" } }
+    }
+  }
+}

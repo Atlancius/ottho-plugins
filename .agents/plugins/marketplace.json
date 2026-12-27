@@ -1,0 +1,20 @@
+{
+  "name": "ottho-plugins",
+  "interface": {
+    "displayName": "Ottho, formation Mastery"
+  },
+  "plugins": [
+    {
+      "name": "ottho-marketing",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ottho-marketing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Ottho, garde-fou du mode entraînement : refuse publication, envoi, planification et dépense dans un dossier d'exercice.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(mcp__.*|Bash|PowerShell|Monitor|Write|Edit|CronCreate|RemoteTrigger)$",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/socle/garde-fou.mjs"], "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

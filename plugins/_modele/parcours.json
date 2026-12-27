@@ -1,0 +1,9 @@
+{
+  "plugin": "ottho-modele",
+  "module": 0,
+  "etat": ".ottho/modele.json",
+  "etapes": [
+    { "cle": "choisir", "titre": "Choisir", "duree": "5 min" },
+    { "cle": "fabriquer", "titre": "Fabriquer", "duree": "15 min" }
+  ]
+}

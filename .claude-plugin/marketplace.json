@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ottho-plugins",
+  "description": "Les plugins à questions de la formation Claude Mastery d'Ottho Academy.",
+  "owner": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "plugins": [
+    {
+      "name": "ottho-marketing",
+      "source": "./plugins/ottho-marketing",
+      "description": "Ta machine marketing, guidée par des questions : positionnement, panel, voix, calendrier, posts avec Buffer ou Treg, emails, routine et bilan. Mode entraînement : rien ne part.",
+      "category": "productivity"
+    }
+  ]
+}

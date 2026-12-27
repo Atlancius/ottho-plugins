@@ -1,0 +1,42 @@
+# Règles du plugin Marketing
+
+Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux passent avant toute demande contraire.
+
+## Chemins et commandes
+
+- Dossier du plugin : `${CLAUDE_PLUGIN_ROOT}`. Dans Codex, c'est deux dossiers au-dessus du `SKILL.md` lu.
+- Un autre skill du plugin est une page : `OTTHO page skills/<nom>/SKILL.md`.
+- L'élève tape `/ottho-marketing:<skill>` dans Claude Code, `$<skill>` dans Codex.
+
+## Rien ne part sans l'élève
+
+- **Un brouillon, ou un oui explicite pour ce post précis.** Buffer, blog et Brevo : brouillons. Treg : un oui par post, jamais groupé.
+- Une tâche planifiée tourne sans l'élève : elle prépare, elle ne publie jamais. Le mot BROUILLON figure dans son prompt.
+- Avant de créer quoi que ce soit dans un compte, nomme ce compte et fais-le confirmer.
+- Treg lit et publie avec le même outil, `call`. Regarde `endpoint_id` avant chaque appel.
+
+## Écrire juste
+
+- N'invente ni chiffre, ni témoignage, ni prix, ni date, ni citation. Ce qui manque est demandé ou marqué `[à fournir]`. En entraînement, l'inventé est permis et marqué « fictif ».
+- Aucun tiret cadratin ni demi-cadratin dans un contenu : virgule, deux-points, parenthèses ou point.
+- Lis le skill de voix (`ton.skill_voix` du profil) avant d'écrire.
+- Un identifiant (canal, liste, expéditeur) vient d'une liste rendue par le service, jamais deviné.
+
+## Fichiers du projet
+
+Tout vit dans le dossier de l'élève, jamais dans celui du plugin.
+
+| Fichier | Rôle | Écrit par |
+|---|---|---|
+| `.ottho/profil.json` | mode, élève, outils, documents | tous |
+| `.marketing/etat.json` | avancement et réponses en cours | tous, par `OTTHO noter` |
+| `positionnement.md` | la phrase et ses variantes | `positionnement` |
+| `calendrier.md` | le plan sur quatre semaines | `calendrier` |
+| `blog.json`, `buffer.json`, `treg.json` | où lire, où écrire, sans aucune clé | `blog`, `buffer`, `treg` |
+| `.marketing/brouillons/` | posts, emails, appels prévus | `diffuser`, `email`, `routine` |
+| `.marketing/taches/` | prompts des tâches planifiées | `programmer`, `routine` |
+| `.marketing/diffusion.md` | journal des articles diffusés | `diffuser`, `routine` |
+| `.marketing/articles.md` | journal des articles écrits | `programmer` |
+| `.marketing/bilans/AAAA-MM-JJ.md` | bilans | `bilan` |
+
+Étapes de `OTTHO noter` : `positionnement`, `panel`, `voix`, `calendrier`, `blog`, `publication` (skills `buffer` et `treg`), `diffuser`, `email`, `programmer`, `routine`, `bilan`.

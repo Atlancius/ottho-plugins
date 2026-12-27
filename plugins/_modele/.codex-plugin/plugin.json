@@ -1,0 +1,16 @@
+{
+  "name": "ottho-modele",
+  "version": "1.0.0",
+  "description": "[À REMPLACER] Ce que l'élève obtient, en une phrase. Démarrer avec le skill start.",
+  "author": { "name": "Ottho Academy", "url": "https://academy.ottho.co" },
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": ["formation", "claude-code", "codex", "french"],
+  "skills": "./skills/",
+  "hooks": "./socle/hooks-codex.json",
+  "interface": {
+    "displayName": "[À REMPLACER]",
+    "shortDescription": "[À REMPLACER] cinq à huit mots",
+    "category": "Productivity"
+  }
+}

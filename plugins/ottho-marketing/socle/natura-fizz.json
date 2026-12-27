@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "mode": "entrainement",
+  "projet": { "nom": "Natura Fizz", "fictif": true, "url": null },
+  "personne": { "prenom": null, "niveau": null, "systeme": null, "budget_mensuel_eur": 0, "email_exercice": null },
+  "activite": {
+    "phrase": "sodas fruités sans alcool en canette de 33 cl, dix parfums",
+    "cible": "jeunes actifs de 22 à 35 ans, familles, cafés, épiceries et restaurants",
+    "offre": "marque vitrine, sans vente en ligne ni prix, distribuée par des cafés, des épiceries et des concept-stores",
+    "objectif": "faire découvrir la gamme et recevoir des demandes de revendeurs"
+  },
+  "ton": {
+    "adresse": "tu",
+    "adjectifs": ["direct", "chaleureux", "un brin espiègle", "concret"],
+    "a_eviter": ["promesse santé", "certification bio", "morale alimentaire", "faux avis", "faux chiffre présenté comme vrai", "prix"],
+    "skill_voix": null,
+    "skill_panel": null
+  },
+  "outils": {
+    "assistant": [],
+    "en_place": [],
+    "images": "pack",
+    "publication": null,
+    "statistiques": "jeu_fourni",
+    "email": "fichier",
+    "blog": "blog/articles",
+    "hebergement": null
+  },
+  "documents": {
+    "brief": "brief/brief-marque.md",
+    "positionnement": null,
+    "charte": "DESIGN.md",
+    "cocon": null,
+    "reemploi": "reemploi.md"
+  }
+}

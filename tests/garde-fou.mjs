@@ -1,0 +1,123 @@
+// Cas du garde-fou, joués sur le vrai script, avec un vrai dossier temporaire.
+// Lancé par tests/check.mjs. Seul : node tests/garde-fou.mjs
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const SCRIPT = fileURLToPath(new URL("../socle/garde-fou.mjs", import.meta.url));
+const mcp = (nom, entree = {}, serveur) => ({ tool_name: `mcp__${nom}`, tool_input: entree, ...(serveur && { mcp_server: { name: serveur } }) });
+const sh = (command, tool_name = "Bash") => ({ tool_name, tool_input: { command } });
+const UUID = "debb4bdf-0466-4451-bead-5872cf00071f";
+const LINKEDIN = { endpoint_id: "linkedin.linkedin.user.post.create", params: { commentary: "x" } };
+
+// [libellé, appel, refusé en entraînement ?]
+export const CAS = [
+  ["Buffer, créer un post", mcp("buffer__create_post", { channelId: "a", saveToDraft: true }), true],
+  ["Buffer, créer une idée", mcp("buffer__create_idea"), true],
+  ["Buffer, envoyer une image", mcp("buffer__upload_asset"), true],
+  ["Buffer branché sous un autre nom", mcp(`${UUID}__create_post`, { channelId: "a" }), true],
+  ["Buffer reconnu par le nom du serveur", mcp(`${UUID}__create_tag`, {}, "Buffer"), true],
+  ["Buffer, lister les canaux", mcp("buffer__list_channels"), false],
+  ["Buffer, statistiques", mcp("buffer__get_aggregated_post_metrics"), false],
+  ["Treg, publier sur LinkedIn", mcp("treg__call", LINKEDIN), true],
+  ["Treg sous un autre nom, publier", mcp(`${UUID}__call`, LINKEDIN), true],
+  ["Treg, appel payant", mcp("treg__call", { endpoint_id: "treg.linkedin.post.detail" }), true],
+  ["Treg, générer un son", mcp("treg__call_media", { endpoint_id: "fish.tts" }), true],
+  ["Treg, route gratuite", mcp("treg__call", { endpoint_id: "treg.google.serp:free" }), false],
+  ["Treg, catalogue", mcp("treg__catalog_search", { query: "linkedin" }), false],
+  ["Treg, solde", mcp("treg__balance"), false],
+  ["Brevo, créer une campagne", mcp(`${UUID}__email_campaign_management_create_email_campaign`), true],
+  ["Brevo, envoyer un email", mcp("brevo__transac_email_v4_email_send", { to: [{ email: "a@example.com" }] }), true],
+  ["Brevo, lire les listes", mcp("brevo__lists_get_lists"), false],
+  ["Ghost, publier", mcp("ghost__posts_edit", { status: "published" }), true],
+  ["Ghost, brouillon", mcp("ghost__posts_add", { status: "draft", html: "<p>published</p>" }), false],
+  ["Ghost, lire les articles publiés", mcp("ghost__list_posts", { status: "published" }), false],
+  ["Notion, page au statut publié", mcp("notion__notion-create-pages", { status: "published" }), false],
+  ["Airtable, créer des fiches", mcp("airtable__create_records_for_table", { records: [] }), false],
+  ["Email à un tiers", mcp("gmail__send_message", { to: "client@example.com" }), true],
+  ["Email à soi-même", mcp("gmail__send_message", { to: ["eleve@exemple.fr"] }), false],
+  ["Email à soi et à un tiers", mcp("resend__send-email", { to: ["eleve@exemple.fr"], cc: ["b@example.com"] }), true],
+  ["Email de test Resend", mcp("resend__send-email", { to: "delivered@resend.dev", from: "x@y.fr" }), false],
+  ["Brouillon Gmail", mcp("gmail__create_draft", { to: "client@example.com" }), false],
+  ["Agenda, avec un invité", mcp("agenda__create_event", { attendees: [{ email: "b@example.com" }] }), true],
+  ["Agenda, sans invité", mcp("agenda__create_event", { title: "x" }), false],
+  ["Tâche planifiée locale", mcp("scheduled-tasks__create_scheduled_task", { taskId: "x" }), true],
+  ["Lister les tâches planifiées", mcp("scheduled-tasks__list_scheduled_tasks"), false],
+  ["Tâche de session", { tool_name: "CronCreate", tool_input: {} }, true],
+  ["Tâche cloud, créer", { tool_name: "RemoteTrigger", tool_input: { action: "create" } }, true],
+  ["Tâche cloud, lister", { tool_name: "RemoteTrigger", tool_input: { action: "list" } }, false],
+  ["Acheter un domaine", mcp("vercel__buy_domain"), true],
+  ["Image payante", mcp("higgsfield__generate_image"), true],
+  ["Messagerie interne de l'application", mcp("ccd_session_mgmt__send_message", { message: "x" }), false],
+  ["curl, Buffer", sh(`curl -X POST https://api.buffer.com -H "Authorization: Bearer $K" -d '{"query":"mutation"}'`), true],
+  ["curl collé, LinkedIn", sh(`curl -sd '{"a":1}' https://api.linkedin.com/rest/posts`), true],
+  ["PowerShell, Brevo", sh(`Invoke-RestMethod -Method Post -Uri https://api.brevo.com/v3/smtp/email -Body $b`, "PowerShell"), true],
+  ["fetch dans node, Resend à un tiers", sh(`node -e "fetch('https://api.resend.com/emails',{method:'POST',body:JSON.stringify({to:'b@example.com'})})"`), true],
+  ["curl, Resend à soi", sh(`curl -X POST https://api.resend.com/emails -d '{"from":"onboarding@resend.dev","to":"eleve@exemple.fr"}'`), false],
+  ["curl, Ghost publié", sh(`curl -X PUT https://blog.exemple.fr/ghost/api/admin/posts/1/ -d '{"posts":[{"status":"published"}]}'`), true],
+  ["curl, Ghost brouillon", sh(`curl -X POST https://blog.exemple.fr/ghost/api/admin/posts/ -d '{"posts":[{"status":"draft"}]}'`), false],
+  ["Treg en ligne de commande", sh("treg call facebook.facebook.page.post.create --params x"), true],
+  ["Treg, chercher", sh("treg catalog search linkedin"), false],
+  ["Planificateur Windows", sh(`schtasks /create /tn x /tr y /sc weekly`), true],
+  ["Planificateur PowerShell", sh("Register-ScheduledTask -TaskName x", "PowerShell"), true],
+  ["cron, installer", sh("echo '0 8 * * 1 x' | crontab -"), true],
+  ["cron, lire", sh("crontab -l"), false],
+  ["curl, lire une page", sh("curl -s https://buffer.com/pricing"), false],
+  ["curl, site local", sh(`curl -X POST http://localhost:3000/api/revendeur -d '{"email":"b@example.com"}'`), false],
+  ["Commande ordinaire", sh("git commit -m 'publie la page'"), false],
+  ["Brouillon qui cite un appel", sh("cat > .marketing/brouillons/appel.md <<'FIN'\ncurl -X POST https://api.buffer.com -d x\nFIN\nls"), false],
+  ["Brouillon puis vrai appel", sh("cat > a.md <<'FIN'\ntexte\nFIN\ncurl -X POST https://api.buffer.com -d x"), true],
+  ["Écrire un brouillon", { tool_name: "Write", tool_input: { file_path: "C:\\x\\.marketing\\brouillons\\a.md", content: '"mode": "reel"' } }, false],
+  ["Passer le profil en réel", { tool_name: "Write", tool_input: { file_path: "C:\\x\\.ottho\\profil.json", content: '{ "mode": "reel" }' } }, true],
+  ["Passer le profil en réel, par édition", { tool_name: "Edit", tool_input: { file_path: "/x/.ottho/profil.json", old_string: "entrainement", new_string: "reel" } }, true],
+  ["Compléter le profil", { tool_name: "Edit", tool_input: { file_path: "/x/.ottho/profil.json", old_string: "null", new_string: '"debutant"' } }, false],
+  ["Passer le profil en réel, au terminal", sh("sed -i 's/entrainement/reel/' .ottho/profil.json"), true],
+  ["Passer le profil en réel, dans Codex", { tool_name: "apply_patch", tool_input: { command: '*** Update File: .ottho/profil.json\n-  "mode": "entrainement",\n+  "mode": "reel",' } }, true],
+];
+
+const base = mkdtempSync(join(tmpdir(), "ottho-garde-fou-"));
+function dossier(nom, profil) {
+  const d = join(base, nom);
+  mkdirSync(join(d, "site"), { recursive: true });
+  if (profil !== undefined) {
+    mkdirSync(join(d, ".ottho"), { recursive: true });
+    writeFileSync(join(d, ".ottho", "profil.json"), typeof profil === "string" ? profil : JSON.stringify(profil));
+  }
+  return d;
+}
+
+/** Lance le script comme le fait l'agent et rend la décision : deny, ask ou null. */
+function decision(appel, cwd, options = {}) {
+  const env = { ...process.env, CLAUDE_PROJECT_DIR: options.projet ?? "" };
+  const r = spawnSync(process.execPath, [SCRIPT, ...(options.args ?? [])], { input: JSON.stringify({ hook_event_name: "PreToolUse", cwd, ...appel }), encoding: "utf8", env });
+  if (r.status !== 0) return `erreur ${r.stderr}`;
+  return r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.permissionDecision : null;
+}
+
+export function lancer(verifier) {
+  const entrainement = dossier("natura-fizz", { mode: "entrainement", personne: { email_exercice: "eleve@exemple.fr" } });
+  const reel = dossier("mon-projet", { mode: "reel" });
+  const vide = dossier("sans-profil");
+  const post = mcp("buffer__create_post");
+  for (const [libelle, appel, refuse] of CAS) {
+    verifier(decision(appel, entrainement) === (refuse ? "deny" : null), `garde-fou, entraînement : ${libelle} ${refuse ? "refusé" : "accepté"}`);
+  }
+  for (const [libelle, appel] of [CAS[0], CAS[7], CAS[14], CAS[46]]) verifier(decision(appel, vide) === null, `garde-fou, sans profil : ${libelle} accepté`);
+  verifier(decision(post, reel) === null, "garde-fou, vrai projet : Buffer accepté");
+  verifier(decision(mcp("treg__call", LINKEDIN), reel) === "ask", "garde-fou, vrai projet : publication Treg soumise à l'accord");
+  verifier(decision(mcp("treg__call", { endpoint_id: "treg.linkedin.post.detail" }), reel) === null, "garde-fou, vrai projet : lecture Treg acceptée");
+  verifier(decision(mcp("treg__call", LINKEDIN), reel, { args: ["--codex"] }) === null, "garde-fou, Codex, vrai projet : aucune décision « ask » (non prise en charge)");
+  verifier(decision(post, join(entrainement, "site")) === "deny", "garde-fou : refus aussi dans un sous-dossier");
+  verifier(decision(post, reel, { projet: entrainement }) === "deny", "garde-fou : un « cd » ne fait pas sortir de l'entraînement");
+  verifier(decision(post, dossier("illisible", "{ mode:")) === "deny", "garde-fou : profil illisible traité comme entraînement");
+  verifier(decision(post, dossier("inconnu", { mode: "test" })) === "deny", "garde-fou : mode inconnu traité comme entraînement");
+  verifier(decision(post, dossier("bom", "\uFEFF" + JSON.stringify({ mode: "reel" }))) === null, "garde-fou : profil écrit par PowerShell (BOM) lu");
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  let echecs = 0;
+  lancer((bon, libelle) => { if (!bon) echecs++; console.log(`${bon ? "ok    " : "ECHEC "} ${libelle}`); });
+  process.exit(echecs ? 1 : 0);
+}
