@@ -29,3 +29,19 @@
 - **Correctif** : `claudeMdExcludes` et `autoMemoryEnabled: false` dans un fichier passé par `--settings`. Essais rejoués.
 - **Preuve** : le journal de session ne contient plus ces consignes (essais 5 et 6).
 - **Prévention** : méthode écrite dans `CONTRIBUER.md`.
+
+## 0005. Deux skills, deux règles pour le même lien
+
+- **Symptôme** : la routine colle l'adresse de l'article dans la légende Instagram. `diffuser`, lancé avant `blog`, invente une adresse.
+- **Cause** : la règle du lien était dans `diffuser` seulement, et l'adresse du cas fictif n'était écrite nulle part.
+- **Correctif** : les deux règles sont dans `plugins/ottho-marketing/references/regles.md`, lue par tous les skills du plugin, et répétées dans le prompt de la routine, qui tourne sans cette page.
+- **Preuve** : essais 24 et 25.
+- **Prévention** : une règle valable pour deux skills va dans `references/regles.md`.
+
+## 0006. Le garde-fou ne lisait pas l'intérieur d'une automatisation
+
+- **Symptôme** : en entraînement, `create_automation` d'Airtable passait avec n'importe quel destinataire.
+- **Cause** : le nom de l'outil ne parle pas d'envoi, et le contenu n'était pas lu.
+- **Correctif** : `jugerAutomatisation` dans `socle/garde-fou.mjs`. Tout ce qui n'est pas une action interne à la base ou un email à l'élève est refusé.
+- **Preuve** : 18 cas dans `tests/garde-fou.mjs`. Sans la protection, 14 échouent.
+- **Prévention** : un outil qui prépare un envoi futur se juge sur son contenu, pas sur son nom.

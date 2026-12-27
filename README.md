@@ -9,11 +9,11 @@ Les plugins à questions de la formation Claude Mastery d'Ottho Academy. Tu lanc
 /plugin install ottho-marketing@ottho-plugins
 ```
 
-Relance Claude Code, puis tape `/ottho-marketing:start`.
+Relance Claude Code, puis tape `/ottho-marketing:start`. Les cinq autres plugins s'installent pareil : remplace `ottho-marketing` par le nom du plugin.
 
 - **Il faut Node.js 20 ou plus.** Vérifie avec `node --version`. Sans lui, le garde-fou ne marche pas.
 - La première demande d'autorisation concerne l'outil qui note ton avancement (`ottho.mjs`) : choisis « Oui, ne plus demander ».
-- **Tu avais déjà `ottho-marketing` depuis son ancienne adresse ?** Retire-le d'abord : `/plugin uninstall ottho-marketing@ottho-marketing`. Avec deux plugins du même nom, le garde-fou de l'un des deux n'est pas chargé.
+- **Tu avais déjà `ottho-marketing` depuis son ancienne adresse ?** Retire-le d'abord : `/plugin uninstall ottho-marketing@ottho-marketing`, puis `/plugin marketplace remove ottho-marketing`. Avec deux plugins du même nom, le garde-fou de l'un des deux n'est pas chargé.
 - Mettre à jour : `/plugin marketplace update ottho-plugins`, puis `claude plugin update ottho-marketing@ottho-plugins` dans le terminal.
 
 ## Installer (Codex)
@@ -24,6 +24,8 @@ codex plugin add ottho-marketing@ottho-plugins
 ```
 
 Tape `$ottho-marketing:start`. Puis ouvre `/hooks` et approuve le garde-fou d'Ottho : **tant que tu ne l'as pas fait, il ne tourne pas**.
+
+Tu avais l'ancien plugin dans Codex ? Retire-le d'abord : `codex plugin remove ottho-marketing@ottho-marketing`, puis `codex plugin marketplace remove ottho-marketing`.
 
 ## Les plugins
 

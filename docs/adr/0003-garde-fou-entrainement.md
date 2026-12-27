@@ -20,6 +20,10 @@ Un hook `PreToolUse` lit `.ottho/profil.json` et décide :
 
 **Un email** passe s'il va seulement à l'adresse de l'élève (`personne.email_exercice`) ou à une adresse de test `resend.dev` : les modules Site et Automatisation en ont besoin.
 
+**Une automatisation Airtable** (`create_automation`, `update_automation`) suit la même règle : `to`, `cc` et `bcc` écrits en dur et égaux à l'adresse de l'élève, dans chaque groupe et dans la section d'échec. Une adresse lue dans une fiche est refusée, car le garde-fou ne peut pas savoir à qui elle appartient. Slack, script, webhook et type d'action inconnu sont refusés aussi.
+
+**Un artefact Claude** passe tant qu'il est privé, ce qu'il est à sa création. Une nouvelle version d'un artefact déjà partagé est refusée.
+
 **Un déploiement Vercel** passe : le site d'exercice va en ligne en `.vercel.app`.
 
 ## Ce qu'il ne couvre pas

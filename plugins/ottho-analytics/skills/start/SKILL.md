@@ -56,7 +56,7 @@ L'objectif, si `activite.objectif` est vide :
 - Treg : tes comptes Google et tes réseaux reliés dans un seul service
 - Buffer : tes posts seulement, sur 30 jours en gratuit
 
-Montre ce que la voie choisie voit et ne voit pas, sans pousser. « Je ne sais pas » : l'export.
+Montre ce que la voie choisie voit et ne voit pas, sans pousser. « Je ne sais pas » : l'export. `outils.statistiques` est vide : `OTTHO profil outils.statistiques=export` (ou `google`, `treg`, `buffer`), la voie principale. Déjà rempli par un autre plugin : n'y touche pas.
 
 Ensuite, dans le chat : « Où arrivent tes demandes, et les notes-tu quelque part ? » Exemple : « dans ma boîte mail ». Rien n'est noté : propose de compter les emails du mois et d'écrire une ligne par demande, avec la date et la source. Sans ce fichier, le nombre de vraies demandes est « non disponible ».
 **Question de fait, `Le bandeau`** : « Ton site attend-il l'accord du visiteur avant de mesurer ? »

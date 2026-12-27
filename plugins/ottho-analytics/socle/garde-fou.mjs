@@ -23,9 +23,9 @@ const TREG_PUBLIE = /(\.|_|\/)(post|photo|video|reel|story|media|container|tweet
 
 const normaliser = (nom) => nom.replace(/([a-z0-9])([A-Z])/g, "$1_$2").replace(/[-.\s]+/g, "_").toLowerCase();
 
-/** Toutes les paires clé, valeur d'un objet, à toute profondeur raisonnable. */
+/** Toutes les paires clé, valeur d'un objet. Une automatisation Airtable à deux groupes imbriqués descend à 11 niveaux. */
 function* parcourir(objet, profondeur = 0) {
-  if (!objet || typeof objet !== "object" || profondeur > 8) return;
+  if (!objet || typeof objet !== "object" || profondeur > 40) return;
   for (const [cle, valeur] of Object.entries(objet)) {
     yield [cle, valeur];
     yield* parcourir(valeur, profondeur + 1);
@@ -46,6 +46,51 @@ function destinataires(entree) {
     if (/^(to|cc|bcc|recipients?|email_?to|attendees|destinataires?)$/i.test(cle)) trouvees.push(...adresses(JSON.stringify(valeur)));
   }
   return trouvees;
+}
+
+// Automatisation Airtable : les actions qui restent dans la base, et celles qui envoient un email.
+const ACTION_INTERNE = /^(createRecord|updateRecord|deleteRecord|createRecordComment|findRecords|sort|aiGenerate\w*|noOp)$/;
+const ACTION_EMAIL = /^(sendEmail|gmailSendEmail|microsoftOutlookSendEmail)$/;
+const ACTION_PUBLIE = /^(twitterPostTweet|facebookPagesCreatePost|hootsuiteSchedulePost)$/;
+
+/** Texte d'une adresse écrite en dur, ou null si une partie est calculée au moment de l'envoi. */
+function texteFixe(expression) {
+  if (typeof expression === "string") return expression;
+  const morceaux = expression?.template;
+  return Array.isArray(morceaux) && morceaux.every((m) => typeof m === "string") ? morceaux.join("") : null;
+}
+
+/** Vrai si l'email part à l'élève et à personne d'autre, copies comprises. Une adresse lue dans une fiche est inconnue : non. */
+function emailPourSoi(champs, profil) {
+  if (![champs?.to].flat().some(Boolean)) return false;
+  return [champs.to, champs.cc, champs.bcc].flat().filter((v) => v != null).every((v) => {
+    const texte = texteFixe(v);
+    if (texte === null) return false;
+    const liste = adresses(texte);
+    return pourSoi(liste, profil) && liste.length === texte.split("@").length - 1;
+  });
+}
+
+/** Actions d'une automatisation, groupes et section d'échec compris. */
+function* actions(noeuds) {
+  for (const noeud of [noeuds].flat()) {
+    if (!noeud || typeof noeud !== "object") continue;
+    if (/^(conditional|repeating)Group$/.test(noeud.type)) {
+      yield* actions(noeud.nodes ?? []);
+      for (const branche of [noeud.branches ?? []].flat()) yield* actions(branche?.nodes ?? []);
+    } else yield noeud;
+  }
+}
+
+/** Automatisation créée ou modifiée : seul un email à l'élève peut en sortir. Un contenu inconnu est refusé. */
+function jugerAutomatisation(entree, profil) {
+  if (!Array.isArray(entree.nodes)) return "envoyer";
+  for (const action of actions([...entree.nodes, ...[entree.failureNodes ?? []].flat()])) {
+    if (ACTION_INTERNE.test(action.type)) continue;
+    if (ACTION_PUBLIE.test(action.type)) return "publier";
+    if (!ACTION_EMAIL.test(action.type) || !emailPourSoi(action.inputs, profil)) return "envoyer";
+  }
+  return null;
 }
 
 function statutEnLigne(entree) {
@@ -79,6 +124,7 @@ function jugerMcp(nomComplet, entree, serveurMcp, profil) {
 
   if (/(^|_)(create|update|run|enable|activate|resume)_(scheduled_task|schedule|cron|trigger|routine)/.test(outil)) return "planifier";
   if (/(^|_)(activate|enable)_(workflow|automation|scenario)/.test(outil)) return "planifier";
+  if (/(^|_)(create|update)_automation$/.test(outil)) return jugerAutomatisation(entree, profil);
   if (/(^|_)(buy|purchase|pay|checkout|subscribe|top_?up|charge)(_|$)/.test(outil)) return "depenser";
   if (/(^|_)generate_(image|video|audio|3d|music|voice)|(^|_)(images?|videos?|audio|music|models3d)_generate/.test(outil)) return "depenser";
   if (/(^|_)(broadcast|campaign)(_|$)/.test(outil)) return "envoyer";
@@ -87,6 +133,8 @@ function jugerMcp(nomComplet, entree, serveurMcp, profil) {
     if (/(^|_)(create|update)_event/.test(outil) && a.length === 0) return null;
     return pourSoi(a, profil) ? null : "envoyer";
   }
+  // Artefact Claude : privé à la création. Déjà partagé, le serveur exige « shared_live » : là, c'est une publication.
+  if (/claude.artifacts/.test(service) && /^publish_(version|files)$/.test(outil)) return [undefined, null, "", "owner"].includes(entree.shared_live) ? null : "publier";
   if (/(^|_)(publish|post_to|share_now|tweet)(_|$)/.test(outil) && !/publish_(form|interface|template)/.test(outil)) return "publier";
   if (/(^|_)(create|edit|update|delete|schedule)_(post|tweet|reel|story)$/.test(outil)) {
     return [...parcourir(entree)].some(([c, v]) => /^(status|statut)$/i.test(c) && v === "draft") ? null : "publier";

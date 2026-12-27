@@ -153,6 +153,11 @@ for (const f of TOUS.filter((f) => extname(f) === ".md" && !nomCourt(f).startsWi
 }
 for (const f of ["README.md", "CONTRIBUER.md", "LICENSE", "JOURNAL.md"]) verifier(existsSync(join(RACINE, f)), `${f} présent`);
 
+// Scripts partagés par deux plugins, gardés en double : ils doivent rester identiques.
+for (const [a, b] of [["ottho-analytics/scripts/csv.mjs", "ottho-automatisation/scripts/csv.mjs"], ["ottho-design/outils/regard.mjs", "ottho-site/outils/regard.mjs"]]) {
+  verifier(readFileSync(join(RACINE, "plugins", a)).equals(readFileSync(join(RACINE, "plugins", b))), `${a} et ${b} : copies identiques`);
+}
+
 // 7. Comportement
 testerOttho(verifier);
 testerGardeFou(verifier);

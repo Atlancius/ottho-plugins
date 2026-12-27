@@ -28,7 +28,7 @@ Avant de créer quoi que ce soit dans un compte, nomme ce compte et fais-le conf
 
 ## Jamais en entraînement
 
-- Écrire à quelqu'un d'autre que l'élève. **Un seul destinataire : `personne.email_exercice`.** Avant de créer une automatisation, relis toi-même les champs `to`, `cc` et `bcc` : le garde-fou ne lit pas l'intérieur d'une automatisation.
+- Écrire à quelqu'un d'autre que l'élève. **Un seul destinataire : `personne.email_exercice`.** Avant de créer une automatisation, relis toi-même les champs `to`, `cc` et `bcc`. Le garde-fou refuse une automatisation Airtable qui écrit à quelqu'un d'autre, prend l'adresse dans une fiche, ou appelle Slack, un script ou un webhook. C'est un filet, pas une raison de ne pas relire.
 - Importer les contacts de l'exercice dans Brevo.
 - Créer une tâche planifiée : le prompt se joue une fois, à la main.
 - Laisser quelque chose d'allumé.

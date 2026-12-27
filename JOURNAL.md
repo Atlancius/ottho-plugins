@@ -12,3 +12,7 @@
 - Modèle de plugin et guide de contribution.
 - `tests/check.mjs` lance aussi les tests propres aux plugins, en parallèle. Vérifié sur une copie avec un `noindex` retiré : le contrôle échoue.
 - Quatre erreurs corrigées et consignées, huit essais au registre.
+- Marketing, défauts relevés par l'auteur du module 9 : lien Instagram, accord demandé pour `.claude` et fiche gardée en cas de refus, mesures de la Page Facebook, adresse fictive unique des articles, dates déjà prises, JSON sans commentaire, 30 jours d'historique Buffer. Essais 24 à 26.
+- Garde-fou : une automatisation Airtable qui écrit à quelqu'un d'autre que l'élève est refusée (décision 0003, erreur 0006).
+- Profil : `outils.statistiques` accepte `google` et `export`.
+- `csv.mjs` et `regard.mjs` restent en double : les déplacer dans le socle les copierait dans les sept dossiers et changerait les autorisations de huit skills. Un contrôle refuse deux copies différentes.

@@ -43,7 +43,7 @@ Enregistre : `OTTHO profil outils.publication=les_deux` (ou `buffer`, `treg`). S
 - Brouillon dans Brevo (recommandé) : compte gratuit, tu relis et tu envoies toi-même
 - Texte prêt à coller : tu gardes ton outil actuel
 
-Note `outils.email` (`brevo` ou `texte`). Déduis `outils.statistiques` du choix de publication : `les_deux`, `buffer` ou `treg`. Ne pose pas la question.
+Note `outils.email` (`brevo` ou `texte`). Déduis `outils.statistiques` du choix de publication : `les_deux`, `buffer` ou `treg`. Ne pose pas la question. Déjà rempli par le plugin Analytics (`google` ou `export`) : laisse.
 
 ## 3. Le parcours
 

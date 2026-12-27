@@ -26,6 +26,7 @@ Une liste s'écrit avec des barres verticales : `outils.en_place="buffer|brevo"`
 - **Fusion, jamais écrasement.** Un champ inconnu est gardé. Une valeur remplie ne change qu'avec l'accord de l'élève (`--accord`).
 - **Un fait, un endroit.** Le profil pointe vers `DESIGN.md`, il ne recopie pas les couleurs. Charte : `documents.charte`, sinon `DESIGN.md`, sinon `charte.md`.
 - **Aucun secret, aucun client réel nommé.** La commande refuse une valeur qui ressemble à une clé.
-- **`personne.email_exercice`** : adresse de l'élève, demandée seulement quand un exercice doit envoyer un vrai email. En entraînement, c'est la seule adresse que le garde-fou laisse passer, avec celles de test en `resend.dev`.
+- **`personne.email_exercice`** : adresse de l'élève, demandée seulement quand un exercice doit envoyer un vrai email. En entraînement, c'est la seule adresse que le garde-fou laisse passer, avec celles de test en `resend.dev`. Même règle dans une automatisation Airtable, copies comprises.
+- **`outils.statistiques`** : où sont les chiffres. `jeu_fourni` en entraînement ; `buffer`, `treg` ou `les_deux` pour les posts ; `google` (Google Analytics et Search Console par MCP) ou `export` (fichiers CSV) pour le bilan du mois.
 - **Jamais en ligne** : `.ottho/` et le dossier d'état vont dans `.vercelignore`.
 - **Ancien avancement sans profil** (`ancien_etat` dans la réponse de `lire`) : montre à l'élève ce que tu as retrouvé, pose la question du mode, puis `demarrer`. L'ancien fichier est repris, jamais supprimé.

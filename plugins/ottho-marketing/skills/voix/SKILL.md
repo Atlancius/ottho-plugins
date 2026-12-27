@@ -62,12 +62,6 @@ Relève dans la matière : longueur des phrases, façon d'ouvrir et de conclure,
 
 En entraînement, jamais dans le dossier personnel. En vrai projet, un `ma-voix` existe déjà : montre-le, puis demande s'il faut le remplacer ou en créer un second (`voix-<activité>`).
 
-**Dans Claude Code, préviens avant d'écrire.** Le dossier `.claude` est protégé : l'accord est demandé même quand tout est déjà autorisé. Dis-le d'abord, avec le chemin exact :
-
-> « Claude Code va te demander ton accord pour écrire dans `.claude`. Vérifie que le chemin finit par `<nom>/SKILL.md`, puis accepte pour toute la session. Si tu refuses, je garde la fiche dans `.marketing/`. »
-
-Écriture refusée : n'insiste pas. Écris la fiche dans `.marketing/<nom>.md`, enregistre `OTTHO noter voix en_cours fiche=".marketing/<nom>.md"`, dis à l'élève où elle est et comment la ranger : relancer ce skill et accepter. L'étape n'est pas faite tant que le skill n'est pas à sa place. Codex peut aussi demander l'accord pour `.agents` : même conduite.
-
 ```markdown
 ---
 name: <nom>
@@ -89,6 +83,15 @@ description: Le ton de <marque ou prénom> pour tout contenu publié (post, emai
 ## Trois exemples refusés
 - « <phrase> » (<pourquoi>)
 ```
+
+**La fiche est prête. Fais ces trois choses, dans cet ordre :**
+
+1. **Préviens l'élève dans le chat**, même s'il a déjà dit « écris la fiche ». Le dossier `.claude` est protégé : une fenêtre va demander l'accord, et un élève surpris refuse. Affiche :
+
+   > « Claude Code va te demander ton accord pour écrire dans `.claude`. Vérifie que le chemin finit par `<nom>/SKILL.md`, puis accepte pour toute la session. Si tu refuses, je garde la fiche dans `.marketing/`. »
+
+2. **Écris le fichier.** Dans Codex, l'accord peut être demandé pour `.agents` : même message, avec ce dossier.
+3. **Écriture refusée : n'insiste pas.** Écris la fiche dans `.marketing/<nom>.md`, enregistre `OTTHO noter voix en_cours fiche=".marketing/<nom>.md"`, dis à l'élève où elle est et comment la ranger : relancer ce skill et accepter. L'étape n'est pas faite tant que le skill n'est pas à sa place.
 
 ## 5. Le test
 

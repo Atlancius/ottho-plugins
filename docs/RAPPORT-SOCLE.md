@@ -13,7 +13,7 @@
 
 | Preuve | Résultat |
 |---|---|
-| `node tests/check.mjs` | tous les contrôles réussis, dont 61 cas du garde-fou en entraînement |
+| `node tests/check.mjs` | tous les contrôles réussis, dont 82 cas du garde-fou en entraînement |
 | `claude plugin validate`, marketplace et plugin | `Validation passed` |
 | Installation isolée, Claude Code et Codex | plugin 3.0.0 actif, 14 skills |
 | Hook dans Claude Code | `create_post` refusé, `list_channels` passe |

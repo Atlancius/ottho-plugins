@@ -32,6 +32,8 @@ Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 | LinkedIn | Buffer | Buffer | réactions et commentaires publics, **pas les vues** |
 | Instagram, Facebook | Treg | Buffer | Treg |
 
+Valeur vide, `google` ou `export` : elle vient du plugin Analytics et parle du site, pas des posts. Prends `outils.publication` à la place. Des exports CSV de posts sont dans le dossier : lis-les.
+
 - **Buffer**, offre gratuite : 30 jours d'historique, chiffres à 24 h près (relevé le 27 décembre 2026).
 - **Treg** : cherche la fiche du réseau dans le catalogue. Compte relié : gratuit. Appel payant : annonce le prix et le total, puis attends l'accord. Garde seulement date, type, lien, mesures et 80 caractères de légende.
 - **Brevo** : ouvertures, clics, désinscriptions par campagne.

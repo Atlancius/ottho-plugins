@@ -11,6 +11,15 @@ const mcp = (nom, entree = {}, serveur) => ({ tool_name: `mcp__${nom}`, tool_inp
 const sh = (command, tool_name = "Bash") => ({ tool_name, tool_input: { command } });
 const UUID = "debb4bdf-0466-4451-bead-5872cf00071f";
 const LINKEDIN = { endpoint_id: "linkedin.linkedin.user.post.create", params: { commentary: "x" } };
+const MOI = "eleve@exemple.fr";
+/** Une automatisation Airtable, au format de create_automation : un déclencheur, puis des actions. */
+const airtable = (nodes, outil = "create_automation", plus = {}) => mcp(`${UUID}__${outil}`, { baseId: "appExercice", name: "Relance des devis (exercice)", trigger: { type: "recordEntersView", inputs: {} }, nodes, ...plus });
+const email = (inputs, type = "sendEmail") => ({ key: "email", type, inputs: { subject: { template: ["Relance"] }, message: { template: ["Bonjour"] }, ...inputs } });
+const fixe = (texte) => [{ template: [texte] }];
+const DE_LA_FICHE = [{ template: [{ $ref: "trigger", path: ["cellValuesByFieldId", "fldEmail"] }] }];
+const DATE = { key: "date", type: "updateRecord", inputs: { tableId: "tblProspects" } };
+const siSinon = (nodes) => ({ key: "si", type: "conditionalGroup", branches: [{ condition: null, nodes }] });
+const boucle = (nodes) => ({ key: "boucle", type: "repeatingGroup", inputs: { items: [] }, nodes });
 
 // [libellé, appel, refusé en entraînement ?]
 export const CAS = [
@@ -75,6 +84,27 @@ export const CAS = [
   ["Compléter le profil", { tool_name: "Edit", tool_input: { file_path: "/x/.ottho/profil.json", old_string: "null", new_string: '"debutant"' } }, false],
   ["Passer le profil en réel, au terminal", sh("sed -i 's/entrainement/reel/' .ottho/profil.json"), true],
   ["Passer le profil en réel, dans Codex", { tool_name: "apply_patch", tool_input: { command: '*** Update File: .ottho/profil.json\n-  "mode": "entrainement",\n+  "mode": "reel",' } }, true],
+  ["Airtable, automatisation qui écrit à l'élève puis note la date", airtable([email({ to: fixe(MOI) }), DATE]), false],
+  ["Airtable, la même, modifiée", airtable([email({ to: [MOI], cc: [], bcc: [] })], "update_automation"), false],
+  ["Airtable, automatisation sans aucun envoi", airtable([DATE]), false],
+  ["Airtable, email à un tiers", airtable([email({ to: fixe("client@example.com") })]), true],
+  ["Airtable, email à un tiers, par modification", airtable([email({ to: fixe("client@example.com") })], "update_automation"), true],
+  ["Airtable, email à l'adresse de la fiche", airtable([email({ to: DE_LA_FICHE })]), true],
+  ["Airtable, tiers en copie", airtable([email({ to: fixe(MOI), cc: fixe("client@example.com") })]), true],
+  ["Airtable, adresse de la fiche en copie cachée", airtable([email({ to: fixe(MOI), bcc: DE_LA_FICHE })]), true],
+  ["Airtable, adresse de l'élève collée à une autre", airtable([email({ to: [{ template: ["client.", MOI] }] })]), true],
+  ["Airtable, email sans destinataire", airtable([email({})]), true],
+  ["Airtable, Gmail à un tiers", airtable([email({ to: fixe("client@example.com") }, "gmailSendEmail")]), true],
+  ["Airtable, tiers au fond de deux groupes", airtable([siSinon([boucle([email({ to: fixe("client@example.com") })])])]), true],
+  ["Airtable, élève au fond de deux groupes", airtable([siSinon([boucle([email({ to: fixe(MOI) })])])]), false],
+  ["Airtable, tiers prévenu en cas d'échec", airtable([DATE], "create_automation", { failureNodes: [email({ to: fixe("client@example.com") })] }), true],
+  ["Airtable, message Slack", airtable([{ key: "slack", type: "sendToSlack", inputs: {} }]), true],
+  ["Airtable, script", airtable([{ key: "script", type: "customScript", inputs: {} }]), true],
+  ["Airtable, post Facebook", airtable([{ key: "post", type: "facebookPagesCreatePost", inputs: {} }]), true],
+  ["Automatisation d'un autre service, contenu inconnu", mcp("resend__create-automation", { name: "x", steps: [] }), true],
+  ["Artefact Claude privé", mcp("claude-artifacts__publish_version", { title: "Maquette (exercice)", content: "<!DOCTYPE html>" }), false],
+  ["Artefact Claude déjà partagé", mcp("claude-artifacts__publish_files", { slug: "x", shared_live: "public", files: [] }), true],
+  ["Publication d'un autre service", mcp("site__publish_version", { content: "x" }), true],
 ];
 
 const base = mkdtempSync(join(tmpdir(), "ottho-garde-fou-"));

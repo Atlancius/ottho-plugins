@@ -34,6 +34,7 @@ export function lancer(verifier) {
   verifier(jouer(e, "profil", "personne.niveau=code").code === 2, "état : valeur déjà remplie protégée");
   verifier(jouer(e, "profil", "personne.niveau=code", "--accord").code === 0, "état : valeur changée avec accord");
   verifier(jouer(e, "profil", "personne.niveau=expert", "--accord").code === 2, "état : valeur hors schéma refusée");
+  for (const voie of ["google", "export"]) verifier(jouer(e, "profil", `outils.statistiques=${voie}`, "--accord").code === 0, `état : statistiques « ${voie} » admises`);
   verifier(jouer(e, "profil", `outils.images=sk-${"a".repeat(24)}`, "--accord").code === 2, "état : secret refusé");
   jouer(e, "noter", "panel", "en_cours", "client1_peur=l'apéro, \"trop sucré\"");
   jouer(e, "noter", "panel", "en_cours", "client1_fuite=100 % healthy");

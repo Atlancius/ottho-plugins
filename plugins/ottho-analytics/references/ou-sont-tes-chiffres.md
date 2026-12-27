@@ -41,12 +41,12 @@ Deux serveurs, en **lecture seule**. Celui de Google Analytics est publié par G
 7. Search Console : `claude mcp add search-console uvx mcp-search-console --scope user --env "GSC_OAUTH_CLIENT_SECRETS_FILE=CHEMIN_DU_CLIENT.json"`
 8. Relance Claude, tape `/mcp`, puis demande la liste de tes propriétés. Nomme-la et fais-la confirmer.
 
-Dans Codex, les mêmes serveurs : `codex mcp add analytics-mcp --env "GOOGLE_APPLICATION_CREDENTIALS=CHEMIN_AFFICHE.json" --env "GOOGLE_CLOUD_PROJECT=IDENTIFIANT_DU_PROJET" "--" uvx analytics-mcp`
+Dans Codex, les mêmes serveurs : `codex mcp add analytics-mcp --env "GOOGLE_APPLICATION_CREDENTIALS=CHEMIN_AFFICHE.json" --env "GOOGLE_CLOUD_PROJECT=IDENTIFIANT_DU_PROJET" '--' uvx analytics-mcp`
 
 **Pièges.**
 
 - Chaque commande tient sur **une seule ligne**. Les barres obliques inverses de la documentation ne marchent pas dans PowerShell.
-- La documentation de Google sépare le serveur par `--`. Dans PowerShell, avec un Claude installé par npm, ces deux tirets disparaissent et la commande échoue. L'ordre ci-dessus évite le problème.
+- La documentation de Google sépare le serveur par `--`. Dans PowerShell, avec un Claude installé par npm, ces deux tirets disparaissent et la commande échoue. Écris-les entre guillemets simples, `'--'`. Les commandes `claude` ci-dessus s'en passent : le programme vient avant les options.
 - La variable s'appelle `GOOGLE_CLOUD_PROJECT`.
 - Application Google laissée en statut « Testing » : la connexion expire au bout de **7 jours**. Il faut se reconnecter, étape 5.
 - Le compte de démonstration de Google Analytics refuse ces lectures. Il ne sert pas à s'entraîner ici.

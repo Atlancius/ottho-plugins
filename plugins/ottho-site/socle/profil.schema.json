@@ -53,7 +53,7 @@
         "en_place": { "type": "array", "items": { "type": "string" }, "description": "Comptes ou logiciels que l'élève a déjà." },
         "images": { "type": ["string", "null"] },
         "publication": { "type": ["string", "null"], "enum": ["les_deux", "buffer", "treg", null] },
-        "statistiques": { "type": ["string", "null"], "enum": ["jeu_fourni", "buffer", "treg", "les_deux", null] },
+        "statistiques": { "type": ["string", "null"], "enum": ["jeu_fourni", "buffer", "treg", "les_deux", "google", "export", null] },
         "email": { "type": ["string", "null"], "enum": ["fichier", "brevo", "texte", null] },
         "blog": { "type": ["string", "null"] },
         "hebergement": { "type": ["string", "null"] }
