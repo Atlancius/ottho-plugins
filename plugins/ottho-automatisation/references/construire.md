@@ -10,16 +10,20 @@ Une partie par outil. Résume et demande l'accord avant toute création dans un 
 
 1. **Le compte.** Liste les espaces de travail, nomme celui que tu vas utiliser, fais confirmer.
 2. **La base.** Cherche « Natura Fizz (exercice) ». Elle existe : réutilise-la. Sinon crée-la avec une table « Prospects » : les colonnes de `donnees/prospects-FICTIF.csv`, plus une date « derniere_alerte ». Dix fiches au plus par appel. **Le doublon se règle ici, avant l'essai** : une seule fiche est créée pour cette personne, selon la décision notée dans la fiche, avec les deux notes réunies. Le fichier CSV ne change pas.
-3. **La vue** « Devis de plus de 7 jours » : statut égal à « devis envoyé » et `jours_depuis_contact` supérieur à 7. L'outil ne sait pas la filtrer : l'élève pose les deux filtres à la main. Compte les fiches et compare avec la prévision de la fiche.
+3. **La vue** « Devis de plus de 7 jours » : statut égal à « devis envoyé » et `jours_depuis_contact` supérieur à 7. Crée-la avec l'outil Airtable qui crée les vues, ses deux filtres compris. L'outil manque ou refuse : l'élève pose les deux filtres à la main. **Dans les deux cas, l'élève ouvre la vue et compte les fiches**, puis compare avec la prévision de la fiche.
 4. **L'automatisation** « Relance des devis (exercice) ». Lis d'abord les instructions de création données par le serveur Airtable. Déclencheur : une fiche entre dans la vue. Première action : un email à `personne.email_exercice`, et à personne d'autre, avec le nom du lieu et le nombre de jours. Deuxième action : la date dans « derniere_alerte ». **Relis `to`, `cc` et `bcc` avant d'envoyer l'appel.** L'adresse n'est pas celle du compte Airtable : préviens que l'offre gratuite peut la refuser.
 5. **L'élève allume** : dans Airtable, onglet Automations, l'interrupteur à côté du nom passe sur ON.
 6. **L'essai.** Les fiches déjà dans la vue ne déclenchent rien. Prends une fiche « devis envoyé » restée dehors, passe `jours_depuis_contact` à 8. Attendu : un email, un seul, chez l'élève. Remets ensuite la valeur de départ.
-7. **La preuve** : l'historique des exécutions, lu avec l'outil Airtable, et l'email reçu, confirmé par l'élève.
+7. **La preuve** : l'historique des exécutions, lu avec l'outil Airtable, et l'email reçu, confirmé par l'élève. L'historique ne montre que les vrais passages, interrupteur sur ON : un essai fait avec les boutons de test n'y apparaît pas.
 8. **L'arrêt** : l'élève remet l'interrupteur sur OFF. Relis l'automatisation avec l'outil : l'état doit dire qu'elle n'est plus déployée.
 
 Le bouton « Run test » d'Airtable envoie un vrai email. « Generate a preview » n'envoie rien.
 
 **En vrai projet** : même ordre, avec la base de l'élève. Commence par une vue qui ne contient qu'une fiche d'essai à son nom. Le premier destinataire est toujours l'élève. Un message vers un client reste un brouillon ou une alerte « à relancer ».
+
+**Un nombre de jours saisi à la main n'augmente pas tout seul** : la relance ne partirait jamais. Il faut une colonne avec la date du dernier contact, et une colonne formule : `DATETIME_DIFF(TODAY(), {dernier_contact}, 'days')`. La vue filtre sur cette formule. Airtable la recalcule à l'ouverture de la base, et environ toutes les heures quand elle est fermée et qu'une automatisation dépend de la date. Dans l'exercice, le nombre est figé exprès : c'est l'élève qui le change pour déclencher l'essai.
+
+Sources, lues le 27 décembre 2026 : `https://support.airtable.com/articles/3199652922-managing-airtable-automations`, `https://support.airtable.com/articles/7330071120-airtable-formula-field-functions-reference`
 
 ## Tâche planifiée locale
 
