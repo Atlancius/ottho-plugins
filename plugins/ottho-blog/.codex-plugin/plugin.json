@@ -1,0 +1,44 @@
+{
+  "name": "ottho-blog",
+  "version": "2.0.0",
+  "description": "Ton blog, guidé par des questions : cocon de sujets reliés, base de faits vérifiés, articles contrôlés par script puis transformés en pages de ton site, audit et routine. Ghost en option, en brouillon seulement. Démarrer avec le skill start.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": [
+    "blog",
+    "seo",
+    "cocon-semantique",
+    "faits",
+    "sources",
+    "ghost",
+    "entrainement",
+    "codex",
+    "claude-code",
+    "french"
+  ],
+  "skills": "./skills/",
+  "hooks": "./socle/hooks-codex.json",
+  "interface": {
+    "displayName": "Ottho Blog",
+    "shortDescription": "Un blog aux faits vérifiés, guidé par des questions",
+    "longDescription": "Huit skills pour le module « Claude + Blog » de la formation Mastery : cocon de sujets reliés, base de faits avec leurs sources, article contrôlé par script (chiffres, prix, liens, titres) puis transformé en page du site, série de trois articles au plus, audit, voie Ghost en brouillon et routine de la semaine. En mode entraînement, tout s'écrit dans des fichiers et rien ne part.",
+    "developerName": "Ottho Academy",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://academy.ottho.co",
+    "defaultPrompt": [
+      "Lance mon blog",
+      "Écris mon prochain article",
+      "Contrôle mes articles"
+    ]
+  }
+}

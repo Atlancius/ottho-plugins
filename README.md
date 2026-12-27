@@ -31,6 +31,7 @@ Tape `$ottho-marketing:start`. Puis ouvre `/hooks` et approuve le garde-fou d'Ot
 |---|---|---|
 | `ottho-design` | 5 | `start`, `charte`, `wireframe`, `maquette`, `page`, `critique` |
 | `ottho-site` | 6 | `start`, `brief`, `build`, `image`, `formulaire`, `seo-audit`, `deploy`, `corrige` |
+| `ottho-blog` | 7 | `start`, `cocon`, `article`, `serie`, `seo-audit`, `ghost`, `routine`, `corrige` |
 | `ottho-marketing` | 9 | `start`, `positionnement`, `panel`, `panel-audit`, `voix`, `calendrier`, `diffuser`, `buffer`, `treg`, `email`, `blog`, `programmer`, `routine`, `bilan` |
 
 Chaque commande s'écrit `/<plugin>:<commande>` dans Claude Code et `$<plugin>:<commande>` dans Codex. Commence toujours par `start`.

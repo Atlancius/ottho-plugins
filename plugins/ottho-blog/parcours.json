@@ -1,0 +1,14 @@
+{
+  "plugin": "ottho-blog",
+  "module": 7,
+  "etat": ".ottho/blog.json",
+  "etapes": [
+    { "cle": "depart", "titre": "Le départ", "duree": "5 min" },
+    { "cle": "cocon", "titre": "Le cocon", "duree": "25 min" },
+    { "cle": "article", "titre": "Un article prêt à être cité", "duree": "40 min" },
+    { "cle": "serie", "titre": "La série", "duree": "45 min", "facultatif": true },
+    { "cle": "audit", "titre": "L'audit", "duree": "15 min" },
+    { "cle": "ghost", "titre": "Ghost", "duree": "30 min", "facultatif": true },
+    { "cle": "routine", "titre": "La routine", "duree": "15 min" }
+  ]
+}

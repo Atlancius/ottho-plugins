@@ -1,0 +1,26 @@
+{
+  "name": "ottho-blog",
+  "version": "2.0.0",
+  "description": "Ton blog, guidé par des questions : un cocon de sujets reliés, une base de faits vérifiés, des articles contrôlés par script puis transformés en pages de ton site, un audit et une routine. Ghost en option, en brouillon seulement. Mode entraînement sur une marque fictive : rien ne part.",
+  "author": {
+    "name": "Ottho Academy",
+    "url": "https://academy.ottho.co"
+  },
+  "homepage": "https://academy.ottho.co",
+  "repository": "https://github.com/Atlancius/ottho-plugins",
+  "license": "MIT",
+  "keywords": [
+    "blog",
+    "seo",
+    "cocon-semantique",
+    "faits",
+    "sources",
+    "ghost",
+    "tâches planifiées",
+    "entrainement",
+    "codex",
+    "claude-code",
+    "french"
+  ],
+  "hooks": "./socle/hooks-claude.json"
+}

@@ -20,6 +20,12 @@
       "category": "productivity"
     },
     {
+      "name": "ottho-blog",
+      "source": "./plugins/ottho-blog",
+      "description": "Ton blog, guidé par des questions : cocon de sujets, faits vérifiés, articles contrôlés par script puis transformés en pages, série, audit et routine. Ghost en option, en brouillon seulement. Mode entraînement : rien ne part.",
+      "category": "productivity"
+    },
+    {
       "name": "ottho-marketing",
       "source": "./plugins/ottho-marketing",
       "description": "Ta machine marketing, guidée par des questions : positionnement, panel, voix, calendrier, posts avec Buffer ou Treg, emails, routine et bilan. Mode entraînement : rien ne part.",
