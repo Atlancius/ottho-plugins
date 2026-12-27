@@ -1,6 +1,6 @@
 ---
 name: start
-description: "[À REMPLACER] Ce que fait le parcours, pour qui, puis « Déclencheurs : » suivi des phrases que l'élève dirait, /ottho-modele:start, $start."
+description: "[À REMPLACER] Ce que fait le parcours, pour qui, puis « Déclencheurs : » suivi des phrases que l'élève dirait, /ottho-modele:start, $ottho-modele:start."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 ## 1. Le mode, la reprise, le diagnostic
 

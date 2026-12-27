@@ -1,6 +1,6 @@
 ---
 name: start
-description: "Lance ou reprend la machine marketing, une question à la fois : entraînement sur Natura Fizz ou vrai projet, choix de Buffer, de Treg ou des deux, puis positionnement, panel, voix, calendrier, diffusion, emails, routine et bilan. Retient où l'élève s'est arrêté. Déclencheurs : lance ma machine marketing, on continue mon marketing, par où je commence, change mon outil de publication, /ottho-marketing:start, $start."
+description: "Lance ou reprend la machine marketing, une question à la fois : entraînement sur Natura Fizz ou vrai projet, choix de Buffer, de Treg ou des deux, puis positionnement, panel, voix, calendrier, diffusion, emails, routine et bilan. Retient où l'élève s'est arrêté. Déclencheurs : lance ma machine marketing, on continue mon marketing, par où je commence, change mon outil de publication, /ottho-marketing:start, $ottho-marketing:start."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Objectif : une semaine de posts prête, un email prêt, une routine écrite, sans que rien ne parte tout seul.
 

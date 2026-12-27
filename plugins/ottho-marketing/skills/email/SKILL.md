@@ -1,6 +1,6 @@
 ---
 name: email
-description: "Écrit un email marketing ou une courte séquence dans la voix de la marque : objet, préambule, corps, un seul appel à l'action. En entraînement : fichier HTML et aperçu. En vrai projet : campagne en brouillon dans Brevo ou texte prêt à coller. N'envoie jamais. Déclencheurs : écrire ma newsletter, email de bienvenue, séquence email, campagne Brevo, /ottho-marketing:email, $email."
+description: "Écrit un email marketing ou une courte séquence dans la voix de la marque : objet, préambule, corps, un seul appel à l'action. En entraînement : fichier HTML et aperçu. En vrai projet : campagne en brouillon dans Brevo ou texte prêt à coller. N'envoie jamais. Déclencheurs : écrire ma newsletter, email de bienvenue, séquence email, campagne Brevo, /ottho-marketing:email, $ottho-marketing:email."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `email`. Ce skill écrit et **n'envoie jamais**. L'envoi et la programmation sont ton geste, dans ton outil.
 

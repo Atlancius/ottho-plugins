@@ -47,7 +47,7 @@ En entraînement, le budget est déjà fixé à 0 € : ne le demande pas. Le sy
 
 ## 5. Poser une question
 
-Les skills écrivent leurs menus ainsi : **Question, `En-tête`** : « texte ? », puis une option par ligne, `nom : conséquence`. Reprends-les tels quels, dans cet ordre. « Question de fait » : aucune option n'est recommandée, la bonne réponse dépend de l'élève.
+Les skills écrivent leurs menus ainsi : **Question, `En-tête`** : « texte ? », puis une option par ligne, `nom : conséquence`. Reprends la question et les options telles quelles, dans cet ordre, sans afficher le mot « Question » ni l'en-tête technique. « Question de fait » : aucune option n'est recommandée, la bonne réponse dépend de l'élève.
 
 - **Une question, puis tu attends.** Jamais deux dans le même message.
 - **Claude Code** : outil `AskUserQuestion`, 2 à 4 options, la recommandée en premier avec la mention « (recommandé) », en-tête de 12 caractères au plus. Chaque option dit sa conséquence, pas seulement son nom. L'outil ajoute lui-même la réponse libre : ne la compte pas.

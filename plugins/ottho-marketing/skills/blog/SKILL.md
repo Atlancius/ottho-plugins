@@ -1,6 +1,6 @@
 ---
 name: blog
-description: "Dit à l'agent où lire les articles publiés et où écrire les brouillons : dossier local, Ghost, WordPress, Notion ou CMS. Teste la lecture et écrit blog.json, sans aucune clé dedans. Déclencheurs : brancher mon blog, blog.json, lire mes articles, /ottho-marketing:blog, $blog."
+description: "Dit à l'agent où lire les articles publiés et où écrire les brouillons : dossier local, Ghost, WordPress, Notion ou CMS. Teste la lecture et écrit blog.json, sans aucune clé dedans. Déclencheurs : brancher mon blog, blog.json, lire mes articles, /ottho-marketing:blog, $ottho-marketing:blog."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `blog`. `diffuser`, `programmer` et `routine` doivent savoir où lire un article et où en écrire un. Aucune publication ici.
 

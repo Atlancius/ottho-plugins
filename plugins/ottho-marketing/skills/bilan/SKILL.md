@@ -1,6 +1,6 @@
 ---
 name: bilan
-description: "Fait le bilan chiffré du marketing sur deux à quatre semaines : statistiques des posts et des emails, ce qui marche, ce qui ne marche pas, trois décisions et l'ajustement du calendrier. Lecture seule. Chiffres fictifs du pack en entraînement, Buffer, Treg et Brevo en vrai projet. Déclencheurs : bilan de mes posts, qu'est-ce qui marche, mes statistiques, /ottho-marketing:bilan, $bilan."
+description: "Fait le bilan chiffré du marketing sur deux à quatre semaines : statistiques des posts et des emails, ce qui marche, ce qui ne marche pas, trois décisions et l'ajustement du calendrier. Lecture seule. Chiffres fictifs du pack en entraînement, Buffer, Treg et Brevo en vrai projet. Déclencheurs : bilan de mes posts, qu'est-ce qui marche, mes statistiques, /ottho-marketing:bilan, $ottho-marketing:bilan."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `bilan`. Lecture seule : aucun post, aucune campagne n'est modifié.
 

@@ -106,7 +106,7 @@ for (const p of plugins()) {
     const description = champ("description").replace(/^"|"$/g, "");
     verifier(champ("name") === s, `${chemin} : name égal au dossier`);
     verifier(description.length >= 60 && description.length <= 1024, `${chemin} : description de 60 à 1024 caractères (${description.length})`);
-    verifier(p === MODELE || description.includes(`/${p}:${s}`), `${chemin} : la description cite /${p}:${s}`);
+    verifier(description.includes(`/${nom}:${s}`) && description.includes(`$${nom}:${s}`), `${chemin} : la description cite /${nom}:${s} et $${nom}:${s}`);
     verifier(champ("allowed-tools").includes(REGLE_OUTIL), `${chemin} : allowed-tools autorise l'outil d'état`);
     verifier(!/AskUserQuestion/.test(m[1]) && !/^context: fork/m.test(m[1]), `${chemin} : ni AskUserQuestion dans allowed-tools, ni context: fork (la question ne s'afficherait pas)`);
     verifier(/^# .+/m.test(m[2]) && m[2].includes('node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir'), `${chemin} : commence par la commande « ouvrir »`);

@@ -1,6 +1,6 @@
 ---
 name: voix
-description: "Écrit le skill de voix : comment la marque écrit, ce qu'elle ne dit jamais, trois exemples validés et trois refusés, puis le teste avec un post qui le viole et un post qui le respecte. Déclencheurs : mon ton, ma voix, ma-voix, écrire comme moi, /ottho-marketing:voix, $voix."
+description: "Écrit le skill de voix : comment la marque écrit, ce qu'elle ne dit jamais, trois exemples validés et trois refusés, puis le teste avec un post qui le viole et un post qui le respecte. Déclencheurs : mon ton, ma voix, ma-voix, écrire comme moi, /ottho-marketing:voix, $ottho-marketing:voix."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `voix`. Le panel relit **après** l'écriture. La voix sert **avant** : `diffuser`, `email`, `programmer` et `routine` la lisent avant d'écrire.
 

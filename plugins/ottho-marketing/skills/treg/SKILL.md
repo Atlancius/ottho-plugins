@@ -1,6 +1,6 @@
 ---
 name: treg
-description: "Branche Treg à Claude Code ou à Codex, vérifie le solde et les comptes reliés, explique ce que Treg publie et mesure pour chaque réseau, en lecture seule, et écrit treg.json. En entraînement, montre le principe sans exiger de compte. Déclencheurs : brancher Treg, statistiques Instagram, publier avec Treg, erreur Treg, /ottho-marketing:treg, $treg."
+description: "Branche Treg à Claude Code ou à Codex, vérifie le solde et les comptes reliés, explique ce que Treg publie et mesure pour chaque réseau, en lecture seule, et écrit treg.json. En entraînement, montre le principe sans exiger de compte. Déclencheurs : brancher Treg, statistiques Instagram, publier avec Treg, erreur Treg, /ottho-marketing:treg, $ottho-marketing:treg."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `publication`. Treg donne à ton agent un seul outil, `call`, qui sert à **lire et à publier**. **Aucune publication ici, aucun appel payant sans accord.**
 

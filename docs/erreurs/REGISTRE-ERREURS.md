@@ -1,0 +1,31 @@
+# Registre des erreurs
+
+## 0001. L'agent ne lit pas les pages du plugin
+
+- **Symptôme** : `start` annonce qu'il n'a pas pu lire `assistant.md` ni `regles.md`, et invente la formulation de la question.
+- **Cause** : le dossier du plugin est hors du projet. L'outil de lecture demande une autorisation par fichier.
+- **Correctif** : `ottho.mjs ouvrir` et `ottho.mjs page` affichent les pages par la seule commande autorisée.
+- **Preuve** : essai 3, aucun refus, question conforme.
+- **Prévention** : test « commence par la commande ouvrir » sur chaque skill.
+
+## 0002. L'autorisation de l'outil tombe au message suivant
+
+- **Symptôme** : le mode choisi n'est pas enregistré, l'agent attend une approbation.
+- **Cause** : `allowed-tools` vaut pour le tour en cours. Une réponse tapée dans le chat ouvre un nouveau tour.
+- **Correctif** : aucun contournement. L'assistant et le README disent de choisir « Oui, ne plus demander » la première fois.
+- **Prévention** : dans un essai sans écran, ajouter `--allowedTools "Bash(node *ottho.mjs*)"`.
+
+## 0003. L'ancienne étape restait après la reprise
+
+- **Symptôme** : `buffer` et `publication` présents ensemble dans l'avancement repris de la version 2.
+- **Cause** : seul l'ancien nom de l'étape en cours était retiré.
+- **Correctif** : tous les anciens noms sont retirés à la première écriture.
+- **Preuve** : test « passage en version 3 sans perte ».
+
+## 0004. Des essais faussés par les consignes personnelles
+
+- **Symptôme** : aucun visible. Les réponses étaient bonnes, peut-être pour une mauvaise raison.
+- **Cause** : `--setting-sources project` n'écarte pas le `CLAUDE.md` personnel de la machine.
+- **Correctif** : `claudeMdExcludes` et `autoMemoryEnabled: false` dans un fichier passé par `--settings`. Essais rejoués.
+- **Preuve** : le journal de session ne contient plus ces consignes (essais 5 et 6).
+- **Prévention** : méthode écrite dans `CONTRIBUER.md`.

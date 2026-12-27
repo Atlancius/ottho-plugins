@@ -6,7 +6,7 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 
 - Dossier du plugin : `${CLAUDE_PLUGIN_ROOT}`. Dans Codex, c'est deux dossiers au-dessus du `SKILL.md` lu.
 - Un autre skill du plugin est une page : `OTTHO page skills/<nom>/SKILL.md`.
-- L'élève tape `/ottho-marketing:<skill>` dans Claude Code, `$<skill>` dans Codex.
+- L'élève tape `/ottho-marketing:<skill>` dans Claude Code, `$ottho-marketing:<skill>` dans Codex.
 
 ## Rien ne part sans l'élève
 

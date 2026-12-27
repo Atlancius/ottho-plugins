@@ -1,6 +1,6 @@
 ---
 name: positionnement
-description: "Trouve le positionnement en une phrase (« Je suis X pour Y qui veulent Z, sans W »), par questions et variantes, le teste contre quatre critères et le fait noter par le panel. Déclencheurs : mon positionnement, pourquoi moi plutôt qu'un autre, phrase de positionnement, /ottho-marketing:positionnement, $positionnement."
+description: "Trouve le positionnement en une phrase (« Je suis X pour Y qui veulent Z, sans W »), par questions et variantes, le teste contre quatre critères et le fait noter par le panel. Déclencheurs : mon positionnement, pourquoi moi plutôt qu'un autre, phrase de positionnement, /ottho-marketing:positionnement, $ottho-marketing:positionnement."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `positionnement`. Sans réponse en une phrase, aucun post ne peut fonctionner.
 

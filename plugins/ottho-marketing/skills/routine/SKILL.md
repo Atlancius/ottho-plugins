@@ -1,6 +1,6 @@
 ---
 name: routine
-description: "Prépare la diffusion de chaque semaine : un prompt autonome prend le dernier article pas encore diffusé, écrit les posts dans la bonne voix et les laisse en brouillon, avec un journal contre les doublons. Tâche planifiée locale de Claude Desktop en vrai projet, un seul passage à la main en entraînement. À lancer soi-même : /ottho-marketing:routine, $routine."
+description: "Prépare la diffusion de chaque semaine : un prompt autonome prend le dernier article pas encore diffusé, écrit les posts dans la bonne voix et les laisse en brouillon, avec un journal contre les doublons. Tâche planifiée locale de Claude Desktop en vrai projet, un seul passage à la main en entraînement. À lancer soi-même : /ottho-marketing:routine, $ottho-marketing:routine."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 disable-model-invocation: true
 ---
@@ -12,6 +12,8 @@ disable-model-invocation: true
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `routine`. `diffuser` te fait valider chaque texte. Une routine tourne sans toi : le brouillon remplace ta validation.
 

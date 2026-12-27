@@ -1,6 +1,6 @@
 ---
 name: calendrier
-description: "Construit un calendrier de contenu de quatre semaines, par questions : trois canaux au plus, un thème par semaine, 70 % faire connaître, 20 % faire réfléchir, 10 % faire acheter, dates clés, un seul appel à l'action par ligne. Déclencheurs : mon calendrier éditorial, planifier mes posts du mois, plan de contenu, /ottho-marketing:calendrier, $calendrier."
+description: "Construit un calendrier de contenu de quatre semaines, par questions : trois canaux au plus, un thème par semaine, 70 % faire connaître, 20 % faire réfléchir, 10 % faire acheter, dates clés, un seul appel à l'action par ligne. Déclencheurs : mon calendrier éditorial, planifier mes posts du mois, plan de contenu, /ottho-marketing:calendrier, $ottho-marketing:calendrier."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `calendrier`. Avec un plan, les thèmes progressent et les dates clés se préparent à temps.
 

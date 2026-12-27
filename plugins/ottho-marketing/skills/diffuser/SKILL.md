@@ -1,6 +1,6 @@
 ---
 name: diffuser
-description: "Transforme un article en posts, un angle et un ton par réseau, avec une image et un texte alternatif. En entraînement : fichiers et appel exact affiché, rien ne part. En vrai projet : brouillons datés dans Buffer, ou publication par Treg avec un oui par post. Déclencheurs : diffuser mon article, un article en 5 posts, décliner mon article sur les réseaux, /ottho-marketing:diffuser, $diffuser."
+description: "Transforme un article en posts, un angle et un ton par réseau, avec une image et un texte alternatif. En entraînement : fichiers et appel exact affiché, rien ne part. En vrai projet : brouillons datés dans Buffer, ou publication par Treg avec un oui par post. Déclencheurs : diffuser mon article, un article en 5 posts, décliner mon article sur les réseaux, /ottho-marketing:diffuser, $ottho-marketing:diffuser."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `diffuser`. L'article est la source. Chaque post donne envie de le lire, aucun ne le résume platement.
 
@@ -55,7 +57,7 @@ Lis le skill de voix (`ton.skill_voix`) avant d'écrire. Absent : dis-le, le ton
 | Threads | 100 à 200 mots | conversation, une question |
 | X | 280 caractères | direct, une idée |
 
-Un seul appel à l'action et l'adresse de l'article dans chaque post. Aucun chiffre ni témoignage inventé. Instagram ne rend pas les liens cliquables dans la légende : écris « lien en bio ».
+Un seul appel à l'action et l'adresse de l'article dans chaque post. Aucun emoji ni flèche, sauf si la voix les admet. Aucun chiffre ni témoignage inventé. Instagram ne rend pas les liens cliquables dans la légende : écris « lien en bio ».
 
 Affiche chaque post avec son réseau, son angle et sa date, puis :
 
@@ -75,7 +77,7 @@ Selon `outils.images`. En entraînement (`pack`) : une photo de `images/photos/`
 Aucun compte n'est nécessaire. Écris dans `.marketing/brouillons/AAAA-MM-JJ-<sujet>/` :
 
 - `posts.md` : première ligne « Exercice, marque fictive, jamais publié ». Puis chaque post : réseau, date, angle, texte, image, texte alternatif.
-- `appels.md` : pour chaque post, un bloc « Appel prévu, non envoyé » avec l'outil et tous ses champs, au format de la référence lue. Identifiants d'exemple : `canal-linkedin-exemple`.
+- `appels.md` : pour chaque post, un bloc « Appel prévu, non envoyé » avec l'outil et tous ses champs, texte du post compris, au format de la page lue. L'élève doit voir exactement ce qui serait parti. Identifiants d'exemple : `canal-linkedin-exemple`.
 
 Montre un appel à l'écran et explique ses champs en une ligne chacun. Puis fais jouer la décision, un post à la fois :
 

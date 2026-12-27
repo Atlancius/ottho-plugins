@@ -1,6 +1,6 @@
 ---
 name: programmer
-description: "Prépare la production régulière d'articles de blog en brouillon : un lot maintenant ou un article par semaine en tâche planifiée locale de Claude Desktop. Rédige le prompt autonome, impose le brouillon et le teste. En entraînement, un seul passage à la main. À lancer soi-même : /ottho-marketing:programmer, $programmer."
+description: "Prépare la production régulière d'articles de blog en brouillon : un lot maintenant ou un article par semaine en tâche planifiée locale de Claude Desktop. Rédige le prompt autonome, impose le brouillon et le teste. En entraînement, un seul passage à la main. À lancer soi-même : /ottho-marketing:programmer, $ottho-marketing:programmer."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 disable-model-invocation: true
 ---
@@ -12,6 +12,8 @@ disable-model-invocation: true
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `programmer`, facultative. Le prompt compte plus que la mécanique : l'agent qui le lira n'a aucun contexte et personne ne lui répondra.
 

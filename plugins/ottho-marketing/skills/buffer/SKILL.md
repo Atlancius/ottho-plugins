@@ -1,6 +1,6 @@
 ---
 name: buffer
-description: "Branche Buffer à Claude Code ou à Codex, vérifie organisation, fuseau, canaux et places libres, en lecture seule, et écrit buffer.json. En entraînement, montre le principe sans exiger de compte. Déclencheurs : brancher Buffer, connecter mes réseaux, erreur Buffer, /ottho-marketing:buffer, $buffer."
+description: "Branche Buffer à Claude Code ou à Codex, vérifie organisation, fuseau, canaux et places libres, en lecture seule, et écrit buffer.json. En entraînement, montre le principe sans exiger de compte. Déclencheurs : brancher Buffer, connecter mes réseaux, erreur Buffer, /ottho-marketing:buffer, $ottho-marketing:buffer."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `publication`. Buffer garde tes posts en brouillon, avec une date, jusqu'à ce que tu les approuves. **Aucun post n'est créé ici.**
 

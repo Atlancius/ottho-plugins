@@ -1,6 +1,6 @@
 ---
 name: panel
-description: "Construit un panel de trois clients types qui relit et note les contenus : questions une à la fois, pondérations, écriture du skill de panel, puis test immédiat. Clients inventés à partir du brief en entraînement, vrais clients sur un vrai projet. Déclencheurs : construire mon panel, mes personas, adapter le panel à mes clients, /ottho-marketing:panel, $panel."
+description: "Construit un panel de trois clients types qui relit et note les contenus : questions une à la fois, pondérations, écriture du skill de panel, puis test immédiat. Clients inventés à partir du brief en entraînement, vrais clients sur un vrai projet. Déclencheurs : construire mon panel, mes personas, adapter le panel à mes clients, /ottho-marketing:panel, $ottho-marketing:panel."
 allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *)
 ---
 
@@ -11,6 +11,8 @@ allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" *), PowerShell(
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/socle/ottho.mjs" ouvrir
 ```
+
+Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 
 Étape : `panel`. Le résultat est un skill que tu invoques avant chaque publication. Modèle commenté : la page `references/panel-exemple.md`.
 
