@@ -30,6 +30,8 @@ Un tableau par page : point, constat, correction. Trois niveaux :
 - **À corriger** : elle marche, mais perd des lecteurs.
 - **Conseil** : à toi de juger. Une recette n'a pas toujours besoin d'une source.
 
+`published` dans le cocon veut dire « sa page est écrite ». Ce n'est pas une mise en ligne : ne propose jamais de repasser un article en `draft` parce que le site n'est pas en ligne.
+
 N'invente aucune note sur 100 et ne promets aucune place dans Google.
 
 Puis ajoute ce que le script ne voit pas, en lisant toi-même chaque page :

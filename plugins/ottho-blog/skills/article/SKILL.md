@@ -25,7 +25,7 @@ Dans Codex, le dossier du plugin est deux niveaux au-dessus de ce `SKILL.md`.
 - Un autre du cocon : je te montre la liste
 - Une idée à moi : je l'ajoute au cocon avant d'écrire
 
-En entraînement, recommande « Trois mocktails sans alcool à base de framboise » s'il est encore à écrire : c'est l'article du calendrier que les modules suivants réutilisent. `OTTHO noter article en_cours slug="..."`
+En entraînement, la recommandation ne suit pas `prochain`. Recommande `fabrication-boisson-gazeuse` tant qu'il est à écrire, puis `mocktails-framboise` : ce sont les deux articles que les modules suivants réutilisent. `OTTHO noter article en_cours slug="..."`
 
 ## 2. Les faits
 

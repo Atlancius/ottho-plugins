@@ -22,6 +22,8 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 | `BLOG marquer <article> draft` | change l'état dans le cocon : `planned`, `draft`, `published` |
 | `BLOG audit` | relit toutes les pages du magazine |
 
+**Les trois états.** `planned` : à écrire. `draft` : écrit, à relire. `published` : sa page est écrite dans `site/magazine/`, ou l'article est en ligne dans Ghost. En voie fichiers, `published` ne dit donc pas que le site est en ligne : dis « page faite » à l'élève, pas « publié ».
+
 `accepte: false` n'est pas une panne : c'est le contrôle qui travaille. Montre chaque refus à l'élève, avec sa ligne et sa correction.
 
 ## Deux voies

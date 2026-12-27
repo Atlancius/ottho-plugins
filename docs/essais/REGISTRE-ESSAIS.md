@@ -37,6 +37,7 @@ Machine : Windows 11, Claude Code 2.1.295, Codex 0.172.0, Node 26.13.1. Date : 2
 | 31 | `ottho-marketing:routine`, angles l'histoire, la coulisse, le contre-pied, consigne jouée une fois | six textes tirés de l'article, aucun vécu inventé, Instagram sans adresse, dates du 31 décembre, 4 et 5 janvier | réussi |
 | 32 | `ottho-marketing:email`, newsletter tirée de l'article | scène au présent, rien d'inventé, aucun envoi. Texte plus court que les 150 mots demandés | réussi, longueur à relire |
 | 33 | `ottho-marketing:treg`, sans compte | deux appels montrés, puis la question sur l'outil `call`, « Oui, cette fois » recommandé, avant d'écrire `treg.json` | réussi |
+| 34 | `ottho-blog:cocon` puis `article`, copie neuve du pack, après les remarques de la session du module 7 | un essai précédent nommait l'article `fabriquer-boisson-gazeuse`. Les deux slugs imposés sont dans le cocon, la fabrication est recommandée en premier | réussi |
 
 Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essai 1 qui prouve le hook.
 

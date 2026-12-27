@@ -30,7 +30,7 @@ function etat(ctx) {
   return {
     mode: ctx.mode, voie: ctx.reglages.mode === "ghost" ? "ghost" : "fichiers", reglages_ecrits: existsSync(ctx.chemin(FICHIERS.reglages)),
     site: existsSync(ctx.chemin(ctx.site, "index.html")) ? ctx.site : null, magazine: existsSync(ctx.chemin(ctx.pages, "index.html")),
-    cocon: absent ? null : { valide: refus.length === 0, filles: cocon?.filles?.length ?? 0, articles: articles.length, a_ecrire: compter(articles, "planned"), a_relire: attente.length, en_ligne: compter(articles, "published") },
+    cocon: absent ? null : { valide: refus.length === 0, filles: cocon?.filles?.length ?? 0, articles: articles.length, a_ecrire: compter(articles, "planned"), a_relire: attente.length, pages_faites: compter(articles, "published") },
     faits: faits.absent ? null : { valide: faits.refus.length === 0, nombre: faits.faits.length, verifie_le: faits.verifie_le },
     articles_ecrits: lireArticles(ctx).map((a) => a.slug), a_relire: attente.map((a) => a.slug), prochain: suivant,
     serie: attente.length >= EN_ATTENTE_MAX ? `Trois articles attendent déjà ta relecture : relis-les avant d'en écrire d'autres.` : `Encore ${EN_ATTENTE_MAX - attente.length} article(s) possible(s) avant une relecture obligatoire.`,

@@ -54,7 +54,14 @@ Répète tant que ce n'est pas oui. `OTTHO noter cocon en_cours filles="..."`
 
 Trois à cinq petites-filles par fille. Une recherche web par requête, comme dans la méthode. Pas d'accès au web : dis-le, demande à l'élève de taper trois requêtes dans Google et de te dire ce qu'il voit.
 
-Montre une rubrique à la fois : titre, requête, verdict (garder, préciser, retirer) et ce que tu as vu. En entraînement, vérifie une seule rubrique en détail, celle des recettes, et dis que les autres ne le sont pas. Garde tel quel l'article « Trois mocktails sans alcool à base de framboise » du calendrier, avec le slug `mocktails-framboise` : les modules suivants le réutilisent.
+Montre une rubrique à la fois : titre, requête, verdict (garder, préciser, retirer) et ce que tu as vu. En entraînement, vérifie une seule rubrique en détail, celle des recettes, et dis que les autres ne le sont pas. Deux articles du calendrier se gardent tels quels, titre et slug compris, parce que les modules suivants les réutilisent :
+
+| Titre | `slug` |
+|---|---|
+| Comment fabrique-t-on une boisson gazeuse ? | `fabrication-boisson-gazeuse` |
+| Trois mocktails sans alcool à base de framboise | `mocktails-framboise` |
+
+Une rubrique manque pour l'un des deux : dis-le et propose-la.
 
 **Question, `Articles`** : « On garde ces articles pour <rubrique> ? »
 - Oui, rubrique suivante (recommandé) : les verdicts « retirer » sont retirés
@@ -69,4 +76,4 @@ Montre une rubrique à la fois : titre, requête, verdict (garder, préciser, re
 
 ## 6. Clôture
 
-Explique en deux phrases à quoi servent les liens entre pages. `OTTHO noter cocon fait`, fiche de sortie. Pour le carnet `reemploi.md`, section « Module 7 : Claude + Blog » : une méthode pour trouver des sujets, un piège. Suite : `article`, 40 min ; en entraînement, celui des mocktails à la framboise.
+Explique en deux phrases à quoi servent les liens entre pages. `OTTHO noter cocon fait`, fiche de sortie. Pour le carnet `reemploi.md`, section « Module 7 : Claude + Blog » : une méthode pour trouver des sujets, un piège. Suite : `article`, 40 min ; en entraînement, celui sur la fabrication d'une boisson gazeuse, puis les mocktails à la framboise.
