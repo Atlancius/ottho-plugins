@@ -72,6 +72,8 @@ Une étape déjà faite autrement : `OTTHO noter <etape> saute`.
 - « Ça ne marche pas » : lis la page `skills/corrige/SKILL.md`.
 - Une commande lancée directement marche sans `start` : elle pose elle-même la question du mode.
 
-## 5. Le rendu du module
+## 5. À la fin du module
 
-Quand cocon, article, audit et routine sont faits, propose d'écrire `rendu-module-7.md` : la mère et les filles, l'idée choisie, la modification du plan, le format retenu et pourquoi, le fait vérifié avec sa source, le premier paragraphe, ce que le contrôle a trouvé dans le piège et ce qu'il ne peut pas voir, le prompt de la routine. En entraînement, le premier titre dit « Exercice, marque fictive ».
+**En entraînement**, le rendu est celui du cours : l'élève l'écrit pendant l'exercice final, dans `essais/`. Ne l'écris pas à sa place et ne propose pas d'autre fichier de rendu. S'il te demande une relecture, dis ce qui manque, sans corriger.
+
+**En vrai projet**, rien à rendre.

@@ -78,6 +78,8 @@ Une étape déjà faite autrement : `OTTHO noter <etape> saute`.
 - « Change mon outil de publication, d'image ou d'email » : repose la question, puis `OTTHO profil ... --accord`. Vers « Aucun des deux » : `OTTHO profil outils.publication=null outils.statistiques=null --accord`, sauf `google` ou `export` à garder, puis la commande de la section 2. Depuis « Aucun des deux » : note le nouvel outil, puis `OTTHO noter publication a_faire`.
 - Une commande lancée directement marche sans `start` : elle pose elle-même la question du mode et celles dont elle a besoin.
 
-## 5. Le rendu du module
+## 5. À la fin du module
 
-Quand les étapes 1 à 4, 6, 7 et 10 sont faites ou passées, propose d'écrire `rendu-module-9.md` : la phrase et le verdict du panel, les trois clients types, le calendrier, le prompt de la routine, les posts et leur angle, les appels prévus. En entraînement, le premier titre dit « Exercice, marque fictive ».
+**En entraînement**, le rendu est celui du cours : l'élève l'écrit pendant l'exercice final, dans `essais/`. Ne l'écris pas à sa place et ne propose pas d'autre fichier de rendu. S'il te demande une relecture, dis ce qui manque, sans corriger.
+
+**En vrai projet**, rien à rendre.

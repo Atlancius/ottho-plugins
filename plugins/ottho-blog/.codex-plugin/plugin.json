@@ -1,6 +1,6 @@
 {
   "name": "ottho-blog",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Ton blog, guidé par des questions : cocon de sujets reliés, base de faits vérifiés, articles contrôlés par script puis transformés en pages de ton site, audit et routine. Ghost en option, en brouillon seulement. Démarrer avec le skill start.",
   "author": {
     "name": "Ottho Academy",

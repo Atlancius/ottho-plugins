@@ -1,6 +1,6 @@
 {
   "name": "ottho-blog",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Ton blog, guidé par des questions : un cocon de sujets reliés, une base de faits vérifiés, des articles contrôlés par script puis transformés en pages de ton site, un audit et une routine. Ghost en option, en brouillon seulement. Mode entraînement sur une marque fictive : rien ne part.",
   "author": {
     "name": "Ottho Academy",

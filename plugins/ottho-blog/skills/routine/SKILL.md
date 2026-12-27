@@ -79,4 +79,4 @@ L'essai compte dans le journal : retire sa ligne ou attends la semaine suivante.
 
 > « Chaque semaine : ouvre le brouillon, lis-le, corrige, puis "fais la page de cet article". Trois semaines sans relire ? Mets la tâche en pause. »
 
-`OTTHO noter routine fait`, fiche de sortie. Carnet `reemploi.md` : la règle « un brouillon à la fois ». Suite : le rendu du module avec `start`.
+`OTTHO noter routine fait`, fiche de sortie. Carnet `reemploi.md` : la règle « un brouillon à la fois ». Suite : `/ottho-blog:start`, qui dit ce qu'il reste.

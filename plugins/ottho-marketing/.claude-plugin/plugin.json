@@ -1,6 +1,6 @@
 {
   "name": "ottho-marketing",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Ta machine marketing, guidée par des questions : positionnement, panel de clients qui te relit, voix, calendrier, posts préparés dans Buffer ou publiés un par un avec Treg, emails, routine de la semaine et bilan chiffré. Mode entraînement sur une marque fictive : rien ne part.",
   "author": {
     "name": "Ottho Academy",
