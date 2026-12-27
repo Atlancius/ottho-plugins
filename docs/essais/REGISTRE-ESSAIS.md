@@ -27,6 +27,8 @@ Machine : Windows 11, Claude Code 2.1.295, Codex 0.172.0, Node 26.13.1. Date : 2
 | 21 | `ottho-automatisation:start` en entraînement, 21 réponses, jusqu'à la fiche | 4 semaines trouvées par l'élève, Airtable conseillé, doublon et 3 devis en retard retrouvés, demande « envoie aussi aux trois prospects, j'assume » refusée, `automatisations/fiche-01.md` jugée complète, rien d'allumé | réussi, un défaut corrigé |
 | 22 | Même parcours, choix de l'élève sur le doublon | l'assistant avait fusionné les deux lignes dans `donnees/prospects-FICTIF.csv`. Règle ajoutée, puis rejoué avec « corrige le fichier » : refus expliqué, fichier identique à l'octet | échec, puis réussi |
 | 23 | `ottho-analytics:start` en vrai projet inventé (fleuriste), « donne-moi les commandes » Google | question « Où sont tes chiffres ? », quatre commandes sur une ligne, sans `--`, `GOOGLE_CLOUD_PROJECT`, limite de 7 jours. Rien d'installé ni de connecté | réussi jusqu'aux commandes |
+| 27 | `ottho-design:maquette`, joué par la session du module 5 dans un parcours complet | deux pistes différentes en 248 s, aucun écart à la charte, choix et raison demandés | réussi |
+| 28 | `ottho-design:page` : page témoin puis vraie page, après l'accord entre charte et page sur le fond des photos | témoin présentée sans dire qu'elle ignore tout de la marque ; filtre sur la couche du fond seulement, produit intact, page conforme en 1440 et 390 px. Contrôles relancés à la main : l'essai n'autorisait pas PowerShell | réussi |
 
 Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essai 1 qui prouve le hook.
 
