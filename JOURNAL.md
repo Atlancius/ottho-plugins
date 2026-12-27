@@ -16,3 +16,6 @@
 - Garde-fou : une automatisation Airtable qui écrit à quelqu'un d'autre que l'élève est refusée (décision 0003, erreur 0006).
 - Profil : `outils.statistiques` accepte `google` et `export`.
 - `csv.mjs` et `regard.mjs` restent en double : les déplacer dans le socle les copierait dans les sept dossiers et changerait les autorisations de huit skills. Un contrôle refuse deux copies différentes.
+- Garde-fou : un artefact Claude privé passe en entraînement. Suppression, écriture dans sa base et artefact déjà partagé sont refusés.
+- Garde-fou : adresse de l'élève absente du profil, le refus dit comment la noter (erreur 0009).
+- Marketing : aucun souvenir, client ou anecdote sans source, même en entraînement (erreur 0007). Question sur l'outil `call` posée aussi sans compte Treg. Demande d'accord pour `.claude` annoncée avec la dernière question (erreur 0008). Essais 29 à 33.

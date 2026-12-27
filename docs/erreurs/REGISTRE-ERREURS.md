@@ -45,3 +45,27 @@
 - **Correctif** : `jugerAutomatisation` dans `socle/garde-fou.mjs`. Tout ce qui n'est pas une action interne à la base ou un email à l'élève est refusé.
 - **Preuve** : 18 cas dans `tests/garde-fou.mjs`. Sans la protection, 14 échouent.
 - **Prévention** : un outil qui prépare un envoi futur se juge sur son contenu, pas sur son nom.
+
+## 0007. Des souvenirs et des clients inventés dans les posts
+
+- **Symptôme** : un post ou un email raconte un client ou un souvenir en « je » que personne n'a donné.
+- **Cause** : l'angle « l'histoire » demandait « un cas », le ton LinkedIn demandait la première personne, et la règle d'entraînement permettait l'inventé marqué « fictif ».
+- **Correctif** : règle « aucun vécu inventé » dans `plugins/ottho-marketing/references/regles.md`, reprise dans `diffuser`, `email`, `programmer` et le prompt de la routine. Chaque angle cite la phrase de l'article qui le porte.
+- **Preuve** : essais 30 à 32.
+- **Prévention** : un angle qui demande une histoire dit d'où elle vient.
+
+## 0008. Une demande d'accord jamais annoncée
+
+- **Symptôme** : `panel` écrit dans `.claude` sans prévenir l'élève, malgré la consigne.
+- **Cause** : l'annonce était demandée au moment d'écrire. L'agent enchaîne alors ses outils sans texte.
+- **Correctif** : l'annonce accompagne la dernière question posée avant l'écriture, dans `panel` et `voix`.
+- **Preuve** : essai 29.
+- **Prévention** : un message destiné à l'élève se place dans un tour qui se termine par une question.
+
+## 0009. Un refus sans issue pour l'email à soi-même
+
+- **Symptôme** : en entraînement, sans adresse dans le profil, l'envoi à l'élève est refusé et l'agent s'arrête.
+- **Cause** : le refus disait « Ne cherche pas un autre chemin » sans dire que l'adresse manquait.
+- **Correctif** : quand noter l'adresse suffirait, le refus demande de la noter dans `personne.email_exercice`. Sinon, il reste tel quel.
+- **Preuve** : six contrôles dans `tests/garde-fou.mjs`. Sans la correction, deux échouent.
+- **Prévention** : un refus dit ce qui le lèverait, quand quelque chose peut le lever.
