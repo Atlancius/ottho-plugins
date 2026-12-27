@@ -13,7 +13,7 @@ Copie ce fichier dans `design/wireframe.html`, puis remplace les blocs. Garde le
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#222;font:1rem/1.5 system-ui,sans-serif}
-.bandeau{margin:0;padding:.5rem 1rem;background:#222;color:#fff;text-align:center;font-size:.9rem}
+.bandeau{max-width:none;margin:0;padding:.5rem 1rem;background:#222;color:#fff;text-align:center;font-size:.9rem}
 .bloc{position:relative;padding:3rem 1rem 2.5rem;border-top:2px dashed #999}
 .bloc::before{content:attr(data-role);position:absolute;top:.5rem;left:1rem;font-size:.8rem;color:#595959}
 .dedans{max-width:72rem;margin:auto}

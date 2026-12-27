@@ -30,11 +30,11 @@ Toujours : `mentions.html` et `404.html`. Les mentions légales d'un vrai site o
 - Lien « Aller au contenu », bandeau en entraînement, `<header>`, `<nav aria-label>`, `<main id="contenu">`, `<footer>`.
 - Un seul `h1`, puis les titres dans l'ordre. Le menu signale la page ouverte avec `aria-current="page"`.
 - Chemins relatifs : `styles.css` à la racine, `../styles.css` dans un sous-dossier. **`404.html` fait exception** : tous ses chemins commencent par `/`, car elle s'affiche à n'importe quelle adresse.
-- Images : `width`, `height`, `alt`, `loading="lazy"` sauf la première.
+- Images : `width`, `height`, `alt`, `loading="lazy"` sauf la première. Un produit, une étiquette ou un logo n'est jamais coupé. Une photo à fond clair sur un aplat : `mix-blend-mode: multiply`, sinon elle fait un cadre.
 - Boutons et liens du menu : 44 px de haut. Contour visible au clavier. Mouvement coupé avec `prefers-reduced-motion`.
 
 ## L'aspect
 
 `DESIGN.md` donne les couleurs, les polices et les formes. Mets-les en variables en haut de `styles.css`, puis n'écris que `var(--...)` ailleurs. Une page de `design/` existe (module 5) : reprends sa structure et ses styles, c'est ton point de départ.
 
-Évite ce qui donne l'air fabriqué à la chaîne : trois cartes identiques avec une icône, un dégradé violet, des ombres partout, un emoji en guise d'image.
+Évite ce qui donne l'air fabriqué à la chaîne : trois cartes identiques avec une icône, un dégradé violet, des ombres partout, une petite ligne en capitales au-dessus de chaque titre, un emoji en guise d'image.

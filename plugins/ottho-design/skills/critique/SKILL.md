@@ -44,13 +44,15 @@ Une adresse en ligne : seulement `REGARD <adresse>`. Rapporte les écarts en cla
 
 Lis la page `references/principes.md`. Ouvre **toutes** les captures, en 1440 et en 390 px. Un tableau de six lignes : le principe, tenu, à revoir ou bloquant, et ce que tu vois précisément. Puis la liste des signes « fabriqué à la chaîne » présents, ou « aucun ».
 
-Demande aussi l'avis de l'élève **avant** de donner le tien : « Regarde deux secondes, ferme les yeux. Qu'est-ce qui te reste ? » Un écart entre sa réponse et l'intention de la charte est le premier défaut.
+Demande aussi l'avis de l'élève **avant** de donner le tien : « Regarde deux secondes, ferme les yeux. Qu'est-ce qui te reste ? » Compare avec ce qu'il a voulu montrer en premier au wireframe (`reponses.wireframe.premier`), à défaut avec la charte. Écart : c'est le premier défaut. Pas d'écart : la hiérarchie tient, dis-le.
 
 Sois honnête : une page faite par toi mérite la même sévérité. Rien à dire sur un principe : écris « tenu », sans inventer un défaut.
 
 ## 4. Trois corrections
 
 Choisis trois corrections selon la fin de `references/principes.md`. Pour chacune : le défaut, la raison, le changement exact.
+
+**Corriger n'est pas vider.** Le produit reste au moins aussi grand qu'avant. Une image mal posée se recadre, se change ou s'agrandit. Tu proposes de la retirer seulement si elle ne montre rien, et tu le dis avant la question.
 
 **Question, `À corriger`** : « Je corrige lesquelles ? »
 - Les trois (recommandé) : on refait les mesures juste après

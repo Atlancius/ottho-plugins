@@ -69,7 +69,7 @@ L'email simulé apparaît dans `.ottho/emails-simules/`. Il l'ouvre : le code do
 node "${CLAUDE_PLUGIN_ROOT}/outils/controle.mjs" attaques
 ```
 
-Montre le tableau : l'attaque, ce qu'on attend, ce qu'on obtient. Une attaque passe : c'est une vraie faille, corrige avant tout le reste. Dis clairement que **la limite de débit définitive se règle chez Vercel**, au moment de la mise en ligne.
+Montre le tableau : l'attaque, ce qu'on attend, ce qu'on obtient. L'email piégé reste dans `.ottho/emails-simules/attaque-code-dans-le-message.html` : l'élève qui n'a pas fait l'essai à la main l'ouvre et voit le code écrit en toutes lettres. Une attaque passe : c'est une vraie faille, corrige avant tout le reste. Dis clairement que **la limite de débit définitive se règle chez Vercel**, au moment de la mise en ligne.
 
 ## 4. Ce qu'il faudra pour recevoir de vrais emails
 

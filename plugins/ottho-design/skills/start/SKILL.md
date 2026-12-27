@@ -28,7 +28,7 @@ Suis les sections 2, 3 et 4 de `assistant.md`, dans cet ordre. Une question, pui
 - Oui, la page témoin (recommandé) : 5 minutes, elle rend la différence visible à la fin
 - Non, la charte tout de suite : tu gagnes 5 minutes, tu perds la comparaison
 
-Oui : la page `skills/page/SKILL.md`, partie « La page témoin ». Non : `OTTHO noter temoin saute`, puis `charte`.
+Oui : `OTTHO noter temoin en_cours`, puis la page `skills/page/SKILL.md`, partie « La page témoin ». Non : `OTTHO noter temoin saute`, puis `charte`.
 
 **En vrai projet**, passe l'étape `temoin` : `OTTHO noter temoin saute`. Puis une question ouverte si `activite.phrase` est vide : « Tu fais quoi, pour qui, en une phrase ? » Note `activite.phrase`. Ensuite :
 

@@ -15,6 +15,8 @@ const NOMS = { white: "ffffff", black: "000000", red: "ff0000", green: "008000",
 const SECOURS = new Set(["serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "emoji", "math", "-apple-system", "blinkmacsystemfont", "segoe ui", "arial", "arial narrow", "helvetica", "helvetica neue", "impact", "haettenschweiler", "georgia", "times", "times new roman", "courier new", "verdana", "tahoma", "trebuchet ms", "apple color emoji", "segoe ui emoji"]);
 const REPRISES = new Set(["inherit", "initial", "unset", "revert", "revert-layer"]);
 
+/** Polices livrées avec Windows et macOS : aucun fichier à fournir. */
+const POSTE = /^(arial|georgia|verdana|tahoma|trebuchet ms|times new roman|courier new|system-ui)$/i;
 class Refus extends Error {}
 const refuser = (message) => { throw new Refus(message); };
 const simplifier = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[`*]/g, "").replace(/^-+/, "").replace(/[\s_-]+/g, " ").trim();
@@ -112,7 +114,11 @@ function contrastes(args) {
     const bloc = `## Les contrastes\n\nRègle : 4,5 au minimum pour un texte, 3 pour un très grand titre ou un contour de champ. Rapports calculés avec la formule WCAG 2.2.\n\n${table}\n`;
     // Le tableau seul est réécrit : une note ajoutée à la main sous lui reste en place.
     const tableau = /(^##[^\n]*contraste[^\n]*\r?\n(?:(?!^## |^\|)[^\n]*\n)*)((?:^\|[^\n]*(?:\n|$))+)/im;
-    writeFileSync(fichier, tableau.test(charte.texte) ? charte.texte.replace(tableau, (_, tete) => `${tete}${table}\n`) : `${charte.texte.trimEnd()}\n\n${bloc}`, "utf8");
+    const titre = /^##[^\n]*contraste[^\n]*\r?\n(?:\s*<[^>\n]*>[^\n]*\n)?/im;
+    const contenu = bloc.slice(bloc.indexOf("\n") + 1);
+    writeFileSync(fichier, tableau.test(charte.texte) ? charte.texte.replace(tableau, (_, tete) => `${tete}${table}\n`)
+      : titre.test(charte.texte) ? charte.texte.replace(titre, () => `## Les contrastes\n${contenu}`)
+        : `${charte.texte.trimEnd()}\n\n${bloc}`, "utf8");
   }
   const faibles = resultats.filter((r) => r.erreur || r.rapport < MINIMUM);
   return { charte: fichier, ecrit: ecrire, resultats, a_regler: faibles, a_faire: faibles.length ? "Chaque paire « a_regler » : assombris le texte, change de fond, ou garde-la en « jamais » et ne l'utilise pour aucun texte." : "Tous les textes sont lisibles.", code: faibles.some((r) => r.erreur) ? 1 : 0 };
@@ -322,7 +328,7 @@ ${exercice ? '<p class="bandeau">Marque fictive, exercice de formation</p>\n' : 
 <ul>${nuancier(marque)}</ul>
 ${autres.length ? `<h2>Les couleurs du contenu</h2>\n<ul>${nuancier(autres)}</ul>` : ""}
 <h2>Les polices</h2>
-${charte.polices.map((p) => `<div class="police"><p style="font-family:'${e(p.nom)}',serif">${exemple}</p>${e(p.nom)} : ${e(p.usage)}${fichierDe(p.nom) ? "" : ` (fichier absent de <code>polices/</code>, tu vois une police de remplacement)`}</div>`).join("\n")}
+${charte.polices.map((p) => `<div class="police"><p style="font-family:'${e(p.nom)}',serif">${exemple}</p>${e(p.nom)} : ${e(p.usage)}${fichierDe(p.nom) ? "" : POSTE.test(p.nom) ? " (police déjà présente sur la plupart des ordinateurs, un téléphone peut en montrer une voisine)" : " (fichier absent de <code>polices/</code>, tu vois une police de remplacement)"}</div>`).join("\n")}
 <h2>Les textes lisibles</h2>
 <table><tr><th>Exemple</th><th>Texte sur fond</th><th>Rapport</th><th>Pour un texte ?</th></tr>
 ${charte.paires.map(([a, b]) => [a, b, trouver(charte, a), trouver(charte, b)]).filter(([, , x, y]) => x && y).map(([a, b, x, y]) => `<tr><td><span class="essai" style="color:${x};background:${y}">Un texte à lire</span></td><td>${e(a)} sur ${e(b)}</td><td>${nombre(arrondi(rapport(x, y)))}</td><td>${e(verdict(rapport(x, y)))}</td></tr>`).join("\n")}
@@ -334,7 +340,7 @@ ${charte.paires.map(([a, b]) => [a, b, trouver(charte, a), trouver(charte, b)]).
   const sortie = join(racine, "design", "charte.html");
   mkdirSync(dirname(sortie), { recursive: true });
   writeFileSync(sortie, html, "utf8");
-  return { planche: relative(process.cwd(), sortie).replaceAll("\\", "/"), polices_absentes: charte.polices.filter((p) => !fichierDe(p.nom)).map((p) => p.nom), a_faire: "Fais ouvrir la planche à l'élève avant de valider la charte.", code: 0 };
+  return { planche: relative(process.cwd(), sortie).replaceAll("\\", "/"), polices_absentes: charte.polices.filter((p) => !fichierDe(p.nom) && !POSTE.test(p.nom)).map((p) => p.nom), a_faire: "Fais ouvrir la planche à l'élève avant de valider la charte.", code: 0 };
 }
 
 function lireArgs(args, defaut) {

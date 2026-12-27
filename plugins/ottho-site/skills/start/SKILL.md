@@ -22,7 +22,7 @@ Suis les sections 2, 3 et 4 de `assistant.md`, dans cet ordre. Une question, pui
 
 ## 2. Le choix de départ
 
-Seulement si `DESIGN.md` est absent :
+Le fichier `DESIGN.md` est absent du dossier (regarde, le profil peut le citer sans qu'il existe) : pose cette question, même à un élève pressé. Ne choisis pas à sa place.
 
 **Question, `La charte`** : « Ton site a besoin d'une charte. On la fait comment ? »
 - Avec le module 5 (recommandé) : `/ottho-design:charte`, 20 minutes, tout le site en profite

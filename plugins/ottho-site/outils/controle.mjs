@@ -10,7 +10,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lireMode } from "../socle/mode.mjs";
-import { creerServeur, entetesDuSite } from "./serveur.mjs";
+import { creerServeur, entetesDuSite, rangerEmail } from "./serveur.mjs";
 
 const BANDEAU = "Marque fictive, exercice de formation";
 const SECRET = /(xkeysib-[\w-]{10,}|sk-[\w-]{20,}|gh[pousr]_\w{20,}|AKIA[0-9A-Z]{16}|re_[A-Za-z0-9]{16,}|vcp_\w{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
@@ -217,6 +217,7 @@ async function attaques({ site }) {
   const code = `<img src=x onerror="alert('piraté')"><script>alert(1)</script>`;
   await envoyer({ ...bon, message: code });
   const recu = emails.at(-1)?.htmlContent ?? "";
+  const aOuvrir = recu ? slash(rangerEmail(emails.at(-1), "attaque-code-dans-le-message")) : undefined;
   noter("Du code dans le message", "il arrive comme du texte", recu.includes("&lt;script&gt;") && !/<script|<img/i.test(recu) ? "affiché en toutes lettres, rien ne s'exécute" : "LE CODE PASSE", recu.includes("&lt;script&gt;") && !/<script|<img/i.test(recu));
   const avantVol = emails.length;
   await envoyer({ ...bon, to: "victime@exemple.test", destinataire: "victime@exemple.test" });
@@ -239,7 +240,7 @@ async function attaques({ site }) {
   await new Promise((ok) => serveur.close(ok));
   console.error = erreurDorigine;
   const rates = essais.filter((e) => !e.ok);
-  return { formulaire: trouve.action, page: trouve.p.nom, emails_reels_envoyes: 0, essais, tient: !rates.length, a_savoir: "En ligne, la vraie limite est la règle du pare-feu Vercel. Le compteur testé ici n'est qu'un filet.", code: rates.length ? 1 : 0 };
+  return { formulaire: trouve.action, page: trouve.p.nom, emails_reels_envoyes: 0, essais, tient: !rates.length, email_piege_a_ouvrir: aOuvrir, a_savoir: "En ligne, la vraie limite est la règle du pare-feu Vercel. Le compteur testé ici n'est qu'un filet.", code: rates.length ? 1 : 0 };
 }
 
 async function enLigne({ site, mode, args }) {

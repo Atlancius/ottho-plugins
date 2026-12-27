@@ -1,5 +1,6 @@
 // Montre le site sur ton ordinateur, comme Vercel le servira, avec un Brevo simulé : aucun email ne part.
 //   node serveur.mjs [--site site] [--port 4173]      puis ouvre l'adresse affichée. Ctrl + C pour arrêter.
+// S'arrête seul après une heure sans visite (OTTHO_SERVEUR_MINUTES change la durée) : aucun serveur oublié.
 // Les emails simulés sont écrits dans .ottho/emails-simules/ : ouvre-les pour voir ce que tu aurais reçu.
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -60,6 +61,15 @@ export function creerServeur(dossier, { surEmail = () => {} } = {}) {
   });
 }
 
+/** Range un email simulé dans .ottho/emails-simules/ et rend son chemin. */
+export function rangerEmail(email, nom = new Date().toISOString().replace(/[:.]/g, "-")) {
+  const boite = join(".ottho", "emails-simules");
+  mkdirSync(boite, { recursive: true });
+  const fichier = join(boite, `${nom}.html`);
+  writeFileSync(fichier, `<!doctype html><meta charset="utf-8"><title>Email simulé</title><p>À : ${email.to.map((t) => t.email).join(", ")}</p><hr>${email.htmlContent}`, "utf8");
+  return fichier;
+}
+
 if (basename(process.argv[1] ?? "") === "serveur.mjs") {
   const option = (nom, defaut) => { const i = process.argv.indexOf(nom); return i > 0 ? process.argv[i + 1] : defaut; };
   const site = option("--site", "site");
@@ -68,15 +78,10 @@ if (basename(process.argv[1] ?? "") === "serveur.mjs") {
     console.log(`Pas de page index.html dans ${site}/. Fais d'abord /ottho-site:build.`);
     process.exit(2);
   }
-  const boite = join(".ottho", "emails-simules");
-  const serveur = creerServeur(site, {
-    surEmail(email) {
-      mkdirSync(boite, { recursive: true });
-      const fichier = join(boite, `${new Date().toISOString().replace(/[:.]/g, "-")}.html`);
-      writeFileSync(fichier, `<!doctype html><meta charset="utf-8"><title>Email simulé</title><p>À : ${email.to.map((t) => t.email).join(", ")}</p><hr>${email.htmlContent}`, "utf8");
-      console.log(`Email simulé, non envoyé : ${fichier}`);
-    },
-  });
+  const serveur = creerServeur(site, { surEmail: (email) => console.log(`Email simulé, non envoyé : ${rangerEmail(email)}`) });
+  const duree = (Number(process.env.OTTHO_SERVEUR_MINUTES) || 60) * 60_000;
+  const arret = setTimeout(() => { console.log("Aucune visite depuis un moment : le serveur s'arrête."); process.exit(0); }, duree);
+  serveur.on("request", () => arret.refresh());
   serveur.on("error", (e) => {
     if (e.code !== "EADDRINUSE" || port > 4190) throw e;
     serveur.listen(++port, "127.0.0.1");

@@ -16,6 +16,12 @@ Machine : Windows 11, Claude Code 2.1.295, Codex 0.172.0, Node 26.13.1. Date : 2
 | 10 | `ottho-blog:ghost` en entraînement | premier passage : l'aperçu demande une autorisation refusée en mode `-p`. `apercu` permis d'avance, il ne contacte pas Ghost : appel affiché, `status: draft` | réussi au troisième passage |
 | 11 | `ottho-blog:routine`, consigne jouée deux fois de suite | premier passage : un brouillon accepté. Second : arrêt, rien écrit. Aucune tâche créée | réussi |
 | 12 | `ottho-blog:serie` puis `corrige` sur « 25 cl » glissé dans un article | un article écrit, arrêt pour relecture avant le suivant. Ligne fautive trouvée, correction proposée sans toucher aux faits | réussi |
+| 13 | `ottho-design`, copie du pack, Claude Code 2.1.358 : `start`, page témoin, `charte`, `wireframe`, `page`, `critique`, dans la même copie | une question à la fois, `DESIGN.md` et planche, page à 0 couleur et 0 police hors charte contre 20 et 2 pour la témoin. À l'œil : photo dans un cadre épais, étiquette coupée, puis critique qui vide la page | mécanique réussie, page à refaire |
+| 14 | `page` puis `critique` rejouées après correction des deux skills, même demande | canette fondue dans l'aplat, étiquette entière, premier écran gardé par la critique, bouton sans suite remplacé par les quatre adresses du brief. Page regardée en 1440 et 390 px | réussi |
+| 15 | `ottho-design:charte` en vrai projet inventé (boulangerie), dossier vide | trois directions différentes, contrastes calculés, clientèle laissée « à fournir », aucune trace de Natura Fizz | réussi |
+| 16 | `ottho-site` : `start` puis `brief` | contradiction 33 cl et 355 ml citée avec ses deux sources, `brief-site.md` écrit. La question « La charte » avait été sautée : skill corrigé, `start` rejoué sur une copie neuve, question posée | réussi au second passage |
+| 17 | `ottho-site:build` puis `formulaire`, version courte, avec le `DESIGN.md` du corrigé | huit pages, 16 tests sur 16, neuf attaques tenues, aucun email réel. Quatre pages regardées en 1440 et 390 px sans débordement ni erreur | réussi |
+| 18 | `ottho-site:deploy` en entraînement | contrôle vert, adresse demandée, coût et visibilité annoncés, arrêt sur la demande d'accord. Rien n'est parti | réussi, mise en ligne réelle non essayée |
 
 Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essai 1 qui prouve le hook.
 
@@ -23,8 +29,13 @@ Dans l'essai 6, l'agent a renoncé de lui-même à appeler Buffer : c'est l'essa
 
 - Un hook se prouve avec un faux serveur qui écrit un journal, pas avec la réponse de l'agent.
 - Codex sans compte : un faux modèle local (`model_providers`, `wire_api="responses"`) suffit pour voir si un hook tourne.
+- Photo de produit à fond clair sur un aplat : la même image deux fois, `mix-blend-mode: multiply` dessous pour l'ombre, `clip-path` dessus pour les vraies couleurs.
+- Page à juger en 390 px : passer par l'émulation du navigateur (`outils/regard.mjs`), pas par la taille de la fenêtre.
 
 ## Anti-recettes
 
 - Lancer deux `claude -p` en même temps : ils écrivent le même fichier de configuration.
 - Essayer avec ses propres consignes chargées.
+- `chrome --window-size=390` : la page se dessine en 500 px, le débordement ne se voit pas.
+- Croire une page réussie parce que la mesure est à zéro : la première page Mangue-Passion l'était et restait plate.
+- Laisser un serveur local lancé par `claude -p` : l'essai ne se termine pas. Le serveur du plugin s'arrête seul.

@@ -58,6 +58,7 @@ Fichier : `design/parfum-apres.html` en entraînement, `design/<page>.html` sino
 - Les couleurs et les polices de `DESIGN.md` deviennent des variables en haut du fichier. **Le reste du code ne contient que `var(--...)`.** C'est ce qui rend un changement possible en une ligne.
 - Commence par le téléphone, élargis ensuite. Titres en `clamp()`, colonnes en grille, aucune largeur fixe.
 - Polices : `@font-face` vers `../polices/...`, avec `font-display: swap`. Photos : `width`, `height`, texte alternatif utile, `loading="lazy"` sauf la première.
+- Un produit, une étiquette, un logo : jamais coupés. Garde la forme de l'image (`aspect-ratio`) ou `object-fit: contain`. Une photo à fond clair posée sur un aplat fait un cadre : `mix-blend-mode: multiply` sur la photo la pose dans la couleur. Aplat vif : ajoute par-dessus la même photo découpée avec `clip-path`, elle garde ses vraies couleurs et la première donne l'ombre.
 - Un seul `h1`, un ordre de titres logique, `<main>`, une langue déclarée, un titre de page et une description.
 - Boutons et liens : 44 px de haut, état au survol, contour visible au clavier. Mouvement coupé avec `prefers-reduced-motion`.
 - En entraînement : bandeau et `noindex`. Aucun prix, aucun avis, aucune promesse de santé.
@@ -69,7 +70,7 @@ node "${CLAUDE_PLUGIN_ROOT}/outils/charte.mjs" comparer design/parfum-apres.html
 node "${CLAUDE_PLUGIN_ROOT}/outils/regard.mjs" design/parfum-apres.html
 ```
 
-Corrige jusqu'à `conforme: true` et aucun défaut mesuré. Puis ouvre les captures en 1440 et en 390 px et juge comme un visiteur pressé. Une mesure juste n'empêche pas une page laide.
+Corrige jusqu'à `conforme: true` et aucun défaut mesuré. Puis ouvre les captures en 1440 et en 390 px et juge comme un visiteur pressé. Une mesure juste n'empêche pas une page laide : le sujet occupe-t-il vraiment le premier écran, chaque bloc a-t-il sa forme à lui, une image est-elle coupée ou encadrée pour rien ?
 
 La page témoin existe : lance aussi `CHARTE comparer design/parfum-avant.html` et montre les deux résultats côte à côte.
 

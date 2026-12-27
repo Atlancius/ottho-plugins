@@ -24,7 +24,7 @@ Elles complètent la conduite de l'assistant (`socle/assistant.md`). Les deux pa
 - Rien ne se charge depuis un autre site : ni police, ni script, ni image.
 - **Montre, puis demande.** L'élève juge ce qu'il voit, pas des codes de couleur. Donne le chemin à ouvrir avant chaque question de goût.
 - **Regarde avant de dire que c'est beau.** Lance `REGARD`, ouvre les captures, corrige. Sans navigateur trouvé, demande deux captures à l'élève et dis que tu n'as jugé que le code.
-- En entraînement, chaque fichier HTML porte le bandeau « Marque fictive, exercice de formation » et la balise `<meta name="robots" content="noindex">`.
+- En entraînement, chaque fichier HTML porte le bandeau « Marque fictive, exercice de formation » sur toute la largeur (`max-width:none` si une règle limite les paragraphes), et la balise `<meta name="robots" content="noindex">`.
 - Aucun tiret cadratin ni demi-cadratin, aucun emoji en guise d'icône, aucun chiffre ni avis inventé dans un vrai projet.
 
 ## Fichiers du projet

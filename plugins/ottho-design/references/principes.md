@@ -16,7 +16,9 @@ Un verdict par principe : **tenu**, **à revoir** ou **bloquant**. Un verdict ci
 - Un dégradé violet et bleu, des formes floues en fond.
 - Trois cartes identiques avec une icône, un titre, deux lignes.
 - Des coins arrondis et une ombre sur chaque bloc.
+- Une petite ligne en capitales espacées au-dessus de chaque titre.
 - Un emoji à la place d'une image.
+- Une photo dans un cadre épais, une étiquette ou un logo coupé par le bord.
 - Une police par défaut, partout, à la même taille.
 - Un titre qui irait à n'importe quelle marque : « Libérez votre potentiel ».
 - Des chiffres ronds et des avis que personne n'a donnés.
@@ -25,4 +27,4 @@ Un seul de ces signes se corrige. Trois ensemble : reprends la structure, pas le
 
 ## Choisir les trois corrections
 
-D'abord ce qui empêche de lire ou d'agir. Ensuite ce qui en règle plusieurs d'un coup, comme une échelle d'espaces. Le goût passe en dernier. Trois corrections, pas dix : l'élève doit voir la différence.
+D'abord ce qui empêche de lire ou d'agir. Ensuite ce qui en règle plusieurs d'un coup, comme une échelle d'espaces. Le goût passe en dernier. Trois corrections, pas dix : l'élève doit voir la différence. Une page corrigée a au moins autant de présence qu'avant : si elle ressemble à un document de texte, la correction est mauvaise.
